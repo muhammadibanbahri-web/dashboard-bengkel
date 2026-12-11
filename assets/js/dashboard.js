@@ -257,6 +257,7 @@ async function loadDashboardData() {
           const dlBtn = document.getElementById('btn-download-json');
           if (dlBtn) dlBtn.style.display = 'inline-block';
           applyCachedWsMatrix();
+          syncWsMatrixFromServerDb();
           populateFilterOptions();
           renderAll();
           return;
@@ -274,6 +275,7 @@ async function loadDashboardData() {
         statusLabel.textContent = 'DASH KIARACONDONG 24-26.xlsx';
       }
       applyCachedWsMatrix();
+      syncWsMatrixFromServerDb();
       populateFilterOptions();
       renderAll();
       return;
@@ -3613,7 +3615,7 @@ window.selectAreaFilter = function (areaKey) {
       return (r && (r['Ring 1']?.cust_fu > 0 || r['Ring 2']?.cust_fu > 0 || r['Ring 3']?.cust_fu > 0 || r['Out of Area']?.cust_fu > 0)) ||
         (f && (f['Retail']?.cust_fu > 0 || f['Fleet']?.cust_fu > 0));
     });
-    const months = activeMonthsList.length > 0 ? activeMonthsList : ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt'];
+    const months = activeMonthsList.length > 0 ? activeMonthsList : ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
 
     // 1. Chart Ring Area in Mapping Pane
     const ringCanvas = document.getElementById('chart-map-ring-area');
@@ -4221,9 +4223,12 @@ window.selectAreaFilter = function (areaKey) {
         if (fu.includes(m)) return k;
       }
       const nsm = r[55] ? r[55].trim() : '';
-      if (nsm.includes('2026-10') || nsm.includes('10/')) return 'Okt';
-      if (nsm.includes('2026-11') || nsm.includes('11/')) return 'Nov';
-      if (nsm.includes('2026-12') || nsm.includes('12/')) return 'Des';
+      const dmyMatch = nsm.match(/^\d{1,2}\/(\d{1,2})\/20\d{2}/);
+      const ymdMatch = nsm.match(/^20\d{2}-(\d{1,2})/);
+      const parsedMm = dmyMatch ? dmyMatch[1].padStart(2, '0') : (ymdMatch ? ymdMatch[1].padStart(2, '0') : '');
+      if (parsedMm === '10' || nsm.includes('2026-10')) return 'Okt';
+      if (parsedMm === '11' || nsm.includes('2026-11')) return 'Nov';
+      if (parsedMm === '12' || nsm.includes('2026-12')) return 'Des';
 
       const q = r[0] ? r[0].trim() : '';
       if (q === '1') return 'Q1';
@@ -5702,10 +5707,13 @@ window.selectAreaFilter = function (areaKey) {
 
       populateFilterOptions();
       renderAll();
+      if (typeof renderMappingRingAndFleetCharts === 'function') renderMappingRingAndFleetCharts();
       if (typeof renderFunnelling === 'function') renderFunnelling();
       if (typeof renderBooking === 'function') renderBooking();
       if (typeof renderTikTokLive === 'function') renderTikTokLive();
       if (typeof renderSbi === 'function') renderSbi();
+      if (typeof renderTcare === 'function') renderTcare();
+      if (typeof renderAoReport === 'function') renderAoReport();
 
       const bookingNote = bookingSheetSynced
         ? `<div style="margin-top:6px; color:#15803d;">✓ Sheet Booking (GID: 1751906512) tersinkronisasi live langsung.</div>`
@@ -6321,30 +6329,67 @@ window.selectAreaFilter = function (areaKey) {
     }
   }
 
+  async function syncWsMatrixFromServerDb() {
+    if (!dashboardData) return false;
+    try {
+      const resp = await fetch('api/snapshot?key=ws_matrix&v=' + Date.now(), { cache: 'no-store' });
+      if (!resp.ok) return false;
+      const dbWs = await resp.json();
+      if (dbWs && Array.isArray(dbWs.rows) && dbWs.rows.length > 0) {
+        dashboardData.ws_matrix_kabeng = dbWs;
+        dashboardData.ws_matrix_excel = {
+          '2026': dbWs.rows,
+          'kabeng': dbWs
+        };
+        try {
+          localStorage.setItem('bengkel_custom_ws_matrix', JSON.stringify(dbWs));
+        } catch (e) {}
+        const fileBadge = document.getElementById('ws-matrix-file-badge');
+        if (fileBadge) {
+          const fileName = dbWs.source_file ? dbWs.source_file.split('/').pop().split('\\').pop() : 'KPI Dashboard Kabeng GR.xlsx';
+          fileBadge.textContent = `Excel: ${fileName} (Neon DB Live)`;
+          fileBadge.className = 'tag-badge green';
+        }
+        if (typeof renderWSPerformanceTable === 'function') {
+          renderWSPerformanceTable();
+        }
+        return true;
+      }
+    } catch (e) {
+      console.warn('Could not fetch WS Matrix from Neon DB:', e);
+    }
+    return false;
+  }
+
   // -------------------------------------------------------------------
   // 9B-2. DEDICATED WORKSHOP PERFORMANCE MATRIX (KABENG GR) IMPORTER
   // -------------------------------------------------------------------
   function initWsMatrixImporter() {
-    // Live Google Spreadsheet Sync for WS Performance Matrix
+    // Live Google Spreadsheet / Neon DB Sync for WS Performance Matrix
     const btnSyncWs = document.getElementById('btn-sync-ws-sheet');
     if (btnSyncWs) {
       btnSyncWs.addEventListener('click', async () => {
         const icon = document.getElementById('ws-sync-spin-icon');
         const label = document.getElementById('ws-sync-label');
         if (icon) icon.classList.add('spinning');
-        if (label) label.textContent = 'Menghubungkan Spreadsheet...';
+        if (label) label.textContent = 'Menghubungkan Database...';
 
         try {
-          const resp = await fetch('data/dashboard_data.json?v=' + Date.now());
-          if (!resp.ok) throw new Error('Gagal mengambil data dari server');
-          const freshData = await resp.json();
-          if (freshData.ws_matrix_kabeng) {
-            dashboardData.ws_matrix_kabeng = freshData.ws_matrix_kabeng;
-            dashboardData.ws_matrix_excel = freshData.ws_matrix_excel;
-            renderWSPerformanceTable();
-            alert('✓ Sinkronisasi Berhasil! Data Workshop Performance Matrix (12 Bulan) telah dimutakhirkan secara real-time dari Spreadsheet.');
+          const fromDb = await syncWsMatrixFromServerDb();
+          if (fromDb) {
+            alert('✓ Sinkronisasi Berhasil! Data Workshop Performance Matrix terbaru telah dimuat dari Database Neon.');
           } else {
-            alert('ℹ Data WS Matrix telah mutakhir.');
+            const resp = await fetch('data/dashboard_data.json?v=' + Date.now(), { cache: 'no-store' });
+            if (!resp.ok) throw new Error('Gagal mengambil data dari server');
+            const freshData = await resp.json();
+            if (freshData.ws_matrix_kabeng) {
+              dashboardData.ws_matrix_kabeng = freshData.ws_matrix_kabeng;
+              dashboardData.ws_matrix_excel = freshData.ws_matrix_excel;
+              renderWSPerformanceTable();
+              alert('✓ Sinkronisasi Berhasil! Data Workshop Performance Matrix telah dimutakhirkan dari server.');
+            } else {
+              alert('ℹ Data WS Matrix telah mutakhir.');
+            }
           }
         } catch (err) {
           alert('Gagal sinkronisasi data: ' + err.message);
@@ -6606,8 +6651,12 @@ window.selectAreaFilter = function (areaKey) {
             'kabeng': pendingKabengData
           };
 
-          // 2. Persist to localStorage
-          localStorage.setItem('bengkel_custom_ws_matrix', JSON.stringify(pendingKabengData));
+          // 2. Persist to localStorage (best-effort)
+          try {
+            localStorage.setItem('bengkel_custom_ws_matrix', JSON.stringify(pendingKabengData));
+          } catch (e) {
+            console.warn('localStorage ws_matrix save warning:', e);
+          }
 
           // 3. Bridge non-zero months to monthly_kpis (e.g. September)
           if (!dashboardData.monthly_kpis || typeof dashboardData.monthly_kpis !== 'object') {
@@ -6675,27 +6724,21 @@ window.selectAreaFilter = function (areaKey) {
             renderExecutiveTrendCharts();
           }
 
-          // 6. Attempt server save in background (if PHP environment available)
+          // 6. Save permanently to Neon Postgres (/api/snapshot?key=ws_matrix)
           try {
-            if (pendingFile) {
-              const formData = new FormData();
-              formData.append('ws_excel_file', pendingFile);
-              fetch('api/upload_ws_matrix.php', { method: 'POST', body: formData })
-                .then(res => res.json())
-                .then(data => {
-                  if (data && data.status === 'success') {
-                    console.log('WS Matrix saved permanently to server:', data.message);
-                  }
-                })
-                .catch(e => console.log('Static host mode, file saved in browser localStorage.'));
-            }
-
-            fetch('api/save_dashboard_data.php', {
+            fetch('api/snapshot?key=ws_matrix', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(dashboardData)
-            }).catch(e => { });
-          } catch (e) { }
+              body: JSON.stringify(pendingKabengData)
+            })
+              .then(res => res.json())
+              .then(data => {
+                if (data && data.ok) {
+                  console.log('WS Matrix saved permanently to Neon DB.');
+                }
+              })
+              .catch(e => console.warn('Neon DB WS Matrix save warning:', e));
+          } catch (e) {}
 
           showWsStatus('success', `
           <div style="display: flex; align-items: center; gap: 8px;">
@@ -7835,7 +7878,7 @@ window.selectAreaFilter = function (areaKey) {
       return (r && (r['Ring 1']?.cust_fu > 0 || r['Ring 2']?.cust_fu > 0 || r['Ring 3']?.cust_fu > 0 || r['Out of Area']?.cust_fu > 0)) ||
         (f && (f['Retail']?.cust_fu > 0 || f['Fleet']?.cust_fu > 0));
     });
-    const months = activeMonthsList.length > 0 ? activeMonthsList : ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt'];
+    const months = activeMonthsList.length > 0 ? activeMonthsList : ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
 
     // 1. Chart Ring Area (Connected Call vs Cust FU per Ring Area)
     const ringCanvas = document.getElementById('chart-funnel-ring-area');
@@ -9928,6 +9971,7 @@ window.selectAreaFilter = function (areaKey) {
           },
           plugins: {
             legend: { display: false },
+            universalDataLabels: { display: false },
             tooltip: {
               backgroundColor: 'rgba(15, 23, 42, 0.95)',
               callbacks: {
@@ -10531,7 +10575,7 @@ window.selectAreaFilter = function (areaKey) {
   let sbiActiveMonth = 'all';
   let sbiActiveSpv = 'FERYANTO';
 
-  const SBI_GSHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/gviz/tq?tqx=out:csv&gid=457735933';
+  const SBI_GSHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/export?format=csv&gid=457735933';
 
   async function fetchAndUpdateSbiLive() {
     const gvizRes = await fetch(SBI_GSHEET_CSV_URL + '&_t=' + Date.now(), { cache: 'no-store' });
@@ -10552,7 +10596,7 @@ window.selectAreaFilter = function (areaKey) {
   }
 
   async function loadSbiData() {
-    // 1. Instant load from static JSON or newer localStorage cache
+    // 1. Instant load from static JSON or valid newer localStorage cache
     let serverSbi = null;
     try {
       const res = await fetch('data/sbi_data.json?v=' + Date.now(), { cache: 'no-store' });
@@ -10564,7 +10608,14 @@ window.selectAreaFilter = function (areaKey) {
     let cachedSbi = null;
     try {
       const raw = localStorage.getItem('bengkel_custom_sbi_data');
-      if (raw) cachedSbi = JSON.parse(raw);
+      if (raw) {
+        const parsedCache = JSON.parse(raw);
+        if (parsedCache && Array.isArray(parsedCache.records) && parsedCache.records.length >= 200) {
+          cachedSbi = parsedCache;
+        } else {
+          localStorage.removeItem('bengkel_custom_sbi_data');
+        }
+      }
     } catch (e) {
       localStorage.removeItem('bengkel_custom_sbi_data');
     }
@@ -10602,9 +10653,12 @@ window.selectAreaFilter = function (areaKey) {
         break;
       }
     }
-    if (hIdx === -1) hIdx = 6;
+    if (hIdx === -1) {
+      console.warn('Header SBI (VIN/Nama/Model) tidak ditemukan pada CSV, lewati update.');
+      return null;
+    }
 
-    const dataRows = rows.slice(hIdx + 1);
+    const dataRows = rows.slice(hIdx + 1).filter(r => (r[6] || '').trim() || (r[9] || '').trim());
     const records = dataRows.map((r, idx) => ({
       id: idx + 1,
       cai: r[0] || '',
@@ -14256,6 +14310,7 @@ _Generated automatically via Tunas Toyota Kiaracondong Aftersales Dashboard_`;
           cutout: '62%',
           plugins: {
             legend: { display: false },
+            universalDataLabels: { display: false },
             tooltip: {
               callbacks: {
                 label: (ctx) => {
@@ -14336,6 +14391,7 @@ _Generated automatically via Tunas Toyota Kiaracondong Aftersales Dashboard_`;
           maintainAspectRatio: false,
           plugins: {
             legend: { display: false },
+            universalDataLabels: { display: false },
             tooltip: {
               callbacks: {
                 label: (ctx) => ` CAI Own Sales Rate: ${ctx.raw}%`
@@ -14450,6 +14506,7 @@ _Generated automatically via Tunas Toyota Kiaracondong Aftersales Dashboard_`;
           maintainAspectRatio: false,
           plugins: {
             legend: { display: false },
+            universalDataLabels: { display: false },
             tooltip: {
               callbacks: {
                 label: (ctx) => ` Persentase: ${ctx.raw}% (${formatNumber(fuList[ctx.dataIndex].count)} unit)`

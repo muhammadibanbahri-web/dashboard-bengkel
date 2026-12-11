@@ -17,7 +17,8 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=7.0_ao_live_monitoring">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261204_navbar_v1">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
@@ -390,6 +391,9 @@
           </button>
           <button type="button" class="tab-nav-link" data-target="pane-ao">
             AO Report <span style="font-size: 9px; background: #dcfce7; color: #166534; padding: 1px 6px; border-radius: 8px; font-weight: 700; margin-left: 4px;">LIVE</span>
+          </button>
+          <button type="button" class="tab-nav-link" data-target="pane-ar-bengkel">
+            AR Bengkel
           </button>
           <button type="button" class="tab-nav-link" data-target="pane-explorer">
             Data Explorer PKB
@@ -1802,6 +1806,9 @@
           </div>
         </div>
       </div>
+
+      <!-- SECTION 1.5: KALENDER BOOKING SERVIS BULAN BERJALAN -->
+      <div id="booking-calendar-mount"></div>
 
       <!-- SECTION 2: TABEL DATA BULANAN LENGKAP (LANGSUNG TERBUKA TANPA KLIK) -->
       <div class="funnel-card" style="margin-top: 24px;">
@@ -3524,6 +3531,128 @@
 
     </div>
 
+    <!-- TAB: AR BENGKEL (PIUTANG SERVIS & SPAREPART) -->
+    <div id="pane-ar-bengkel" class="tab-pane-container">
+      <div id="sec-ar-bengkel" style="margin-bottom: 30px;">
+        <!-- Bengkel Header Toolbar -->
+        <div style="background: linear-gradient(135deg, #065f46 0%, #10b981 100%); border-radius: 14px; padding: 20px 24px; color: #ffffff; margin-bottom: 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; box-shadow: 0 4px 14px rgba(16,185,129,0.2);">
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(255,255,255,0.2); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; font-size: 22px;">
+              <i class="fa-solid fa-wrench"></i>
+            </div>
+            <div>
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <h2 style="margin: 0; font-size: 18px; font-weight: 800; color: #ffffff;">AR Bengkel &bull; Piutang Servis &amp; Suku Cadang (Workshop)</h2>
+                <span style="background: rgba(255,255,255,0.2); color: #ffffff; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;">Live Google Sheets</span>
+              </div>
+              <p style="margin: 4px 0 0; font-size: 12px; color: #d1fae5;">
+                Monitoring saldo piutang servis pelanggan/fleet/asuransi, status overdue aging piutang, dan penagihan kasir bengkel.
+              </p>
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <button type="button" id="btn-sync-ar-live"
+              style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: rgba(255,255,255,0.18); color: #ffffff; border: 1px solid rgba(255,255,255,0.35); border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;">
+              <i class="fa-solid fa-rotate"></i>
+              Sinkronkan AR dari Google Sheets
+            </button>
+            <a href="https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=812990235"
+              target="_blank" rel="noopener noreferrer"
+              style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: #ffffff; color: #065f46; border-radius: 8px; font-size: 12px; font-weight: 700; text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              Buka Sheet AR Bengkel
+            </a>
+          </div>
+        </div>
+
+        <!-- Bengkel 4 KPI Cards -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px;">
+          <div style="background: #ffffff; border: 1px solid #a7f3d0; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(16,185,129,0.06);">
+            <div style="font-size: 11px; font-weight: 700; color: #047857; text-transform: uppercase;">TOTAL PIUTANG BENGKEL (BALANCE)</div>
+            <div style="font-size: 22px; font-weight: 800; color: #047857; margin: 6px 0 2px;" id="ar-bk-kpi-bal">Rp 0</div>
+            <div style="font-size: 11px; color: #059669; font-weight: 600;">Sisa saldo belum tertagih</div>
+          </div>
+          <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+            <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">TOTAL NILAI INVOICE</div>
+            <div style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 6px 0 2px;" id="ar-bk-kpi-inv">Rp 0</div>
+            <div style="font-size: 11px; color: #64748b;">Total invoice servis terbit</div>
+          </div>
+          <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+            <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">JUMLAH FAKTUR PIUTANG</div>
+            <div style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 6px 0 2px;" id="ar-bk-kpi-count">0 Faktur</div>
+            <div style="font-size: 11px; color: #64748b;">Total transaksi belum lunas</div>
+          </div>
+          <div style="background: #ffffff; border: 1px solid #fecaca; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(220,38,38,0.06);">
+            <div style="font-size: 11px; font-weight: 700; color: #dc2626; text-transform: uppercase;">TAGIHAN OVERDUE (JATUH TEMPO)</div>
+            <div style="font-size: 22px; font-weight: 800; color: #dc2626; margin: 6px 0 2px;" id="ar-bk-kpi-overdue-count">0 Faktur</div>
+            <div style="font-size: 11px; color: #ef4444; font-weight: 600;">Tagihan melewati tanggal jatuh tempo</div>
+          </div>
+        </div>
+
+        <!-- Bengkel Table Card -->
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.05);">
+          <div style="padding: 14px 18px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: #f8fafc;">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex: 1; max-width: 650px;">
+              <input type="text" id="ar-bk-filter-search" placeholder="Cari No Polisi, Customer, No Invoice, Remark..."
+                style="padding: 7px 12px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; flex: 1; min-width: 200px;">
+              <select id="ar-bk-filter-aging" style="padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;">
+                <option value="all">Semua Status Aging</option>
+                <option value="not_overdue">Not Overdue (Belum Jatuh Tempo)</option>
+                <option value="overdue">Semua Overdue</option>
+                <option value="1-7">Overdue 1-7 Hari</option>
+                <option value="8-14">Overdue 8-14 Hari</option>
+                <option value="15-30">Overdue 15-30 Hari</option>
+                <option value="31-45">Overdue 31-45 Hari</option>
+                <option value="46-90">Overdue 46-90 Hari</option>
+                <option value="91-180">Overdue 91-180 Hari</option>
+                <option value="gt30">Semua Overdue &gt; 30 Hari</option>
+              </select>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 11.5px; color: #64748b;">Tampilkan:</span>
+              <select id="ar-bk-page-size" style="padding: 6px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;">
+                <option value="10">10</option>
+                <option value="25" selected>25</option>
+                <option value="50">50</option>
+                <option value="all">Semua</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 12px;">
+              <thead>
+                <tr style="background: #f1f5f9; border-bottom: 1.5px solid #cbd5e1; color: #475569; font-size: 11.5px; text-transform: uppercase;">
+                  <th style="padding: 10px 12px; text-align: center; width: 40px;">No</th>
+                  <th style="padding: 10px 12px;">No Invoice</th>
+                  <th style="padding: 10px 12px;">Tgl Transaksi</th>
+                  <th style="padding: 10px 12px;">Jatuh Tempo</th>
+                  <th style="padding: 10px 12px;">No Polisi</th>
+                  <th style="padding: 10px 12px;">Customer</th>
+                  <th style="padding: 10px 12px; text-align: right;">Nilai Invoice</th>
+                  <th style="padding: 10px 12px; text-align: right;">Sisa Piutang (Balance)</th>
+                  <th style="padding: 10px 12px; text-align: center;">Kategori Aging</th>
+                  <th style="padding: 10px 12px;">Remark / Keterangan</th>
+                </tr>
+              </thead>
+              <tbody id="ar-bk-table-tbody">
+                <!-- Rendered via assets/js/ar_finance.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <div style="padding: 12px 18px; border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: #f8fafc;">
+            <div style="font-size: 12px; color: #64748b;" id="ar-bk-pagination-info">Menampilkan 0 data</div>
+            <div style="display: flex; gap: 6px;">
+              <button type="button" id="ar-bk-btn-prev" style="padding: 5px 12px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; font-size: 12px; cursor: pointer;">&larr; Sebelumnya</button>
+              <button type="button" id="ar-bk-btn-next" style="padding: 5px 12px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; font-size: 12px; cursor: pointer;">Berikutnya &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Clean Corporate Footer -->
     <footer class="corporate-footer">
       <div>
@@ -4431,6 +4560,8 @@
     </div>
   </div>
 
-  <script src="assets/js/dashboard.js?v=17.0_booking_live_sync"></script>
+  <script src="assets/js/dashboard.js?v=17.1_ws_db_sync"></script>
+  <script src="assets/js/booking_calendar.js?v=20261204_cal_v1"></script>
+  <script src="assets/js/ar_finance.js?v=20261204_ar_aging_v1"></script>
 </body>
 </html>
