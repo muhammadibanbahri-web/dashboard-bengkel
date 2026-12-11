@@ -6365,40 +6365,6 @@ window.selectAreaFilter = function (areaKey) {
   // 9B-2. DEDICATED WORKSHOP PERFORMANCE MATRIX (KABENG GR) IMPORTER
   // -------------------------------------------------------------------
   function initWsMatrixImporter() {
-    // Live Google Spreadsheet / Neon DB Sync for WS Performance Matrix
-    const btnSyncWs = document.getElementById('btn-sync-ws-sheet');
-    if (btnSyncWs) {
-      btnSyncWs.addEventListener('click', async () => {
-        const icon = document.getElementById('ws-sync-spin-icon');
-        const label = document.getElementById('ws-sync-label');
-        if (icon) icon.classList.add('spinning');
-        if (label) label.textContent = 'Menghubungkan Database...';
-
-        try {
-          const fromDb = await syncWsMatrixFromServerDb();
-          if (fromDb) {
-            alert('✓ Sinkronisasi Berhasil! Data Workshop Performance Matrix terbaru telah dimuat dari Database Neon.');
-          } else {
-            const resp = await fetch('data/dashboard_data.json?v=' + Date.now(), { cache: 'no-store' });
-            if (!resp.ok) throw new Error('Gagal mengambil data dari server');
-            const freshData = await resp.json();
-            if (freshData.ws_matrix_kabeng) {
-              dashboardData.ws_matrix_kabeng = freshData.ws_matrix_kabeng;
-              dashboardData.ws_matrix_excel = freshData.ws_matrix_excel;
-              renderWSPerformanceTable();
-              alert('✓ Sinkronisasi Berhasil! Data Workshop Performance Matrix telah dimutakhirkan dari server.');
-            } else {
-              alert('ℹ Data WS Matrix telah mutakhir.');
-            }
-          }
-        } catch (err) {
-          alert('Gagal sinkronisasi data: ' + err.message);
-        } finally {
-          if (icon) icon.classList.remove('spinning');
-          if (label) label.textContent = 'Tarik dari Google Spreadsheet Live';
-        }
-      });
-    }
     const modal = document.getElementById('modal-ws-import');
     const btnOpen = document.getElementById('btn-open-ws-import');
     const btnClose = document.getElementById('btn-close-ws-modal');
