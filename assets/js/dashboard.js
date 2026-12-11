@@ -11985,4 +11985,3702 @@ _Generated automatically via Tunas Toyota Kiaracondong Aftersales Dashboard_`;
       const ms40 = rec.cai_40k && !rec.cai_40k.toUpperCase().includes('NOT');
       const ms50 = rec.cai_50k && !rec.cai_50k.toUpperCase().includes('NOT');
       const ms60 = rec.cai_60k && !rec.cai_60k.toUpperCase().includes('NOT');
-... [truncated for diff preview]
+      const ms70 = rec.cai_70k && !rec.cai_70k.toUpperCase().includes('NOT');
+
+      const msHtml = `
+      <div class="milestone-strip" title="10K: ${rec.cai_10k || '-'} | 20K: ${rec.cai_20k || '-'} | 30K: ${rec.cai_30k || '-'} | 40K: ${rec.cai_40k || '-'}">
+        <span class="m-dot ${ms10 ? 'done' : ''}">10K</span>
+        <span class="m-dot ${ms20 ? 'done' : ''}">20K</span>
+        <span class="m-dot ${ms30 ? 'done' : ''}">30K</span>
+        <span class="m-dot ${ms40 ? 'done' : ''}">40K</span>
+        <span class="m-dot ${ms50 ? 'done' : ''}">50K</span>
+        <span class="m-dot ${ms60 ? 'done' : ''}">60K</span>
+        <span class="m-dot ${ms70 ? 'done' : ''}">70K</span>
+      </div>
+    `;
+
+      // Phone / WA link
+      let phone = (rec.no_wa || rec.telepon1 || rec.telepon2 || '').replace(/[^0-9]/g, '');
+      if (phone.startsWith('0')) phone = '62' + phone.substring(1);
+      else if (phone.startsWith('8')) phone = '62' + phone;
+
+      const waBtn = phone ? `
+      <a href="https://wa.me/${phone}" target="_blank" rel="noopener noreferrer" class="btn-sbi-action btn-wa-action" title="Hubungi WhatsApp (+${phone})">
+        WA
+      </a>
+    ` : '';
+
+      html += `
+      <tr>
+        <td style="text-align: center; color: #64748b; font-size: 11px;">${globalIdx}</td>
+        <td>${caiBadge}</td>
+        <td style="font-size: 11px; white-space: nowrap;">${escapeHtml(rec.month || '')} ${escapeHtml(rec.year || '')}</td>
+        <td><strong style="color: #0f172a; font-family: monospace;">${escapeHtml(rec.plat_no || '-')}</strong></td>
+        <td>
+          <div style="font-weight: 600; color: #0f172a;">${escapeHtml(rec.nama || '-')}</div>
+          <span style="font-size: 10.5px; color: #64748b;">${escapeHtml(rec.type_cust || 'Retail')}</span>
+        </td>
+        <td style="font-weight: 500;">${escapeHtml(rec.model || '-')}</td>
+        <td>${carTypeBadge}</td>
+        <td style="font-size: 11px; color: #334155;">${escapeHtml(rec.ss || '-')}</td>
+        <td style="font-size: 11.5px;" title="${escapeHtml(rec.penggalian_mrs || '')}">
+          ${escapeHtml(rec.notes_fu || '-')}
+        </td>
+        <td>${jBadge}</td>
+        <td>${tcareBadge}</td>
+        <td>${msHtml}</td>
+        <td style="text-align: center; white-space: nowrap;">
+          <button type="button" class="btn-sbi-action btn-sbi-detail" data-id="${rec.id}">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            Detail
+          </button>
+          ${waBtn}
+        </td>
+      </tr>
+    `;
+    });
+
+    tbody.innerHTML = html;
+
+    // Add click handlers for detail buttons
+    tbody.querySelectorAll('.btn-sbi-detail').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = parseInt(btn.getAttribute('data-id'), 10);
+        const rec = sbiData.records.find(r => r.id === id);
+        if (rec) openSbiDetailModal(rec);
+      });
+    });
+
+    renderSbiPaginationButtons(sbiCurrentPage, totalPages);
+  }
+
+  function renderSbiPaginationButtons(curr, total) {
+    const container = document.getElementById('sbi-pagination-buttons');
+    if (!container) return;
+
+    if (total <= 1) {
+      container.innerHTML = '';
+      return;
+    }
+
+    let html = `
+    <button type="button" class="btn-sbi-page" ${curr === 1 ? 'disabled' : ''} data-p="${curr - 1}">
+      ‹ Prev
+    </button>
+  `;
+
+    const delta = 2;
+    const left = curr - delta;
+    const right = curr + delta;
+    const range = [];
+
+    for (let i = 1; i <= total; i++) {
+      if (i === 1 || i === total || (i >= left && i <= right)) {
+        range.push(i);
+      }
+    }
+
+    let last = 0;
+    range.forEach(p => {
+      if (last && p - last > 1) {
+        html += `<span style="padding: 0 4px; color: #94a3b8;">…</span>`;
+      }
+      html += `
+      <button type="button" class="btn-sbi-page ${p === curr ? 'active' : ''}" data-p="${p}">
+        ${p}
+      </button>
+    `;
+      last = p;
+    });
+
+    html += `
+    <button type="button" class="btn-sbi-page" ${curr === total ? 'disabled' : ''} data-p="${curr + 1}">
+      Next ›
+    </button>
+  `;
+
+    container.innerHTML = html;
+
+    container.querySelectorAll('.btn-sbi-page').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = parseInt(btn.getAttribute('data-p'), 10);
+        if (p && p >= 1 && p <= total) {
+          sbiCurrentPage = p;
+          renderSbiTable();
+          // Smooth scroll table container to top
+          document.querySelector('.sbi-table-wrap')?.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    });
+  }
+
+  function openSbiDetailModal(rec) {
+    const modal = document.getElementById('sbi-detail-modal');
+    const titleEl = document.getElementById('sbi-modal-title');
+    const caiBadge = document.getElementById('sbi-modal-cai-badge');
+    const jBadge = document.getElementById('sbi-modal-judgement-badge');
+    const body = document.getElementById('sbi-modal-body-content');
+
+    if (!modal || !body) return;
+
+    if (titleEl) titleEl.textContent = `Detail Pelanggan: ${rec.nama || '-'} (${rec.plat_no || rec.vin})`;
+
+    if (caiBadge) {
+      const isCai = (rec.cai || '').toUpperCase() === 'CAI';
+      caiBadge.textContent = isCai ? 'CAI (Datang Servis)' : 'NOT CAI';
+      caiBadge.className = isCai ? 'sbi-badge badge-cai' : 'sbi-badge badge-not-cai';
+    }
+
+    if (jBadge) {
+      jBadge.textContent = rec.judgement_cust || '-';
+      const ju = (rec.judgement_cust || '').toUpperCase();
+      if (ju.includes('HOT')) jBadge.className = 'sbi-badge badge-hot';
+      else if (ju.includes('HIGH')) jBadge.className = 'sbi-badge badge-high';
+      else if (ju.includes('LOSS')) jBadge.className = 'sbi-badge badge-loss';
+      else jBadge.className = 'sbi-badge badge-med';
+    }
+
+    let phone = (rec.no_wa || rec.telepon1 || rec.telepon2 || '').replace(/[^0-9]/g, '');
+    if (phone.startsWith('0')) phone = '62' + phone.substring(1);
+    else if (phone.startsWith('8')) phone = '62' + phone;
+
+    const waBtnHtml = phone ? `
+    <a href="https://wa.me/${phone}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; font-size: 11px; background: #25d366; color: #ffffff; border-radius: 4px; text-decoration: none; font-weight: 700; margin-left: 8px;">
+      WhatsApp Langsung
+    </a>
+  ` : '';
+
+    body.innerHTML = `
+    <!-- Seksi 1: Data Kendaraan & Dokumen -->
+    <div class="sbi-detail-section">
+      <div class="sbi-detail-section-title">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="3" width="22" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        1. Identitas Kendaraan &amp; Transaksi
+      </div>
+      <div class="sbi-detail-grid">
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Nomor Polisi</span>
+          <span class="sbi-detail-val" style="font-size: 14px; font-family: monospace;">${escapeHtml(rec.plat_no || '-')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Model Kendaraan</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.model || '-')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Tipe Kendaraan (Car Type)</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.car_type || '-')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Nomor VIN / Rangka</span>
+          <span class="sbi-detail-val" style="font-family: monospace; font-size: 11.5px;">${escapeHtml(rec.vin || rec.nomor_rangka || '-')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Tanggal Transaksi</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.tgl_transaksi || '-')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Periode Servis (Bulan &amp; Tahun)</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.month || '-')} ${escapeHtml(rec.year || '')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Bulan CAI (SO Kedatangan)</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.bulan_cai_so || '-')}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seksi 2: Profil & Kontak Pelanggan -->
+    <div class="sbi-detail-section">
+      <div class="sbi-detail-section-title">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        2. Profil &amp; Informasi Kontak Pelanggan
+      </div>
+      <div class="sbi-detail-grid">
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Nama Pelanggan</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.nama || '-')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Segmentasi Pelanggan (Type Cust)</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.type_cust || 'Retail')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Telepon 1 &amp; WhatsApp</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.no_wa || rec.telepon1 || '-')} ${waBtnHtml}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Telepon 2 / 3</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.telepon2 || rec.telepon3 || '-')}</span>
+        </div>
+        <div class="sbi-detail-item" style="grid-column: span 2;">
+          <span class="sbi-detail-label">Alamat Lengkap</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.alamat || '-')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Kabupaten / Kota</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.kab || '-')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Ring Area Tempat Tinggal</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.ring_area || '-')}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seksi 3: Aktivitas Follow Up & Interaksi Sales -->
+    <div class="sbi-detail-section">
+      <div class="sbi-detail-section-title">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        3. Aktivitas Follow Up, Sales &amp; MRS
+      </div>
+      <div class="sbi-detail-grid">
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Service Sales (SS)</span>
+          <span class="sbi-detail-val" style="color: #2563eb;">${escapeHtml(rec.ss || '-')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Sales Person</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.sales_person || rec.sales || '-')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Metode Follow Up</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.fu_by || '-')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Tanggal Follow Up</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.tgl_fu || '-')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Status Keterangan FU</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.ket_fu || '-')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Hasil Follow Up (Notes)</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.notes_fu || '-')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Potensi Sales</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.potency_sales || '-')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">CAI To Dealer Tujuan</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.cai_to_dealer || '-')}</span>
+        </div>
+        <div class="sbi-detail-item" style="grid-column: span 2;">
+          <span class="sbi-detail-label">Hasil Penggalian Keterangan MRS</span>
+          <span class="sbi-detail-val" style="background: #f8fafc; padding: 8px; border-radius: 4px; border: 1px solid #e2e8f0;">${escapeHtml(rec.penggalian_mrs || '-')}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seksi 4: Program, Habit & Loyalitas -->
+    <div class="sbi-detail-section">
+      <div class="sbi-detail-section-title">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        4. Program T-Care, Habit Servis &amp; Judgement
+      </div>
+      <div class="sbi-detail-grid">
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Status Program T-Care</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.status_tcare || '-')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Judgement Pelanggan</span>
+          <span class="sbi-detail-val" style="color: #b91c1c;">${escapeHtml(rec.judgement_cust || '-')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Habit Ring Area Servis</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.habit_ring_area || '-')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Habit Dealer Servis (Bengkel Langganan)</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.habit_dealer || '-')}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seksi 5: Riwayat Servis Berkala Kiara Condong -->
+    <div class="sbi-detail-section">
+      <div class="sbi-detail-section-title">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        5. Riwayat Servis Berkala di Kiara Condong (10K – 70K)
+      </div>
+      <div class="sbi-milestone-grid">
+        ${renderMsCard('10K', rec.cai_10k)}
+        ${renderMsCard('20K', rec.cai_20k)}
+        ${renderMsCard('30K', rec.cai_30k)}
+        ${renderMsCard('40K', rec.cai_40k)}
+        ${renderMsCard('50K', rec.cai_50k)}
+        ${renderMsCard('60K', rec.cai_60k)}
+        ${renderMsCard('70K', rec.cai_70k)}
+      </div>
+    </div>
+  `;
+
+    modal.style.display = 'flex';
+  }
+
+  function renderMsCard(label, val) {
+    const isDone = val && !val.toUpperCase().includes('NOT') && !val.includes('-');
+    return `
+    <div class="sbi-ms-card ${isDone ? 'ms-active' : ''}">
+      <div class="sbi-ms-label">${label}</div>
+      <div class="sbi-ms-date">${escapeHtml(val || 'NOT CAI')}</div>
+    </div>
+  `;
+  }
+
+  function exportSbiCsv() {
+    if (!sbiFilteredRecords || sbiFilteredRecords.length === 0) {
+      alert('Tidak ada data terfilter untuk diekspor.');
+      return;
+    }
+
+    const cols = [
+      'id', 'cai', 'year', 'month', 'plat_no', 'nama', 'type_cust', 'model', 'car_type',
+      'vin', 'telepon1', 'no_wa', 'alamat', 'kab', 'ss', 'sales_person', 'fu_by', 'tgl_fu',
+      'notes_fu', 'penggalian_mrs', 'potency_sales', 'status_tcare', 'ring_area',
+      'cai_10k', 'cai_20k', 'cai_30k', 'cai_40k', 'cai_50k', 'cai_60k', 'cai_70k',
+      'habit_dealer', 'judgement_cust'
+    ];
+
+    let csv = cols.map(c => `"${c.toUpperCase()}"`).join(',') + '\n';
+
+    sbiFilteredRecords.forEach(r => {
+      const row = cols.map(c => `"${String(r[c] || '').replace(/"/g, '""')}"`);
+      csv += row.join(',') + '\n';
+    });
+
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `sbi_data_kiaracondong_${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  async function syncSbiFromLiveSheet() {
+    const syncBtn = document.getElementById('btn-sync-sbi-sheet');
+    const spinIcon = document.getElementById('sbi-sync-spin-icon');
+    const label = document.getElementById('sbi-sync-label');
+
+    if (syncBtn) syncBtn.disabled = true;
+    if (spinIcon) spinIcon.style.animation = 'spin 0.8s linear infinite';
+    if (label) label.textContent = 'Menyinkronkan...';
+
+    try {
+      let liveSynced = false;
+      try {
+        await fetchAndUpdateSbiLive();
+        liveSynced = true;
+      } catch (e) {
+        console.warn('Direct GViz SBI sync failed, trying backend API...', e);
+      }
+
+      if (!liveSynced) {
+        const resp = await fetch('api/sync_sbi.php');
+        if (resp.ok) {
+          const json = await resp.json();
+          if (json.status === 'success') {
+            await loadSbiData();
+            liveSynced = true;
+          }
+        }
+      }
+
+      if (!liveSynced) {
+        throw new Error('Tidak dapat terhubung ke Google Sheets maupun server lokal.');
+      }
+
+      if (typeof showFloatingToast === 'function') {
+        showFloatingToast(`Sinkronisasi Data SBI Berhasil! (${sbiData?.meta?.total_records || 0} baris)`, 'success');
+      } else {
+        alert('Data SBI berhasil diperbarui dari Google Spreadsheet!');
+      }
+    } catch (err) {
+      console.error('Error saat sync SBI:', err);
+      alert('Gagal menyinkronkan data SBI: ' + err.message);
+    } finally {
+      if (syncBtn) syncBtn.disabled = false;
+      if (spinIcon) spinIcon.style.animation = '';
+      if (label) label.textContent = 'Sinkronkan Sheet SBI';
+    }
+  }
+
+  // ==========================================================================
+  // SBI YEAR-OVER-YEAR & MULTI-YEAR COMPARISON
+  // ==========================================================================
+  let sbiCompareBaseYear = '2024';
+  let sbiCompareTargetYear = '2025';
+  let sbiCompareMonthFilter = 'all';
+  let sbiCompareMonthlyMetric = 'cai'; // 'cai' or 'dec'
+  let sbiCompareEventsInitialized = false;
+
+  const sbiMonthFilterMap = {
+    'all': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    'ytd': Array.from({ length: new Date().getMonth() + 1 }, (_, i) => i + 1),
+    'Q1': [1, 2, 3],
+    'Q2': [4, 5, 6],
+    'Q3': [7, 8, 9],
+    'Q4': [10, 11, 12],
+    'H1': [1, 2, 3, 4, 5, 6]
+  };
+
+  const sbiMonthLabels = [
+    'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
+    'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'
+  ];
+
+  function initSbiCompareEvents() {
+    if (sbiCompareEventsInitialized) return;
+    sbiCompareEventsInitialized = true;
+
+    // Preset Buttons
+    document.querySelectorAll('.btn-sbi-preset[data-sbi-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.btn-sbi-preset[data-sbi-preset]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const preset = btn.getAttribute('data-sbi-preset');
+        if (preset === '2024-2025') {
+          sbiCompareBaseYear = '2024';
+          sbiCompareTargetYear = '2025';
+        } else if (preset === '2025-2026') {
+          sbiCompareBaseYear = '2025';
+          sbiCompareTargetYear = '2026';
+          if (sbiCompareMonthFilter === 'all') sbiCompareMonthFilter = 'ytd';
+        } else if (preset === '2024-2026') {
+          sbiCompareBaseYear = '2024';
+          sbiCompareTargetYear = '2026';
+          if (sbiCompareMonthFilter === 'all') sbiCompareMonthFilter = 'ytd';
+        }
+
+        const selBase = document.getElementById('sbi-compare-base-year');
+        const selTarget = document.getElementById('sbi-compare-target-year');
+        const selMonth = document.getElementById('sbi-compare-month-filter');
+        if (selBase) selBase.value = sbiCompareBaseYear;
+        if (selTarget) selTarget.value = sbiCompareTargetYear;
+        if (selMonth) selMonth.value = sbiCompareMonthFilter;
+
+        renderSbiComparison();
+      });
+    });
+
+    // Base Year Select
+    const selBase = document.getElementById('sbi-compare-base-year');
+    if (selBase) {
+      selBase.addEventListener('change', () => {
+        sbiCompareBaseYear = selBase.value;
+        updateSbiPresetActiveState();
+        renderSbiComparison();
+      });
+    }
+
+    // Target Year Select
+    const selTarget = document.getElementById('sbi-compare-target-year');
+    if (selTarget) {
+      selTarget.addEventListener('change', () => {
+        sbiCompareTargetYear = selTarget.value;
+        updateSbiPresetActiveState();
+        renderSbiComparison();
+      });
+    }
+
+    // Month Period Filter Select
+    const selMonth = document.getElementById('sbi-compare-month-filter');
+    if (selMonth) {
+      selMonth.addEventListener('change', () => {
+        sbiCompareMonthFilter = selMonth.value;
+        renderSbiComparison();
+      });
+    }
+
+    // Monthly Metric Toggle (CAI vs DEC)
+    const btnCai = document.getElementById('btn-sbi-cmp-metric-cai');
+    const btnDec = document.getElementById('btn-sbi-cmp-metric-dec');
+    if (btnCai && btnDec) {
+      btnCai.addEventListener('click', () => {
+        btnCai.classList.add('active');
+        btnDec.classList.remove('active');
+        sbiCompareMonthlyMetric = 'cai';
+        renderSbiCompareMonthlyChart();
+      });
+      btnDec.addEventListener('click', () => {
+        btnDec.classList.add('active');
+        btnCai.classList.remove('active');
+        sbiCompareMonthlyMetric = 'dec';
+        renderSbiCompareMonthlyChart();
+      });
+    }
+  }
+
+  function updateSbiPresetActiveState() {
+    const currentPair = `${sbiCompareBaseYear}-${sbiCompareTargetYear}`;
+    document.querySelectorAll('.btn-sbi-preset[data-sbi-preset]').forEach(btn => {
+      if (btn.getAttribute('data-sbi-preset') === currentPair) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+  }
+
+  function getSbiRecordsForFilter(year, monthFilter) {
+    if (!sbiData || !sbiData.records) return [];
+    const allowed = sbiMonthFilterMap[monthFilter] || sbiMonthFilterMap['all'];
+    return sbiData.records.filter(r => {
+      if (String(r.year) !== String(year)) return false;
+      const mNum = parseInt(r.month_num, 10);
+      return allowed.includes(mNum);
+    });
+  }
+
+  function computeSbiRecordMetrics(records) {
+    const dec = records.length;
+    let cai = 0;
+    let hybrid = 0;
+    let nonLcgc = 0;
+    let lcgc = 0;
+    let hot = 0;
+    let high = 0;
+    let med = 0;
+    let low = 0;
+    let potLoss = 0;
+    let newCust = 0;
+    let retail = 0;
+    let fleet = 0;
+    let tcare = 0;
+    let ssFery = 0;
+    let ssAdrian = 0;
+    let ssCaisar = 0;
+    let ssAlvin = 0;
+    let ring1 = 0;
+
+    for (let i = 0; i < records.length; i++) {
+      const r = records[i];
+      const c = String(r.cai || '').toUpperCase();
+      if (c === 'CAI') cai++;
+
+      const car = String(r.car_type || '').toUpperCase();
+      if (car.includes('HYBRID')) hybrid++;
+      if (car.includes('NON LCGC')) nonLcgc++;
+      else if (car === 'LCGC') lcgc++;
+
+      const j = String(r.judgement_cust || '').toUpperCase();
+      if (j === 'HOT') hot++;
+      else if (j === 'HIGH') high++;
+      else if (j === 'MEDIUM') med++;
+      else if (j === 'LOW') low++;
+      if (j.includes('LOSS')) potLoss++;
+      if (j.includes('NEW CUST')) newCust++;
+
+      const tc = String(r.type_cust || '').toUpperCase();
+      if (tc.includes('RETAIL')) retail++;
+      else if (tc.includes('FLEET')) fleet++;
+
+      if (String(r.status_tcare || '').toUpperCase() === 'ACTIVE') tcare++;
+
+      const s = String(r.ss || '').toUpperCase();
+      if (s.includes('FERYANTO')) ssFery++;
+      else if (s.includes('ADRIAN')) ssAdrian++;
+      else if (s.includes('CAISARIVA')) ssCaisar++;
+      else if (s.includes('ALVIN')) ssAlvin++;
+
+      const ring = String(r.ring_area || '').toUpperCase();
+      if (ring.includes('RING 1')) ring1++;
+    }
+
+    const notCai = dec - cai;
+    const caiRate = dec > 0 ? (cai / dec * 100) : 0;
+    const hybPct = dec > 0 ? (hybrid / dec * 100) : 0;
+
+    return {
+      dec, cai, notCai, caiRate,
+      hybrid, hybPct, nonLcgc, lcgc,
+      hot, high, med, low, potLoss, newCust,
+      retail, fleet, tcare,
+      ssFery, ssAdrian, ssCaisar, ssAlvin, ring1
+    };
+  }
+
+  function formatSbiDelta(baseVal, targetVal, isRate = false, inverse = false) {
+    const diff = targetVal - baseVal;
+    let pctChange = 0;
+    if (baseVal > 0) {
+      pctChange = (diff / baseVal) * 100;
+    } else if (targetVal > 0) {
+      pctChange = 100;
+    }
+
+    let trend = 'flat';
+    let badgeText = '— STABIL';
+
+    if (Math.abs(diff) < 0.05) {
+      trend = 'flat';
+      badgeText = '— STABIL';
+    } else if (diff > 0) {
+      trend = inverse ? 'down' : 'up';
+      badgeText = `▲ NAIK ${isRate ? diff.toFixed(1) + '%' : Math.abs(pctChange).toFixed(1) + '%'}`;
+    } else {
+      trend = inverse ? 'up' : 'down';
+      badgeText = `▼ TURUN ${isRate ? Math.abs(diff).toFixed(1) + '%' : Math.abs(pctChange).toFixed(1) + '%'}`;
+    }
+
+    const diffStr = isRate
+      ? (diff >= 0 ? `+${diff.toFixed(1)} ppt` : `${diff.toFixed(1)} ppt`)
+      : (diff >= 0 ? `+${Math.round(diff).toLocaleString('id-ID')} Unit` : `${Math.round(diff).toLocaleString('id-ID')} Unit`);
+
+    const pctStr = (diff >= 0 ? '+' : '') + pctChange.toFixed(1) + '%';
+
+    return { diff, pctChange, diffStr, pctStr, trend, badgeText };
+  }
+
+  function renderSbiComparison() {
+    if (!sbiData || !sbiData.records) return;
+
+    const baseRecs = getSbiRecordsForFilter(sbiCompareBaseYear, sbiCompareMonthFilter);
+    const targetRecs = getSbiRecordsForFilter(sbiCompareTargetYear, sbiCompareMonthFilter);
+
+    const mBase = computeSbiRecordMetrics(baseRecs);
+    const mTarget = computeSbiRecordMetrics(targetRecs);
+
+    // 1. Update Labels
+    const chartMLabel = document.getElementById('sbi-cmp-chart-m-label');
+    if (chartMLabel) chartMLabel.textContent = `${sbiCompareBaseYear} vs ${sbiCompareTargetYear}`;
+
+    const chartKLabel = document.getElementById('sbi-cmp-chart-k-label');
+    if (chartKLabel) chartKLabel.textContent = `${sbiCompareBaseYear} vs ${sbiCompareTargetYear}`;
+
+    const tblLabel = document.getElementById('sbi-cmp-tbl-label');
+    if (tblLabel) {
+      const monthNamesFullId = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      const pMap = {
+        'all': 'Semua Bulan / 1 Tahun Penuh',
+        'ytd': `Januari s/d ${monthNamesFullId[new Date().getMonth()]} (YTD)`,
+        'Q1': 'Kuartal 1 (Jan - Mar)',
+        'Q2': 'Kuartal 2 (Apr - Jun)',
+        'Q3': 'Kuartal 3 (Jul - Sep)',
+        'Q4': 'Kuartal 4 (Okt - Des)',
+        'H1': 'Semester 1 (Jan - Jun)'
+      };
+      tblLabel.textContent = `Tahun ${sbiCompareBaseYear} ke ${sbiCompareTargetYear} • ${pMap[sbiCompareMonthFilter] || 'Semua Bulan'}`;
+    }
+
+    const thBase = document.getElementById('th-sbi-cmp-base');
+    if (thBase) thBase.textContent = `Tahun ${sbiCompareBaseYear}`;
+
+    const thTarget = document.getElementById('th-sbi-cmp-target');
+    if (thTarget) thTarget.textContent = `Tahun ${sbiCompareTargetYear}`;
+
+    // 2. Update 5 Hero Delta Cards
+    const setElemText = (id, text) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    };
+    const setBadge = (id, deltaObj) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.className = `sbi-trend-badge ${deltaObj.trend}`;
+        el.textContent = deltaObj.badgeText;
+      }
+    };
+
+    // A. Potensi DEC
+    const dDec = formatSbiDelta(mBase.dec, mTarget.dec);
+    setElemText('sbi-cmp-dec-target', mTarget.dec.toLocaleString('id-ID'));
+    setElemText('sbi-cmp-dec-base', mBase.dec.toLocaleString('id-ID'));
+    setElemText('sbi-cmp-dec-diff', dDec.diffStr);
+    setBadge('sbi-cmp-dec-badge', dDec);
+
+    // B. Realisasi Datang CAI
+    const dCai = formatSbiDelta(mBase.cai, mTarget.cai);
+    setElemText('sbi-cmp-cai-target', mTarget.cai.toLocaleString('id-ID'));
+    setElemText('sbi-cmp-cai-base', mBase.cai.toLocaleString('id-ID'));
+    setElemText('sbi-cmp-cai-diff', dCai.diffStr);
+    setBadge('sbi-cmp-cai-badge', dCai);
+
+    // C. Rasio Kehadiran (% CAI)
+    const dRate = formatSbiDelta(mBase.caiRate, mTarget.caiRate, true);
+    setElemText('sbi-cmp-rate-target', mTarget.caiRate.toFixed(1) + '%');
+    setElemText('sbi-cmp-rate-base', mBase.caiRate.toFixed(1) + '%');
+    setElemText('sbi-cmp-rate-diff', dRate.diffStr);
+    setBadge('sbi-cmp-rate-badge', dRate);
+
+    // D. Unit Hybrid
+    const dHyb = formatSbiDelta(mBase.hybrid, mTarget.hybrid);
+    setElemText('sbi-cmp-hyb-target', mTarget.hybrid.toLocaleString('id-ID'));
+    setElemText('sbi-cmp-hyb-base', mBase.hybrid.toLocaleString('id-ID'));
+    setElemText('sbi-cmp-hyb-diff', dHyb.diffStr);
+    setBadge('sbi-cmp-hyb-badge', dHyb);
+
+    // E. Pelanggan HOT
+    const dHot = formatSbiDelta(mBase.hot, mTarget.hot);
+    setElemText('sbi-cmp-hot-target', mTarget.hot.toLocaleString('id-ID'));
+    setElemText('sbi-cmp-hot-base', mBase.hot.toLocaleString('id-ID'));
+    setElemText('sbi-cmp-hot-diff', dHot.diffStr);
+    setBadge('sbi-cmp-hot-badge', dHot);
+
+    // 3. Render Charts
+    renderSbiCompareMonthlyChart();
+    renderSbiCompareMetricsChart(mBase, mTarget);
+
+    // 4. Render Table Matrix
+    renderSbiCompareTable(mBase, mTarget);
+  }
+
+  function renderSbiCompareMonthlyChart() {
+    const canvas = document.getElementById('chart-sbi-compare-monthly');
+    if (!canvas) return;
+
+    if (sbiChartInstances.compareMonthly) {
+      sbiChartInstances.compareMonthly.destroy();
+    }
+
+    const allowedMonths = sbiMonthFilterMap[sbiCompareMonthFilter] || sbiMonthFilterMap['all'];
+    const labels = allowedMonths.map(m => sbiMonthLabels[m - 1]);
+
+    const baseMonthly = new Array(allowedMonths.length).fill(0);
+    const targetMonthly = new Array(allowedMonths.length).fill(0);
+
+    if (sbiData && sbiData.records) {
+      sbiData.records.forEach(r => {
+        const yr = String(r.year);
+        const mNum = parseInt(r.month_num, 10);
+        const mIdx = allowedMonths.indexOf(mNum);
+        if (mIdx === -1) return;
+
+        const isCai = String(r.cai || '').toUpperCase() === 'CAI';
+        const val = (sbiCompareMonthlyMetric === 'cai') ? (isCai ? 1 : 0) : 1;
+
+        if (yr === sbiCompareBaseYear) {
+          baseMonthly[mIdx] += val;
+        } else if (yr === sbiCompareTargetYear) {
+          targetMonthly[mIdx] += val;
+        }
+      });
+    }
+
+    const metricTitle = sbiCompareMonthlyMetric === 'cai' ? 'Realisasi CAI' : 'Potensi DEC';
+
+    sbiChartInstances.compareMonthly = new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [
+          {
+            label: `${metricTitle} ${sbiCompareBaseYear}`,
+            data: baseMonthly,
+            borderColor: '#64748b',
+            backgroundColor: 'rgba(100, 116, 139, 0.15)',
+            borderWidth: 2,
+            borderDash: [5, 4],
+            pointBackgroundColor: '#64748b',
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            tension: 0.25,
+            fill: false
+          },
+          {
+            label: `${metricTitle} ${sbiCompareTargetYear}`,
+            data: targetMonthly,
+            borderColor: sbiCompareMonthlyMetric === 'cai' ? '#059669' : '#2563eb',
+            backgroundColor: sbiCompareMonthlyMetric === 'cai' ? 'rgba(5, 150, 105, 0.1)' : 'rgba(37, 99, 235, 0.1)',
+            borderWidth: 2.5,
+            pointBackgroundColor: sbiCompareMonthlyMetric === 'cai' ? '#059669' : '#2563eb',
+            pointRadius: 4.5,
+            pointHoverRadius: 7,
+            tension: 0.25,
+            fill: true
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'top', labels: { boxWidth: 12, font: { size: 10.5, weight: '700' } } },
+          tooltip: {
+            callbacks: {
+              afterBody: (items) => {
+                if (items.length >= 2) {
+                  const bVal = items[0].raw || 0;
+                  const tVal = items[1].raw || 0;
+                  const diff = tVal - bVal;
+                  const pct = bVal > 0 ? ((diff / bVal) * 100).toFixed(1) + '%' : (tVal > 0 ? '+100%' : '0%');
+                  return `\nSelisih: ${diff >= 0 ? '+' : ''}${diff} Unit (${diff >= 0 ? '+' : ''}${pct})`;
+                }
+                return '';
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: { color: '#f1f5f9' },
+            ticks: { font: { size: 10 } }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { font: { size: 10, weight: '600' } }
+          }
+        }
+      }
+    });
+  }
+
+  function renderSbiCompareMetricsChart(mBase, mTarget) {
+    const canvas = document.getElementById('chart-sbi-compare-metrics');
+    if (!canvas) return;
+
+    if (sbiChartInstances.compareMetrics) {
+      sbiChartInstances.compareMetrics.destroy();
+    }
+
+    const metricLabels = ['Potensi DEC', 'Datang CAI', 'Hybrid HEV', 'Pelanggan HOT', 'Non-LCGC', 'Retail', 'T-Care Aktif'];
+    const baseData = [mBase.dec, mBase.cai, mBase.hybrid, mBase.hot, mBase.nonLcgc, mBase.retail, mBase.tcare];
+    const targetData = [mTarget.dec, mTarget.cai, mTarget.hybrid, mTarget.hot, mTarget.nonLcgc, mTarget.retail, mTarget.tcare];
+
+    sbiChartInstances.compareMetrics = new Chart(canvas, {
+      type: 'bar',
+      data: {
+        labels: metricLabels,
+        datasets: [
+          {
+            label: `Tahun ${sbiCompareBaseYear}`,
+            data: baseData,
+            backgroundColor: 'rgba(148, 163, 184, 0.85)',
+            borderColor: '#94a3b8',
+            borderWidth: 1,
+            borderRadius: 4
+          },
+          {
+            label: `Tahun ${sbiCompareTargetYear}`,
+            data: targetData,
+            backgroundColor: 'rgba(37, 99, 235, 0.85)',
+            borderColor: '#1d4ed8',
+            borderWidth: 1,
+            borderRadius: 4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'top', labels: { boxWidth: 12, font: { size: 10.5, weight: '700' } } },
+          tooltip: {
+            callbacks: {
+              afterBody: (items) => {
+                if (items.length >= 2) {
+                  const bVal = items[0].raw || 0;
+                  const tVal = items[1].raw || 0;
+                  const diff = tVal - bVal;
+                  const pct = bVal > 0 ? ((diff / bVal) * 100).toFixed(1) + '%' : (tVal > 0 ? '+100%' : '0%');
+                  return `\nSelisih: ${diff >= 0 ? '+' : ''}${diff} Unit (${diff >= 0 ? '+' : ''}${pct})`;
+                }
+                return '';
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: { color: '#f1f5f9' },
+            ticks: { font: { size: 10 } }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { font: { size: 9.5, weight: '600' } }
+          }
+        }
+      }
+    });
+  }
+
+  function renderSbiCompareTable(mBase, mTarget) {
+    const tbody = document.getElementById('sbi-compare-tbody');
+    if (!tbody) return;
+
+    const rows = [
+      // Section 1: Volume & Kehadiran Servis
+      {
+        category: 'VOLUME & REALISASI SERVIS',
+        icon: '🎯',
+        name: 'Total Potensi Servis (DEC)',
+        base: mBase.dec,
+        target: mTarget.dec,
+        isRate: false,
+        unit: 'Unit',
+        note: 'Total unit yang terjadwal servis berkala dalam database SBI'
+      },
+      {
+        icon: '✅',
+        name: 'Realisasi Hadir Servis (CAI)',
+        base: mBase.cai,
+        target: mTarget.cai,
+        isRate: false,
+        unit: 'Unit',
+        note: 'Unit yang berhasil datang dan melakukan servis di bengkel'
+      },
+      {
+        icon: '⏳',
+        name: 'Belum Hadir Servis (NOT CAI)',
+        base: mBase.notCai,
+        target: mTarget.notCai,
+        isRate: false,
+        inverse: true,
+        unit: 'Unit',
+        note: 'Unit belum hadir / tertunda; angka lebih rendah menunjukkan efisiensi follow-up'
+      },
+      {
+        icon: '📈',
+        name: 'Tingkat Kehadiran (% CAI / Acv)',
+        base: mBase.caiRate,
+        target: mTarget.caiRate,
+        isRate: true,
+        unit: '%',
+        note: 'Persentase keberhasilan konversi potensi DEC menjadi realisasi servis'
+      },
+
+      // Section 2: Elektrifikasi & Karakter Unit
+      {
+        category: 'ELEKTRIFIKASI & KATEGORI KENDARAAN',
+        icon: '⚡',
+        name: 'Unit Hybrid Electric (HEV)',
+        base: mBase.hybrid,
+        target: mTarget.hybrid,
+        isRate: false,
+        unit: 'Unit',
+        note: 'Kendaraan elektrifikasi Toyota (Innova Zenix, Yaris Cross HEV, dll)'
+      },
+      {
+        icon: '🔋',
+        name: 'Pangsa Hybrid (% dari Total Potensi)',
+        base: mBase.hybPct,
+        target: mTarget.hybPct,
+        isRate: true,
+        unit: '%',
+        note: 'Proporsi adopsi kendaraan ramah lingkungan di portofolio SBI'
+      },
+      {
+        icon: '🚙',
+        name: 'Unit Non-LCGC',
+        base: mBase.nonLcgc,
+        target: mTarget.nonLcgc,
+        isRate: false,
+        unit: 'Unit',
+        note: 'Kendaraan segmen menengah-atas (Avanza, Veloz, Rush, Innova, Fortuner)'
+      },
+      {
+        icon: '🚗',
+        name: 'Unit LCGC (Calya & Agya)',
+        base: mBase.lcgc,
+        target: mTarget.lcgc,
+        isRate: false,
+        unit: 'Unit',
+        note: 'Kendaraan segmen entry level / LCGC'
+      },
+
+      // Section 3: Segmentasi Loyalitas (Judgement TAM)
+      {
+        category: 'SEGMENTASI LOYALITAS PELANGGAN (TAM)',
+        icon: '🔥',
+        name: 'Pelanggan HOT (Loyal KC)',
+        base: mBase.hot,
+        target: mTarget.hot,
+        isRate: false,
+        unit: 'Unit',
+        note: 'Pelanggan paling loyal dan selalu servis di Tunas Kiaracondong'
+      },
+      {
+        icon: '⭐',
+        name: 'Pelanggan HIGH (Potensi Tinggi)',
+        base: mBase.high,
+        target: mTarget.high,
+        isRate: false,
+        unit: 'Unit',
+        note: 'Pelanggan dengan rekam jejak loyalitas servis yang kuat'
+      },
+      {
+        icon: '🟡',
+        name: 'Pelanggan MEDIUM (Peluang Retensi)',
+        base: mBase.med,
+        target: mTarget.med,
+        isRate: false,
+        unit: 'Unit',
+        note: 'Pelanggan potensial yang membutuhkan pendekatan pengingat servis'
+      },
+      {
+        icon: '⚠️',
+        name: 'Resiko Churn (Potencial Loss)',
+        base: mBase.potLoss,
+        target: mTarget.potLoss,
+        isRate: false,
+        inverse: true,
+        unit: 'Unit',
+        note: 'Pelanggan berisiko pindah bengkel; penurunan angka berarti retensi membaik'
+      },
+      {
+        icon: '🌱',
+        name: 'Pelanggan Baru (New Cust Potency)',
+        base: mBase.newCust,
+        target: mTarget.newCust,
+        isRate: false,
+        unit: 'Unit',
+        note: 'Pelanggan baru pertama kali terdata dalam database SBI'
+      },
+
+      // Section 4: Segmen Pelanggan & T-Care
+      {
+        category: 'SEGMEN PELANGGAN & PROGRAM T-CARE',
+        icon: '👤',
+        name: 'Pelanggan Retail (Perorangan)',
+        base: mBase.retail,
+        target: mTarget.retail,
+        isRate: false,
+        unit: 'Unit',
+        note: 'Pemilik mobil pribadi perorangan'
+      },
+      {
+        icon: '🏢',
+        name: 'Pelanggan Fleet (Armada / Perusahaan)',
+        base: mBase.fleet,
+        target: mTarget.fleet,
+        isRate: false,
+        unit: 'Unit',
+        note: 'Kendaraan operasional perusahaan & instansi'
+      },
+      {
+        icon: '🛡️',
+        name: 'Program T-Care (Status ACTIVE)',
+        base: mBase.tcare,
+        target: mTarget.tcare,
+        isRate: false,
+        unit: 'Unit',
+        note: 'Kendaraan yang memiliki hak gratis servis berkala T-Care aktif'
+      },
+
+      // Section 5: Service Advisor (SS)
+      {
+        category: 'PERFORMA SERVICE ADVISOR (SS)',
+        icon: '👨‍🔧',
+        name: 'SS Feryanto',
+        base: mBase.ssFery,
+        target: mTarget.ssFery,
+        isRate: false,
+        unit: 'Unit',
+        note: 'Volume penanganan follow-up dan penerimaan oleh SS Feryanto'
+      },
+      {
+        icon: '👨‍🔧',
+        name: 'SS Muhammad Caisariva',
+        base: mBase.ssCaisar,
+        target: mTarget.ssCaisar,
+        isRate: false,
+        unit: 'Unit',
+        note: 'Volume penanganan follow-up dan penerimaan oleh SS Caisariva'
+      },
+      {
+        icon: '👨‍🔧',
+        name: 'SS Alvin',
+        base: mBase.ssAlvin,
+        target: mTarget.ssAlvin,
+        isRate: false,
+        unit: 'Unit',
+        note: 'Volume penanganan follow-up dan penerimaan oleh SS Alvin'
+      },
+
+      // Section 6: Zonasi Wilayah
+      {
+        category: 'ZONASI WILAYAH PELANGGAN',
+        icon: '📍',
+        name: 'Ring 1 (Wilayah Inti Bengkel KC)',
+        base: mBase.ring1,
+        target: mTarget.ring1,
+        isRate: false,
+        unit: 'Unit',
+        note: 'Pelanggan berdomisili paling dekat dengan bengkel Tunas Kiaracondong'
+      }
+    ];
+
+    let html = '';
+    let currentCat = '';
+
+    rows.forEach(r => {
+      if (r.category && r.category !== currentCat) {
+        currentCat = r.category;
+        html += `
+        <tr style="background: #f8fafc; border-top: 1.5px solid #e2e8f0; border-bottom: 1.5px solid #e2e8f0;">
+          <td colspan="7" style="font-size: 11px; font-weight: 800; color: #1e293b; letter-spacing: 0.5px; padding: 7px 12px; text-transform: uppercase;">
+            ${currentCat}
+          </td>
+        </tr>
+      `;
+      }
+
+      const d = formatSbiDelta(r.base, r.target, r.isRate, r.inverse);
+      const baseDisplay = r.isRate ? r.base.toFixed(1) + '%' : r.base.toLocaleString('id-ID');
+      const targetDisplay = r.isRate ? r.target.toFixed(1) + '%' : r.target.toLocaleString('id-ID');
+      const diffColor = d.trend === 'up' ? '#15803d' : (d.trend === 'down' ? '#b91c1c' : '#475569');
+
+      html += `
+      <tr>
+        <td style="font-weight: 600; color: #0f172a;">
+          <span style="margin-right: 6px;">${r.icon}</span>${r.name}
+        </td>
+        <td style="font-weight: 700; color: #475569;">${baseDisplay}</td>
+        <td style="font-weight: 800; color: #0f172a;">${targetDisplay}</td>
+        <td style="font-weight: 800; color: ${diffColor};">${d.diffStr}</td>
+        <td style="font-weight: 700; color: ${diffColor};">${d.pctStr}</td>
+        <td style="text-align: center;">
+          <span class="sbi-trend-badge ${d.trend}">${d.badgeText}</span>
+        </td>
+        <td style="font-size: 11px; color: #64748b; line-height: 1.35;">${r.note}</td>
+      </tr>
+    `;
+    });
+
+    tbody.innerHTML = html;
+  }
+
+  function renderSbi() {
+    if (!sbiData) return;
+    initSbiEvents();
+    initSbiCompareEvents();
+    updateSbiMonthPillBadges();
+    renderSbiComparison();
+    applySbiFiltersAndRender();
+  }
+
+
+  // ==========================================================================
+  // T-CARE EXECUTIVE INTELLIGENCE & RETENTION DASHBOARD
+  // Layout faithfully following Google Sheet "DASHBOARD"
+  // ==========================================================================
+  let tcareCurrentMatrixTab = 'by_customer_type';
+  let tcareRawPage = 1;
+  let tcareRawPageSize = 25;
+  let tcareFilteredRecords = [];
+  let tcareActiveQuickFilter = 'all';
+  let tcareEventsInitialized = false;
+
+  const TCARE_GSHEET_ID = '1ZjHhEWivPdj9eACghYUV3fZ3bbieycUpXdytmEnfkIk';
+
+  function parseTcareDashboardCsv(dashCsvText, rawCsvText, existingData) {
+    const dRows = parseGSheetCSV(dashCsvText);
+    if (!dRows || dRows.length < 150) return null;
+
+    const g = (r1, c1) => ((dRows[r1 - 1] && dRows[r1 - 1][c1 - 1]) ? String(dRows[r1 - 1][c1 - 1]).trim() : '');
+    const toInt = (val) => Math.round(cleanGSheetNum(val)) || 0;
+    const toPct = (val) => {
+      const s = String(val || '').trim();
+      if (!s) return '0.0%';
+      if (s.includes('%')) return s;
+      const f = parseFloat(s.replace(',', '.'));
+      return isNaN(f) ? s : `${(f <= 1.05 ? f * 100 : f).toFixed(1)}%`;
+    };
+
+    const program_summary = [13, 14, 15, 16].map(r => ({
+      program: g(r, 2),
+      dec: toInt(g(r, 3)),
+      same_outlet: { volume: toInt(g(r, 4)), rate: toPct(g(r, 5)) },
+      tunas_group: { volume: toInt(g(r, 6)), rate: toPct(g(r, 7)) },
+      other_dealer: { volume: toInt(g(r, 8)), rate: toPct(g(r, 9)) },
+      total_cai: toInt(g(r, 10)),
+      overall_rate: toPct(g(r, 11))
+    })).filter(p => p.program);
+
+    const komposisi = {
+      customer_type: {
+        retail: { count: toInt(g(8, 26)), rate: toPct(g(8, 27)) },
+        fleet: { count: toInt(g(9, 26)), rate: toPct(g(9, 27)) }
+      },
+      ring_area: {
+        ring1: { count: toInt(g(10, 26)), rate: toPct(g(10, 27)) },
+        ring2: { count: toInt(g(11, 26)), rate: toPct(g(11, 27)) },
+        ring3: { count: toInt(g(12, 26)), rate: toPct(g(12, 27)) },
+        out_of_area: { count: toInt(g(13, 26)), rate: toPct(g(13, 27)) }
+      },
+      punctuality: {
+        punctual: { count: toInt(g(18, 26)), rate: toPct(g(18, 27)) },
+        non_punctual: { count: toInt(g(19, 26)), rate: toPct(g(19, 27)) }
+      },
+      vehicle_type: {
+        middle_low: { count: toInt(g(22, 26)), rate: toPct(g(22, 27)) },
+        middle_up: { count: toInt(g(23, 26)), rate: toPct(g(23, 27)) },
+        hybrid: { count: toInt(g(24, 26)), rate: toPct(g(24, 27)) }
+      }
+    };
+
+    const mNames = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th'];
+    const cai_own_sales_by_program = [7, 8, 9].map(r => {
+      const rates = {};
+      mNames.forEach((mk, idx) => { rates[mk] = toPct(g(r, 16 + idx)); });
+      return { program: g(r, 14), potensi: toInt(g(r, 15)), rates };
+    }).filter(x => x.program);
+
+    const cai_own_sales_by_vehicle_type = [41, 42, 43].map(r => {
+      const rates = {};
+      mNames.forEach((mk, idx) => { rates[mk] = toPct(g(r, 16 + idx)); });
+      return { category: g(r, 14), potensi: toInt(g(r, 15)), rates };
+    }).filter(x => x.category);
+
+    const customer_type_comparison = {
+      retail: {
+        t_care: { potensi: toInt(g(35, 4)), cai: toInt(g(36, 4)), rate: toPct(g(37, 4)) },
+        t_care_lite: { potensi: toInt(g(35, 6)), cai: toInt(g(36, 6)), rate: toPct(g(37, 6)) },
+        t_care_lite_plus: { potensi: toInt(g(35, 8)), cai: toInt(g(36, 8)), rate: toPct(g(37, 8)) }
+      },
+      fleet: {
+        t_care: { potensi: toInt(g(40, 4)), cai: toInt(g(41, 4)), rate: toPct(g(42, 4)) },
+        t_care_lite: { potensi: toInt(g(40, 6)), cai: toInt(g(41, 6)), rate: toPct(g(42, 6)) },
+        t_care_lite_plus: { potensi: toInt(g(40, 8)), cai: toInt(g(41, 8)), rate: toPct(g(42, 8)) }
+      }
+    };
+
+    const retention_potency_summary = [117, 118, 119, 121].map(r => {
+      const milestones = {};
+      mNames.forEach((mk, idx) => {
+        const bc = 3 + idx * 3;
+        milestones[mk] = { potensi: toInt(g(r, bc)), cai: toInt(g(r, bc + 1)), rate: toPct(g(r, bc + 2)) };
+      });
+      return { program: g(r, 2), milestones };
+    }).filter(x => x.program);
+
+    const parseSegRow = (r, catName, progName) => {
+      const intervals = {};
+      mNames.forEach((mk, idx) => {
+        const bc = 4 + idx * 6;
+        intervals[mk] = {
+          potensi: toInt(g(r, bc)),
+          same_outlet: toInt(g(r, bc + 1)),
+          tunas_group: toInt(g(r, bc + 2)),
+          other_dealer: toInt(g(r, bc + 3)),
+          cai: toInt(g(r, bc + 4)),
+          rate: toPct(g(r, bc + 5))
+        };
+      });
+      const cumulative = {
+        potensi: toInt(g(r, 46)),
+        same_outlet: toInt(g(r, 47)),
+        tunas_group: toInt(g(r, 48)),
+        other_dealer: toInt(g(r, 49)),
+        total_own_sales: toInt(g(r, 50)),
+        pct_so: toPct(g(r, 51)),
+        pct_tg: toPct(g(r, 52)),
+        pct_od: toPct(g(r, 53)),
+        pct_total_rate: toPct(g(r, 54))
+      };
+      return { category: catName, program: progName, intervals, cumulative };
+    };
+
+    const segmented_matrices = {
+      by_customer_type: [
+        parseSegRow(137, 'RETAIL', 'T-CARE'), parseSegRow(138, 'RETAIL', 'T-CARE LITE'),
+        parseSegRow(139, 'RETAIL', 'T-CARE LITE+'), parseSegRow(140, 'TOTAL RETAIL', 'ALL PROGRAMS'),
+        parseSegRow(142, 'FLEET', 'T-CARE'), parseSegRow(143, 'FLEET', 'T-CARE LITE'),
+        parseSegRow(144, 'FLEET', 'T-CARE LITE+'), parseSegRow(145, 'TOTAL FLEET', 'ALL PROGRAMS'),
+        parseSegRow(147, 'TOTAL POTENSI', 'T-CARE'), parseSegRow(148, 'TOTAL POTENSI', 'T-CARE LITE'),
+        parseSegRow(149, 'TOTAL POTENSI', 'T-CARE LITE+'), parseSegRow(150, 'GRAND TOTAL', 'ALL PROGRAMS')
+      ],
+      by_vehicle_type: [
+        parseSegRow(154, 'MIDDLE - LOW', 'T-CARE'), parseSegRow(155, 'MIDDLE - LOW', 'T-CARE LITE'),
+        parseSegRow(156, 'MIDDLE - LOW', 'T-CARE LITE+'), parseSegRow(158, 'MIDDLE - UP', 'T-CARE'),
+        parseSegRow(160, 'HYBRID', 'T-CARE')
+      ],
+      by_ring_area: [
+        parseSegRow(164, 'RING 1', 'T-CARE'), parseSegRow(165, 'RING 1', 'T-CARE LITE'),
+        parseSegRow(166, 'RING 1', 'T-CARE LITE+'), parseSegRow(168, 'RING 2', 'T-CARE'),
+        parseSegRow(169, 'RING 2', 'T-CARE LITE'), parseSegRow(170, 'RING 2', 'T-CARE LITE+'),
+        parseSegRow(172, 'RING 3', 'T-CARE'), parseSegRow(173, 'RING 3', 'T-CARE LITE'),
+        parseSegRow(174, 'RING 3', 'T-CARE LITE+'), parseSegRow(176, 'OUT OF AREA', 'T-CARE'),
+        parseSegRow(177, 'OUT OF AREA', 'T-CARE LITE'), parseSegRow(178, 'OUT OF AREA', 'T-CARE LITE+')
+      ]
+    };
+
+    let records = existingData?.records || [];
+    if (rawCsvText && !rawCsvText.includes('<!DOCTYPE')) {
+      const rawRows = parseGSheetCSV(rawCsvText);
+      const parsedRecs = [];
+      for (let i = 1; i < rawRows.length; i++) {
+        const r = rawRows[i];
+        const vin = (r[0] || '').trim();
+        if (!vin) continue;
+        parsedRecs.push({
+          id: i,
+          vin,
+          model: (r[1] || '').trim(),
+          delivery_date: (r[2] || '').trim(),
+          dec_month: (r[4] || '').trim(),
+          dec_year: (r[5] || '').trim(),
+          dec_ym: (r[6] || '').trim(),
+          sales_person: (r[9] || '').trim(),
+          spv: (r[10] || '').trim(),
+          customer_name: (r[11] || '').trim(),
+          phone: (r[12] || '').trim(),
+          address: (r[14] || '').trim(),
+          ring_area: (r[15] || '').trim(),
+          cust_type: (r[16] || '').trim(),
+          vehicle_category: (r[17] || '').trim(),
+          lcgc: (r[18] || '').trim(),
+          program: (r[19] || '').trim(),
+          last_service: (r[21] || '').trim(),
+          last_service_date: (r[22] || '').trim(),
+          last_dealer: (r[28] || '').trim(),
+          habit_status: (r[29] || '').trim(),
+          dlr_status: (r[32] || '').trim(),
+          last_fu_history: (r[33] || '').trim()
+        });
+      }
+      if (parsedRecs.length > 0) records = parsedRecs;
+    }
+
+    return {
+      ...(existingData || {}),
+      meta: {
+        ...(existingData?.meta || {}),
+        title: 'T-Care Executive Intelligence & Retention Dashboard',
+        branch: 'Tunas Toyota Kiaracondong (#146)',
+        source_spreadsheet_id: TCARE_GSHEET_ID,
+        gid: '208980240',
+        sheet_name: 'DASHBOARD',
+        updated_at: new Date().toISOString(),
+        total_raw_records: records.length,
+        source: 'live_google_sheets'
+      },
+      program_summary,
+      komposisi,
+      lcgc_comparison: {
+        non_lcgc: { count: toInt(g(34, 10)), rate: toPct(g(33, 11)) },
+        lcgc: { count: toInt(g(35, 10)), rate: toPct(g(34, 11)) }
+      },
+      channel_breakdown_by_program: {
+        programs: ['T-CARE', 'T-CARE LITE', 'T-CARE LITE+'],
+        series: {
+          dec: [toInt(g(21, 4)), toInt(g(22, 4)), toInt(g(23, 4))],
+          same_outlet: [toInt(g(21, 5)), toInt(g(22, 5)), toInt(g(23, 5))],
+          tunas_group: [toInt(g(21, 6)), toInt(g(22, 6)), toInt(g(23, 6))],
+          other_dealer: [toInt(g(21, 7)), toInt(g(22, 7)), toInt(g(23, 7))]
+        }
+      },
+      cai_own_sales_by_program,
+      cai_own_sales_by_vehicle_type,
+      customer_type_comparison,
+      retention_potency_today: {
+        '1st': toPct(g(113, 7)), '2nd': toPct(g(113, 8)), '3rd': toPct(g(113, 9)),
+        '4th': toPct(g(113, 10)), '5th': toPct(g(113, 11)), '6th': toPct(g(113, 12)), '7th': toPct(g(113, 13))
+      },
+      retention_potency_summary,
+      segmented_matrices,
+      records
+    };
+  }
+
+  async function fetchAndUpdateTcareLive() {
+    const dashUrl = `https://docs.google.com/spreadsheets/d/${TCARE_GSHEET_ID}/export?format=csv&gid=208980240&_t=${Date.now()}`;
+    const rawUrl = `https://docs.google.com/spreadsheets/d/${TCARE_GSHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent('RAW DATA T-CARE')}&_t=${Date.now()}`;
+    const [rDash, rRaw] = await Promise.all([
+      fetch(dashUrl, { cache: 'no-store' }),
+      fetch(rawUrl, { cache: 'no-store' }).catch(() => null)
+    ]);
+    if (!rDash.ok) throw new Error('HTTP ' + rDash.status);
+    const dashCsv = await rDash.text();
+    if (!dashCsv || dashCsv.includes('<!DOCTYPE')) throw new Error('Invalid T-Care CSV');
+    const rawCsv = (rRaw && rRaw.ok) ? await rRaw.text() : '';
+    const parsed = parseTcareDashboardCsv(dashCsv, rawCsv, tcareData);
+    if (parsed) {
+      tcareData = parsed;
+      try { localStorage.setItem('bengkel_custom_tcare_data', JSON.stringify(tcareData)); } catch (e) { }
+      console.log('[OK] T-Care synced live from Google Sheets:', tcareData.records?.length, 'records');
+      renderTcare();
+      return tcareData;
+    }
+    return null;
+  }
+
+  async function loadTcareData() {
+    let serverTc = null;
+    try {
+      const res = await fetch('data/tcare_data.json?v=' + Date.now(), { cache: 'no-store' });
+      if (res.ok) serverTc = await res.json();
+    } catch (err) {
+      console.warn('Error loading T-Care JSON:', err);
+    }
+
+    let cachedTc = null;
+    try {
+      const raw = localStorage.getItem('bengkel_custom_tcare_data');
+      if (raw) cachedTc = JSON.parse(raw);
+    } catch (e) {
+      localStorage.removeItem('bengkel_custom_tcare_data');
+    }
+
+    const sTime = serverTc?.meta?.updated_at ? new Date(serverTc.meta.updated_at).getTime() : 0;
+    const cTime = cachedTc?.meta?.updated_at ? new Date(cachedTc.meta.updated_at).getTime() : 0;
+    if (cachedTc && cachedTc.program_summary && cTime >= sTime) {
+      tcareData = cachedTc;
+    } else if (serverTc) {
+      tcareData = serverTc;
+    }
+
+    if (tcareData) {
+      console.log('T-Care data loaded:', tcareData?.records?.length, 'records');
+      renderTcare();
+    }
+
+    fetchAndUpdateTcareLive().catch(err => console.warn('Background T-Care live sync warning:', err));
+  }
+
+  function initTcareEvents() {
+    if (tcareEventsInitialized) return;
+    tcareEventsInitialized = true;
+
+    // Matrix Sub-Tabs
+    document.querySelectorAll('.btn-tcare-matrix-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.btn-tcare-matrix-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        tcareCurrentMatrixTab = btn.getAttribute('data-matrix') || 'by_customer_type';
+        renderTcareSegmentedMatrix();
+      });
+    });
+
+    // Raw Filter dropdowns & Period Filter
+    ['tcare-filter-period', 'tcare-raw-filter-program', 'tcare-raw-filter-ring', 'tcare-raw-filter-custtype', 'tcare-raw-filter-vcat', 'tcare-raw-filter-dealer'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('change', () => {
+          tcareRawPage = 1;
+          applyTcareRawFiltersAndRender();
+        });
+      }
+    });
+
+    // Raw Search Input
+    const searchInp = document.getElementById('tcare-raw-search-input');
+    if (searchInp) {
+      searchInp.addEventListener('input', () => {
+        tcareRawPage = 1;
+        applyTcareRawFiltersAndRender();
+      });
+    }
+
+    // Quick Filter Pills
+    document.querySelectorAll('[data-tcare-quick]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-tcare-quick]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        tcareActiveQuickFilter = btn.getAttribute('data-tcare-quick') || 'all';
+        tcareRawPage = 1;
+        applyTcareRawFiltersAndRender();
+      });
+    });
+
+    // Page Size Select
+    const pageSizeSelect = document.getElementById('tcare-raw-page-size');
+    if (pageSizeSelect) {
+      pageSizeSelect.addEventListener('change', (e) => {
+        tcareRawPageSize = e.target.value === 'all' ? 999999 : parseInt(e.target.value, 10);
+        tcareRawPage = 1;
+        renderTcareRawTable();
+      });
+    }
+
+    // Export CSV
+    const btnExport = document.getElementById('btn-export-tcare-raw');
+    if (btnExport) {
+      btnExport.addEventListener('click', exportTcareRawCsv);
+    }
+
+    // Sync Button
+    const btnSync = document.getElementById('btn-sync-tcare');
+    if (btnSync) {
+      btnSync.addEventListener('click', syncTcareData);
+    }
+
+    // Modal Close
+    const modalClose = document.getElementById('btn-close-tcare-modal');
+    const modal = document.getElementById('tcare-detail-modal');
+    if (modalClose && modal) {
+      modalClose.addEventListener('click', () => {
+        modal.classList.remove('active');
+      });
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('active');
+      });
+    }
+  }
+
+  async function syncTcareData() {
+    const btn = document.getElementById('btn-sync-tcare');
+    const spinIcon = document.getElementById('tcare-sync-spinner');
+    try {
+      if (btn) btn.disabled = true;
+      if (spinIcon) spinIcon.style.animation = 'spin 0.8s linear infinite';
+      let liveOk = false;
+      try {
+        await fetchAndUpdateTcareLive();
+        liveOk = true;
+      } catch (e) {
+        console.warn('Direct T-Care live sync warning, trying backend API...', e);
+      }
+      if (!liveOk) {
+        const resp = await fetch('api/sync_tcare.php');
+        if (resp.ok) {
+          await loadTcareData();
+          liveOk = true;
+        }
+      }
+      if (!liveOk) throw new Error('Tidak dapat mengambil data T-Care dari Google Sheets.');
+      if (typeof showFloatingToast === 'function') {
+        showFloatingToast('Data T-Care berhasil disinkronkan live dari Google Sheets!', 'success');
+      } else {
+        alert('Data T-Care berhasil disinkronkan!');
+      }
+    } catch (err) {
+      alert('Gagal sinkronisasi: ' + err.message);
+    } finally {
+      if (btn) btn.disabled = false;
+      if (spinIcon) spinIcon.style.animation = '';
+    }
+  }
+
+  function renderTcare() {
+    if (!tcareData) return;
+    initTcareEvents();
+    renderTcareMonitoringTable();
+    renderTcareCharacteristics();
+    renderTcareMilestoneSteppers();
+    renderTcareCustomerTypeCompare();
+    renderTcareMasterPotencyGrid();
+    renderTcareSegmentedMatrix();
+    renderTcareCharts();
+    applyTcareRawFiltersAndRender();
+  }
+
+  function renderTcareMonitoringTable() {
+    const tbody = document.getElementById('tcare-monitoring-tbody');
+    if (!tbody || !tcareData.program_summary) return;
+
+    tbody.innerHTML = tcareData.program_summary.map(item => {
+      const isTotal = item.program === 'TOTAL';
+      const trClass = isTotal ? 'style="background: #f1f5f9; font-weight: 800; border-top: 2px solid #cbd5e1;"' : '';
+      return `
+      <tr ${trClass}>
+        <td style="font-weight: 700; color: #0f172a;">${escapeHtml(item.program)}</td>
+        <td style="text-align: right; font-weight: 600;">${formatNumber(item.dec)}</td>
+        <td class="td-same-outlet" style="text-align: right;">${formatNumber(item.same_outlet.volume)}</td>
+        <td class="td-same-outlet" style="text-align: right; font-weight: 700;">${escapeHtml(item.same_outlet.rate)}</td>
+        <td class="td-tunas-group" style="text-align: right;">${formatNumber(item.tunas_group.volume)}</td>
+        <td class="td-tunas-group" style="text-align: right; font-weight: 700;">${escapeHtml(item.tunas_group.rate)}</td>
+        <td class="td-other-dealer" style="text-align: right;">${formatNumber(item.other_dealer.volume)}</td>
+        <td class="td-other-dealer" style="text-align: right; font-weight: 700;">${escapeHtml(item.other_dealer.rate)}</td>
+        <td class="td-total-rate" style="text-align: right;">${formatNumber(item.total_cai)}</td>
+        <td class="td-total-rate" style="text-align: right; color: #2563eb; font-weight: 800;">${escapeHtml(item.overall_rate)}</td>
+      </tr>
+    `;
+    }).join('');
+
+    // Update KPI bottom badges
+    const pMap = {};
+    tcareData.program_summary.forEach(p => { pMap[p.program] = p; });
+    if (pMap['T-CARE']) {
+      const elR = document.getElementById('kpi-tcare-rate');
+      const elV = document.getElementById('kpi-tcare-vol');
+      if (elR) elR.textContent = pMap['T-CARE'].overall_rate;
+      if (elV) elV.textContent = `${formatNumber(pMap['T-CARE'].total_cai)} / ${formatNumber(pMap['T-CARE'].dec)} DEC`;
+    }
+    if (pMap['T-CARE LITE']) {
+      const elR = document.getElementById('kpi-lite-rate');
+      const elV = document.getElementById('kpi-lite-vol');
+      if (elR) elR.textContent = pMap['T-CARE LITE'].overall_rate;
+      if (elV) elV.textContent = `${formatNumber(pMap['T-CARE LITE'].total_cai)} / ${formatNumber(pMap['T-CARE LITE'].dec)} DEC`;
+    }
+    if (pMap['T-CARE LITE+']) {
+      const elR = document.getElementById('kpi-liteplus-rate');
+      const elV = document.getElementById('kpi-liteplus-vol');
+      if (elR) elR.textContent = pMap['T-CARE LITE+'].overall_rate;
+      if (elV) elV.textContent = `${formatNumber(pMap['T-CARE LITE+'].total_cai)} / ${formatNumber(pMap['T-CARE LITE+'].dec)} DEC`;
+    }
+  }
+
+  function renderTcareCharacteristics() {
+    const k = tcareData.komposisi;
+    if (!k) return;
+
+    const setEl = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+
+    // Customer Type
+    if (k.customer_type) {
+      setEl('tcare-comp-retail', formatNumber(k.customer_type.retail?.count || 0));
+      setEl('tcare-comp-retail-pct', k.customer_type.retail?.rate || '0%');
+      setEl('tcare-comp-fleet', formatNumber(k.customer_type.fleet?.count || 0));
+      setEl('tcare-comp-fleet-pct', k.customer_type.fleet?.rate || '0%');
+    }
+
+    // Ring Area
+    if (k.ring_area) {
+      setEl('tcare-comp-r1', formatNumber(k.ring_area.ring1?.count || 0));
+      setEl('tcare-comp-r1-pct', k.ring_area.ring1?.rate || '0%');
+      setEl('tcare-comp-r2', formatNumber(k.ring_area.ring2?.count || 0));
+      setEl('tcare-comp-r2-pct', k.ring_area.ring2?.rate || '0%');
+      setEl('tcare-comp-r3', formatNumber(k.ring_area.ring3?.count || 0));
+      setEl('tcare-comp-r3-pct', k.ring_area.ring3?.rate || '0%');
+      setEl('tcare-comp-ooa', formatNumber(k.ring_area.out_of_area?.count || 0));
+      setEl('tcare-comp-ooa-pct', k.ring_area.out_of_area?.rate || '0%');
+    }
+
+    // Punctuality
+    if (k.punctuality) {
+      setEl('tcare-comp-punctual', formatNumber(k.punctuality.punctual?.count || 0));
+      setEl('tcare-comp-punctual-pct', k.punctuality.punctual?.rate || '0%');
+      setEl('tcare-comp-non-punctual', formatNumber(k.punctuality.non_punctual?.count || 0));
+      setEl('tcare-comp-non-punctual-pct', k.punctuality.non_punctual?.rate || '0%');
+    }
+
+    // Vehicle Type
+    if (k.vehicle_type) {
+      setEl('tcare-comp-midlow', formatNumber(k.vehicle_type.middle_low?.count || 0));
+      setEl('tcare-comp-midlow-pct', k.vehicle_type.middle_low?.rate || '0%');
+      setEl('tcare-comp-midup', formatNumber(k.vehicle_type.middle_up?.count || 0));
+      setEl('tcare-comp-midup-pct', k.vehicle_type.middle_up?.rate || '0%');
+      setEl('tcare-comp-hybrid', formatNumber(k.vehicle_type.hybrid?.count || 0));
+      setEl('tcare-comp-hybrid-pct', k.vehicle_type.hybrid?.rate || '0%');
+    }
+  }
+
+  function renderTcareMilestoneSteppers() {
+    // Stepper A: By Program
+    const cProg = document.getElementById('tcare-stepper-program-container');
+    if (cProg && tcareData.cai_own_sales_by_program) {
+      cProg.innerHTML = tcareData.cai_own_sales_by_program.map(item => {
+        const steps = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th'].map(m => {
+          const rate = item.rates?.[m] || '0%';
+          const numVal = parseFloat(rate) || 0;
+          let bg = '#f8fafc';
+          let color = '#475569';
+          if (numVal >= 80) { bg = '#ecfdf5'; color = '#059669'; }
+          else if (numVal >= 50) { bg = '#eff6ff'; color = '#2563eb'; }
+          else if (numVal >= 20) { bg = '#fffbeb'; color = '#d97706'; }
+          else if (numVal > 0) { bg = '#fef2f2'; color = '#dc2626'; }
+          return `
+          <div class="tcare-step-box" style="background: ${bg};">
+            <div class="tcare-step-num">${m}</div>
+            <div class="tcare-step-pct" style="color: ${color};">${escapeHtml(rate)}</div>
+          </div>
+        `;
+        }).join('');
+
+        return `
+        <div class="tcare-prog-row">
+          <div>
+            <div class="tcare-prog-label">${escapeHtml(item.program)}</div>
+            <div style="font-size: 10.5px; color: #64748b;">Potensi: <strong>${formatNumber(item.potensi)}</strong></div>
+          </div>
+          ${steps}
+        </div>
+      `;
+      }).join('');
+    }
+
+    // Stepper B: By Vehicle Type
+    const cVtype = document.getElementById('tcare-stepper-vtype-container');
+    if (cVtype && tcareData.cai_own_sales_by_vehicle_type) {
+      cVtype.innerHTML = tcareData.cai_own_sales_by_vehicle_type.map(item => {
+        const steps = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th'].map(m => {
+          const rate = item.rates?.[m] || '0%';
+          const numVal = parseFloat(rate) || 0;
+          let bg = '#f8fafc';
+          let color = '#475569';
+          if (numVal >= 80) { bg = '#ecfdf5'; color = '#059669'; }
+          else if (numVal >= 50) { bg = '#eff6ff'; color = '#2563eb'; }
+          else if (numVal >= 20) { bg = '#fffbeb'; color = '#d97706'; }
+          else if (numVal > 0) { bg = '#fef2f2'; color = '#dc2626'; }
+          return `
+          <div class="tcare-step-box" style="background: ${bg};">
+            <div class="tcare-step-num">${m}</div>
+            <div class="tcare-step-pct" style="color: ${color};">${escapeHtml(rate)}</div>
+          </div>
+        `;
+        }).join('');
+
+        return `
+        <div class="tcare-prog-row">
+          <div>
+            <div class="tcare-prog-label">${escapeHtml(item.category)}</div>
+            <div style="font-size: 10.5px; color: #64748b;">Potensi: <strong>${formatNumber(item.potensi)}</strong></div>
+          </div>
+          ${steps}
+        </div>
+      `;
+      }).join('');
+    }
+  }
+
+  function renderTcareCustomerTypeCompare() {
+    const comp = tcareData.customer_type_comparison;
+    if (!comp) return;
+
+    const renderGroup = (tbodyId, grpData) => {
+      const tbody = document.getElementById(tbodyId);
+      if (!tbody || !grpData) return;
+      const progs = [
+        { name: 'T-CARE', data: grpData.t_care },
+        { name: 'T-CARE LITE', data: grpData.t_care_lite },
+        { name: 'T-CARE LITE+', data: grpData.t_care_lite_plus }
+      ];
+      let totalPot = 0;
+      let totalCai = 0;
+
+      const rows = progs.map(p => {
+        const pot = p.data?.potensi || 0;
+        const cai = p.data?.cai || 0;
+        const rate = p.data?.rate || '0%';
+        totalPot += pot;
+        totalCai += cai;
+        return `
+        <tr>
+          <td style="font-weight: 600;">${escapeHtml(p.name)}</td>
+          <td style="text-align: right;">${formatNumber(pot)}</td>
+          <td style="text-align: right;">${formatNumber(cai)}</td>
+          <td style="text-align: right; font-weight: 800; color: #2563eb;">${escapeHtml(rate)}</td>
+        </tr>
+      `;
+      });
+
+      const totRate = totalPot > 0 ? ((totalCai / totalPot) * 100).toFixed(1) + '%' : '0%';
+      rows.push(`
+      <tr style="background: #f1f5f9; font-weight: 800; border-top: 2px solid #cbd5e1;">
+        <td>TOTAL</td>
+        <td style="text-align: right;">${formatNumber(totalPot)}</td>
+        <td style="text-align: right;">${formatNumber(totalCai)}</td>
+        <td style="text-align: right; color: #059669; font-weight: 900;">${totRate}</td>
+      </tr>
+    `);
+      tbody.innerHTML = rows.join('');
+    };
+
+    renderGroup('tcare-retail-tbody', comp.retail);
+    renderGroup('tcare-fleet-tbody', comp.fleet);
+  }
+
+  function renderTcareMasterPotencyGrid() {
+    const tbody = document.getElementById('tcare-potency-tbody');
+    if (!tbody || !tcareData.retention_potency_summary) return;
+
+    tbody.innerHTML = tcareData.retention_potency_summary.map(item => {
+      const isTotal = item.program.includes('TOTAL');
+      const trClass = isTotal ? 'style="background: #f1f5f9; font-weight: 800; border-top: 2px solid #cbd5e1;"' : '';
+      const mCols = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th'].map(m => {
+        const d = item.milestones?.[m] || { potensi: 0, cai: 0, rate: '0%' };
+        return `
+        <td style="text-align: right;">${formatNumber(d.potensi)}</td>
+        <td style="text-align: right;">${formatNumber(d.cai)}</td>
+        <td style="text-align: right; font-weight: 700; color: #2563eb;">${escapeHtml(d.rate)}</td>
+      `;
+      }).join('');
+
+      return `
+      <tr ${trClass}>
+        <td style="font-weight: 700; color: #0f172a;">${escapeHtml(item.program)}</td>
+        ${mCols}
+      </tr>
+    `;
+    }).join('');
+  }
+
+  function renderTcareSegmentedMatrix() {
+    const tbody = document.getElementById('tcare-matrix-tbody');
+    if (!tbody || !tcareData.segmented_matrices) return;
+
+    const rows = tcareData.segmented_matrices[tcareCurrentMatrixTab] || [];
+    if (rows.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="53" style="text-align: center; padding: 20px;">Tidak ada data matriks</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = rows.map(r => {
+      const isSub = r.category.includes('TOTAL') && !r.category.includes('GRAND');
+      const isGrand = r.category.includes('GRAND');
+      let trClass = '';
+      if (isGrand) trClass = 'class="row-grandtotal"';
+      else if (isSub) trClass = 'class="row-subtotal"';
+
+      const intervalsHtml = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th'].map(m => {
+        const iv = r.intervals?.[m] || { potensi: 0, same_outlet: 0, tunas_group: 0, other_dealer: 0, cai: 0, rate: '0%' };
+        return `
+        <td>${formatNumber(iv.potensi)}</td>
+        <td class="td-same-outlet">${formatNumber(iv.same_outlet)}</td>
+        <td class="td-tunas-group">${formatNumber(iv.tunas_group)}</td>
+        <td class="td-other-dealer">${formatNumber(iv.other_dealer)}</td>
+        <td>${formatNumber(iv.cai)}</td>
+        <td style="font-weight: 700; color: #2563eb;">${escapeHtml(iv.rate)}</td>
+      `;
+      }).join('');
+
+      const c = r.cumulative || { potensi: 0, same_outlet: 0, tunas_group: 0, other_dealer: 0, total_own_sales: 0, pct_so: '0%', pct_tg: '0%', pct_od: '0%', pct_total_rate: '0%' };
+      const cumulHtml = `
+      <td style="background: #faf5ff; font-weight: 700;">${formatNumber(c.potensi)}</td>
+      <td style="background: #ecfdf5;">${formatNumber(c.same_outlet)}</td>
+      <td style="background: #eff6ff;">${formatNumber(c.tunas_group)}</td>
+      <td style="background: #fffbeb;">${formatNumber(c.other_dealer)}</td>
+      <td style="background: #f1f5f9; font-weight: 700;">${formatNumber(c.total_own_sales)}</td>
+      <td style="background: #ecfdf5; font-weight: 600;">${escapeHtml(c.pct_so)}</td>
+      <td style="background: #eff6ff; font-weight: 600;">${escapeHtml(c.pct_tg)}</td>
+      <td style="background: #fffbeb; font-weight: 600;">${escapeHtml(c.pct_od)}</td>
+      <td style="background: #e0e7ff; font-weight: 800; color: #3730a3;">${escapeHtml(c.pct_total_rate)}</td>
+    `;
+
+      return `
+      <tr ${trClass}>
+        <td class="cell-text-left">${escapeHtml(r.category)}</td>
+        <td class="cell-text-left">${escapeHtml(r.program)}</td>
+        ${intervalsHtml}
+        ${cumulHtml}
+      </tr>
+    `;
+    }).join('');
+  }
+
+  function applyTcareRawFiltersAndRender() {
+    if (!tcareData?.records) return;
+
+    const periodVal = document.getElementById('tcare-filter-period')?.value || 'all';
+    const progVal = document.getElementById('tcare-raw-filter-program')?.value || 'all';
+    const ringVal = document.getElementById('tcare-raw-filter-ring')?.value || 'all';
+    const custVal = document.getElementById('tcare-raw-filter-custtype')?.value || 'all';
+    const vcatVal = document.getElementById('tcare-raw-filter-vcat')?.value || 'all';
+    const dlrVal = document.getElementById('tcare-raw-filter-dealer')?.value || 'all';
+    const search = (document.getElementById('tcare-raw-search-input')?.value || '').toLowerCase().trim();
+
+    tcareFilteredRecords = tcareData.records.filter(r => {
+      if (periodVal !== 'all' && !(r.dec_year || '').toString().includes(periodVal) && !(r.dec_ym || '').toString().includes(periodVal)) return false;
+      if (progVal !== 'all' && (r.program || '').toUpperCase() !== progVal.toUpperCase()) return false;
+      if (ringVal !== 'all' && (r.ring_area || '').toUpperCase() !== ringVal.toUpperCase()) return false;
+      if (custVal !== 'all' && (r.cust_type || '').toUpperCase() !== custVal.toUpperCase()) return false;
+      if (vcatVal !== 'all' && (r.vehicle_category || '').toUpperCase() !== vcatVal.toUpperCase()) return false;
+      if (dlrVal !== 'all' && (r.last_dealer || '').toUpperCase() !== dlrVal.toUpperCase()) return false;
+
+      // Quick pills
+      if (tcareActiveQuickFilter === 'tcare' && !((r.program || '').toUpperCase().includes('T-CARE') && !(r.program || '').toUpperCase().includes('LITE'))) return false;
+      if (tcareActiveQuickFilter === 'lite' && (r.program || '').toUpperCase() !== 'T-CARE LITE') return false;
+      if (tcareActiveQuickFilter === 'liteplus' && !(r.program || '').toUpperCase().includes('LITE+')) return false;
+      if (tcareActiveQuickFilter === 'ring1' && (r.ring_area || '').toUpperCase() !== 'RING 1') return false;
+      if (tcareActiveQuickFilter === 'hybrid' && (r.vehicle_category || '').toUpperCase() !== 'HYBRID') return false;
+      if (tcareActiveQuickFilter === 'fleet' && (r.cust_type || '').toUpperCase() !== 'FLEET') return false;
+
+      // Search query
+      if (search) {
+        const match = (r.vin || '').toLowerCase().includes(search) ||
+          (r.customer_name || '').toLowerCase().includes(search) ||
+          (r.model || '').toLowerCase().includes(search) ||
+          (r.phone || '').toLowerCase().includes(search) ||
+          (r.sales_person || '').toLowerCase().includes(search) ||
+          (r.spv || '').toLowerCase().includes(search) ||
+          (r.address || '').toLowerCase().includes(search);
+        if (!match) return false;
+      }
+      return true;
+    });
+
+    renderTcareRawTable();
+  }
+
+  function renderTcareRawTable() {
+    const tbody = document.getElementById('tcare-raw-table-body');
+    const countTotalEl = document.getElementById('tcare-raw-count-total');
+    const countRangeEl = document.getElementById('tcare-raw-count-range');
+    const pageInfoEl = document.getElementById('tcare-raw-page-info');
+    const pagBtnsEl = document.getElementById('tcare-raw-pagination-buttons');
+
+    if (!tbody) return;
+
+    const total = tcareFilteredRecords.length;
+    if (countTotalEl) countTotalEl.textContent = formatNumber(total);
+
+    if (total === 0) {
+      tbody.innerHTML = '<tr><td colspan="12" style="text-align: center; padding: 24px; color: #64748b;">Tidak ada data T-Care yang cocok dengan filter yang dipilih</td></tr>';
+      if (countRangeEl) countRangeEl.textContent = '0 - 0';
+      if (pageInfoEl) pageInfoEl.textContent = 'Halaman 0 dari 0';
+      if (pagBtnsEl) pagBtnsEl.innerHTML = '';
+      return;
+    }
+
+    const totalPages = Math.ceil(total / tcareRawPageSize);
+    if (tcareRawPage > totalPages) tcareRawPage = totalPages;
+    if (tcareRawPage < 1) tcareRawPage = 1;
+
+    const startIdx = (tcareRawPage - 1) * tcareRawPageSize;
+    const endIdx = Math.min(startIdx + tcareRawPageSize, total);
+
+    if (countRangeEl) countRangeEl.textContent = `${startIdx + 1} - ${endIdx}`;
+    if (pageInfoEl) pageInfoEl.textContent = `Halaman ${tcareRawPage} dari ${totalPages}`;
+
+    const pageData = tcareFilteredRecords.slice(startIdx, endIdx);
+
+    tbody.innerHTML = pageData.map((rec, idx) => {
+      let progBadge = 'background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe;';
+      if ((rec.program || '').includes('LITE+')) progBadge = 'background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0;';
+      else if ((rec.program || '').includes('LITE')) progBadge = 'background: #fefce8; color: #854d0e; border: 1px solid #fef08a;';
+
+      let dlrBadge = 'background: #f1f5f9; color: #475569;';
+      if ((rec.last_dealer || '').includes('SAME')) dlrBadge = 'background: #ecfdf5; color: #065f46; font-weight: 700;';
+      else if ((rec.last_dealer || '').includes('TUNAS')) dlrBadge = 'background: #eff6ff; color: #1e40af; font-weight: 700;';
+      else if ((rec.last_dealer || '').includes('OTHER')) dlrBadge = 'background: #fffbeb; color: #92400e; font-weight: 700;';
+
+      return `
+      <tr>
+        <td style="text-align: center; color: #64748b; font-size: 11px;">${startIdx + idx + 1}</td>
+        <td><strong style="font-family: monospace; font-size: 11px; color: #1e293b;">${escapeHtml(rec.vin || '-')}</strong></td>
+        <td><span style="font-weight: 600; color: #0f172a;">${escapeHtml(rec.model || '-')}</span></td>
+        <td style="font-size: 11px; color: #475569;">${escapeHtml(rec.dec_ym || '-')}</td>
+        <td><strong style="color: #0f172a;">${escapeHtml(rec.customer_name || '-')}</strong></td>
+        <td><span class="tag-badge" style="font-size: 10px; background: #f8fafc; border: 1px solid #e2e8f0; color: #334155;">${escapeHtml(rec.ring_area || '-')}</span></td>
+        <td><span style="font-size: 11px; color: #475569;">${escapeHtml(rec.cust_type || '-')}</span></td>
+        <td><span class="tag-badge" style="${progBadge} font-size: 10px; font-weight: 700;">${escapeHtml(rec.program || '-')}</span></td>
+        <td style="font-size: 11px; color: #1e293b;">${escapeHtml(rec.last_service || '-')}</td>
+        <td><span class="tag-badge" style="${dlrBadge} font-size: 10px;">${escapeHtml(rec.last_dealer || '-')}</span></td>
+        <td style="font-size: 11px; color: #64748b; max-width: 160px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${escapeHtml(rec.last_fu_history || '-')}">${escapeHtml(rec.last_fu_history || '-')}</td>
+        <td style="text-align: center;">
+          <button type="button" class="btn-sbi-action" onclick="openTcareDetailModalById(${rec.id})" title="Lihat Profil Lengkap">
+            👁️ Detail
+          </button>
+        </td>
+      </tr>
+    `;
+    }).join('');
+
+    // Pagination buttons
+    renderTcarePaginationButtons(totalPages);
+  }
+
+  function renderTcarePaginationButtons(totalPages) {
+    const pagBtnsEl = document.getElementById('tcare-raw-pagination-buttons');
+    if (!pagBtnsEl) return;
+
+    let btns = '';
+    btns += `<button type="button" class="btn-sbi-page" ${tcareRawPage === 1 ? 'disabled' : ''} onclick="changeTcareRawPage(1)">&laquo;</button>`;
+    btns += `<button type="button" class="btn-sbi-page" ${tcareRawPage === 1 ? 'disabled' : ''} onclick="changeTcareRawPage(${tcareRawPage - 1})">&lsaquo;</button>`;
+
+    const maxVisible = 5;
+    let startP = Math.max(1, tcareRawPage - 2);
+    let endP = Math.min(totalPages, startP + maxVisible - 1);
+    if (endP - startP < maxVisible - 1) {
+      startP = Math.max(1, endP - maxVisible + 1);
+    }
+
+    for (let p = startP; p <= endP; p++) {
+      btns += `<button type="button" class="btn-sbi-page ${p === tcareRawPage ? 'active' : ''}" onclick="changeTcareRawPage(${p})">${p}</button>`;
+    }
+
+    btns += `<button type="button" class="btn-sbi-page" ${tcareRawPage === totalPages ? 'disabled' : ''} onclick="changeTcareRawPage(${tcareRawPage + 1})">&rsaquo;</button>`;
+    btns += `<button type="button" class="btn-sbi-page" ${tcareRawPage === totalPages ? 'disabled' : ''} onclick="changeTcareRawPage(${totalPages})">&raquo;</button>`;
+
+    pagBtnsEl.innerHTML = btns;
+  }
+
+  window.changeTcareRawPage = function (p) {
+    tcareRawPage = p;
+    renderTcareRawTable();
+    document.querySelector('#pane-tcare .sbi-table-wrap')?.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  window.openTcareDetailModalById = function (id) {
+    if (!tcareData?.records) return;
+    const rec = tcareData.records.find(r => r.id === id);
+    if (rec) openTcareDetailModal(rec);
+  };
+
+  function openTcareDetailModal(rec) {
+    const modal = document.getElementById('tcare-detail-modal');
+    const titleEl = document.getElementById('tcare-modal-title');
+    const progBadge = document.getElementById('tcare-modal-prog-badge');
+    const dlrBadge = document.getElementById('tcare-modal-dealer-badge');
+    const body = document.getElementById('tcare-modal-body-content');
+
+    if (!modal || !body) return;
+
+    if (titleEl) titleEl.textContent = `${rec.customer_name || 'Pelanggan'} — ${rec.model || 'Unit'}`;
+    if (progBadge) progBadge.textContent = rec.program || 'T-CARE';
+    if (dlrBadge) dlrBadge.textContent = rec.last_dealer || '-';
+
+    // Format phone WA link
+    let phoneClean = (rec.phone || '').replace(/[^0-9]/g, '');
+    if (phoneClean.startsWith('0')) phoneClean = '62' + phoneClean.slice(1);
+    const waBtnHtml = phoneClean ? `
+    <a href="https://wa.me/${phoneClean}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 4px; background: #25d366; color: #ffffff; padding: 2px 7px; border-radius: 4px; font-size: 10px; font-weight: 700; text-decoration: none; margin-left: 6px;">
+      WhatsApp
+    </a>
+  ` : '';
+
+    body.innerHTML = `
+    <!-- 1. Data Kendaraan -->
+    <div class="sbi-detail-section">
+      <div class="sbi-detail-section-title">
+        <span>🚗</span> Data Spesifikasi Kendaraan
+      </div>
+      <div class="sbi-detail-grid">
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Nomor Rangka (VIN)</span>
+          <span class="sbi-detail-val" style="font-family: monospace; font-size: 13px; font-weight: 800; color: #1e3a8a;">${escapeHtml(rec.vin || '-')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Model Kendaraan</span>
+          <span class="sbi-detail-val" style="font-weight: 700;">${escapeHtml(rec.model || '-')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Kategori Unit</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.vehicle_category || '-')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Kategori LCGC</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.lcgc || '-')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Tanggal Delivery</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.delivery_date || '-')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">DEC Delivery (Bulan &amp; Tahun)</span>
+          <span class="sbi-detail-val" style="color: #2563eb; font-weight: 700;">${escapeHtml(rec.dec_month || '')} ${escapeHtml(rec.dec_year || '')} (${escapeHtml(rec.dec_ym || '-')})</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Profil Pelanggan & Wilayah -->
+    <div class="sbi-detail-section">
+      <div class="sbi-detail-section-title">
+        <span>👤</span> Profil Pelanggan &amp; Domisili
+      </div>
+      <div class="sbi-detail-grid">
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Nama Pelanggan</span>
+          <span class="sbi-detail-val" style="font-size: 14px; font-weight: 800;">${escapeHtml(rec.customer_name || '-')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Tipe Pelanggan (Segmentasi)</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.cust_type || 'Retail')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Nomor Telepon / Handphone</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.phone || '-')} ${waBtnHtml}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Ring Area Domisili</span>
+          <span class="sbi-detail-val" style="font-weight: 700; color: #d97706;">${escapeHtml(rec.ring_area || '-')}</span>
+        </div>
+        <div class="sbi-detail-item" style="grid-column: span 2;">
+          <span class="sbi-detail-label">Alamat Lengkap</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.address || '-')}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Status Program T-Care & Riwayat Servis -->
+    <div class="sbi-detail-section">
+      <div class="sbi-detail-section-title">
+        <span>📋</span> Status Program &amp; Servis Berkala
+      </div>
+      <div class="sbi-detail-grid">
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Program T-Care Terdaftar</span>
+          <span class="sbi-detail-val" style="color: #2563eb; font-weight: 800;">${escapeHtml(rec.program || '-')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Servis Terakhir yang Dilakukan</span>
+          <span class="sbi-detail-val" style="font-weight: 700;">${escapeHtml(rec.last_service || '-')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Tanggal Servis Terakhir</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.last_service_date || '-')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Bengkel / Dealer Terakhir</span>
+          <span class="sbi-detail-val" style="color: #059669; font-weight: 700;">${escapeHtml(rec.last_dealer || '-')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Habit Servis Pelanggan</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.habit_status || '-')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Status Dealer Terakhir</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.dlr_status || '-')}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Tim Sales & History Follow Up -->
+    <div class="sbi-detail-section">
+      <div class="sbi-detail-section-title">
+        <span>🤝</span> Tim Sales &amp; Catatan Follow Up
+      </div>
+      <div class="sbi-detail-grid">
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Nama Sales Person</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.sales_person || '-')}</span>
+        </div>
+        <div class="sbi-detail-item">
+          <span class="sbi-detail-label">Supervisor (SPV)</span>
+          <span class="sbi-detail-val">${escapeHtml(rec.spv || '-')}</span>
+        </div>
+        <div class="sbi-detail-item" style="grid-column: span 2;">
+          <span class="sbi-detail-label">Catatan Riwayat Follow Up Terakhir</span>
+          <span class="sbi-detail-val" style="background: #f8fafc; padding: 10px; border-radius: 6px; border: 1px solid #e2e8f0; font-style: italic;">
+            ${escapeHtml(rec.last_fu_history || 'Belum ada catatan follow up')}
+          </span>
+        </div>
+      </div>
+    </div>
+  `;
+
+    modal.classList.add('active');
+  }
+
+  function exportTcareRawCsv() {
+    if (!tcareFilteredRecords || tcareFilteredRecords.length === 0) {
+      alert('Tidak ada data yang dapat diekspor!');
+      return;
+    }
+
+    const headers = [
+      'No', 'VIN', 'Model Kendaraan', 'Delivery Date', 'DEC Month', 'DEC Year', 'DEC Y-M',
+      'Nama Pelanggan', 'No HP', 'Alamat', 'Ring Area', 'Tipe Pelanggan', 'Kategori Mobil',
+      'LCGC', 'Program T-Care', 'Servis Terakhir', 'Tanggal Servis Terakhir', 'Bengkel Terakhir',
+      'Habit Servis', 'Status Dealer', 'Sales Person', 'SPV', 'Riwayat Follow Up'
+    ];
+
+    const rows = tcareFilteredRecords.map((r, i) => [
+      i + 1,
+      `"${(r.vin || '').replace(/"/g, '""')}"`,
+      `"${(r.model || '').replace(/"/g, '""')}"`,
+      `"${(r.delivery_date || '').replace(/"/g, '""')}"`,
+      `"${(r.dec_month || '').replace(/"/g, '""')}"`,
+      `"${(r.dec_year || '').replace(/"/g, '""')}"`,
+      `"${(r.dec_ym || '').replace(/"/g, '""')}"`,
+      `"${(r.customer_name || '').replace(/"/g, '""')}"`,
+      `"${(r.phone || '').replace(/"/g, '""')}"`,
+      `"${(r.address || '').replace(/"/g, '""')}"`,
+      `"${(r.ring_area || '').replace(/"/g, '""')}"`,
+      `"${(r.cust_type || '').replace(/"/g, '""')}"`,
+      `"${(r.vehicle_category || '').replace(/"/g, '""')}"`,
+      `"${(r.lcgc || '').replace(/"/g, '""')}"`,
+      `"${(r.program || '').replace(/"/g, '""')}"`,
+      `"${(r.last_service || '').replace(/"/g, '""')}"`,
+      `"${(r.last_service_date || '').replace(/"/g, '""')}"`,
+      `"${(r.last_dealer || '').replace(/"/g, '""')}"`,
+      `"${(r.habit_status || '').replace(/"/g, '""')}"`,
+      `"${(r.dlr_status || '').replace(/"/g, '""')}"`,
+      `"${(r.sales_person || '').replace(/"/g, '""')}"`,
+      `"${(r.spv || '').replace(/"/g, '""')}"`,
+      `"${(r.last_fu_history || '').replace(/"/g, '""')}"`
+    ]);
+
+    const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(e => e.join(','))].join('\r\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `tcare_data_kiaracondong_${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function renderTcareCharts() {
+    if (!tcareData || typeof Chart === 'undefined') return;
+
+    // 1. Grouped Bar Chart: Distribusi Outlet DEC & CAI per Program (Sheet Chart 2)
+    const channelCanvas = document.getElementById('chart-tcare-channel-breakdown');
+    if (channelCanvas) {
+      if (tcareChartInstances.channel) tcareChartInstances.channel.destroy();
+      const chData = tcareData.channel_breakdown_by_program || {
+        programs: ['T-CARE', 'T-CARE LITE', 'T-CARE LITE+'],
+        series: {
+          dec: [1701, 187, 216],
+          same_outlet: [780, 92, 147],
+          tunas_group: [219, 29, 26],
+          other_dealer: [498, 26, 39]
+        }
+      };
+
+      tcareChartInstances.channel = new Chart(channelCanvas, {
+        type: 'bar',
+        data: {
+          labels: chData.programs,
+          datasets: [
+            {
+              label: 'DEC (Potensi)',
+              data: chData.series.dec,
+              backgroundColor: '#3b82f6',
+              borderRadius: 4
+            },
+            {
+              label: 'SAME OUTLET',
+              data: chData.series.same_outlet,
+              backgroundColor: '#10b981',
+              borderRadius: 4
+            },
+            {
+              label: 'TUNAS GROUP',
+              data: chData.series.tunas_group,
+              backgroundColor: '#f59e0b',
+              borderRadius: 4
+            },
+            {
+              label: 'OTHER DEALER',
+              data: chData.series.other_dealer,
+              backgroundColor: '#ef4444',
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: { font: { size: 10, weight: '600' }, boxWidth: 12, padding: 8 }
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ` ${ctx.dataset.label}: ${formatNumber(ctx.raw)} unit`
+              }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 10.5, weight: '700' } } },
+            y: {
+              beginAtZero: true,
+              ticks: { font: { size: 9.5 } }
+            }
+          }
+        }
+      });
+    }
+
+    // Helper for Donut Charts
+    const createDonut = (canvasId, key, labels, data, colors) => {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      if (tcareChartInstances[key]) tcareChartInstances[key].destroy();
+      tcareChartInstances[key] = new Chart(canvas, {
+        type: 'doughnut',
+        data: {
+          labels: labels,
+          datasets: [{
+            data: data,
+            backgroundColor: colors,
+            borderWidth: 1.5,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          plugins: {
+            legend: { display: false },
+            universalDataLabels: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const total = data.reduce((a, b) => a + b, 0);
+                  const pct = total > 0 ? ((ctx.raw / total) * 100).toFixed(1) : '0.0';
+                  return ` ${ctx.label}: ${formatNumber(ctx.raw)} (${pct}%)`;
+                }
+              }
+            }
+          }
+        }
+      });
+    };
+
+    // 2. Donut: CUST. TYPE (Chart 3)
+    const k = tcareData.komposisi;
+    if (k) {
+      const custR = k.customer_type?.retail?.count || 1754;
+      const custF = k.customer_type?.fleet?.count || 372;
+      createDonut('chart-tcare-cust-donut', 'cust_type', ['Retail', 'Fleet'], [custR, custF], ['#4285F4', '#EA4335']);
+
+      // 3. Donut: DEC BY AREA (Chart 1)
+      const a1 = k.ring_area?.ring1?.count || 598;
+      const a2 = k.ring_area?.ring2?.count || 422;
+      const a3 = k.ring_area?.ring3?.count || 124;
+      const a4 = k.ring_area?.out_of_area?.count || 982;
+      createDonut('chart-tcare-area-donut', 'area', ['Ring 1', 'Ring 2', 'Ring 3', 'Out of Area'], [a1, a2, a3, a4], ['#4285F4', '#EA4335', '#FBBC04', '#34A853']);
+
+      // 4. Donut: PUNCTUAL / NON PUNCTUAL (Chart 5)
+      const punc = k.punctuality?.punctual?.count || 1606;
+      const nonPunc = k.punctuality?.non_punctual?.count || 272;
+      createDonut('chart-tcare-punctual-donut', 'punctual', ['Punctual', 'Non Punctual'], [punc, nonPunc], ['#34A853', '#EA4335']);
+
+      // 5. Donut: VEHICLE TYPE (Chart 4)
+      const vMidLow = k.vehicle_type?.middle_low?.count || 1175;
+      const vMidUp = k.vehicle_type?.middle_up?.count || 660;
+      const vHyb = k.vehicle_type?.hybrid?.count || 291;
+      createDonut('chart-tcare-vtype-donut', 'vehicle_type', ['Middle - Low', 'Middle - Up', 'Hybrid'], [vMidLow, vMidUp, vHyb], ['#4285F4', '#EA4335', '#FBBC04']);
+    }
+
+    // 6. Donut: LCGC / NON LCGC (Chart 6)
+    const lcgcData = tcareData.lcgc_comparison || { non_lcgc: { count: 1694, rate: '80.5%' }, lcgc: { count: 410, rate: '19.5%' } };
+    createDonut('chart-tcare-lcgc-donut', 'lcgc', ['Non LCGC', 'LCGC'], [lcgcData.non_lcgc.count, lcgcData.lcgc.count], ['#4285F4', '#EA4335']);
+    const elNonVol = document.getElementById('tcare-lcgc-non-vol');
+    const elNonRate = document.getElementById('tcare-lcgc-non-rate');
+    const elLcgcVol = document.getElementById('tcare-lcgc-vol');
+    const elLcgcRate = document.getElementById('tcare-lcgc-rate');
+    if (elNonVol) elNonVol.textContent = formatNumber(lcgcData.non_lcgc.count);
+    if (elNonRate) elNonRate.textContent = lcgcData.non_lcgc.rate;
+    if (elLcgcVol) elLcgcVol.textContent = formatNumber(lcgcData.lcgc.count);
+    if (elLcgcRate) elLcgcRate.textContent = lcgcData.lcgc.rate;
+
+    // Update Today Retention Pill Strip
+    const todayRet = tcareData.retention_potency_today || { '1st': '89.3%', '2nd': '82.5%', '3rd': '75.0%', '4th': '43.1%', '5th': '44.8%', '6th': '22.6%', '7th': '0.0%' };
+    ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th'].forEach(m => {
+      const el = document.getElementById(`today-ret-${m}`);
+      if (el) el.textContent = todayRet[m] || '0.0%';
+    });
+
+    // 7. Chart 7: CAI OWN SALES Retention Rate (Bar Chart 1K to 60K)
+    const retPotCanvas = document.getElementById('chart-tcare-retention-potency');
+    if (retPotCanvas) {
+      if (tcareChartInstances.retPotency) tcareChartInstances.retPotency.destroy();
+      const retVals = [89.3, 82.5, 75.0, 43.1, 44.8, 22.6, 0.0];
+      tcareChartInstances.retPotency = new Chart(retPotCanvas, {
+        type: 'bar',
+        data: {
+          labels: ['1K', '10K', '20K', '30K', '40K', '50K', '60K'],
+          datasets: [{
+            label: 'Retention Rate (%)',
+            data: retVals,
+            backgroundColor: ['#1e40af', '#2563eb', '#3b82f6', '#f59e0b', '#d97706', '#ef4444', '#cbd5e1'],
+            borderRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            universalDataLabels: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ` CAI Own Sales Rate: ${ctx.raw}%`
+              }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 10, weight: '700' } } },
+            y: {
+              beginAtZero: true,
+              max: 100,
+              ticks: {
+                font: { size: 9 },
+                callback: (v) => v + '%'
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // 8. Chart 12: Distribusi Servis per Outlet (SO, TG, OD across 1K - 60K)
+    const milesCanvas = document.getElementById('chart-tcare-channel-milestones');
+    if (milesCanvas) {
+      if (tcareChartInstances.milestones) tcareChartInstances.milestones.destroy();
+      const dMiles = tcareData.dealer_milestones_breakdown || {
+        milestones: ['1K', '10K', '20K', '30K', '40K', '50K', '60K'],
+        same_outlet: [72.5, 44.0, 35.1, 17.1, 14.3, 3.2, 0.0],
+        tunas_group: [7.2, 13.1, 14.8, 10.3, 12.0, 0.0, 0.0],
+        other_dealer: [9.6, 25.3, 25.2, 15.7, 18.5, 19.4, 0.0]
+      };
+
+      tcareChartInstances.milestones = new Chart(milesCanvas, {
+        type: 'bar',
+        data: {
+          labels: dMiles.milestones,
+          datasets: [
+            {
+              label: 'Same Outlet (SO)',
+              data: dMiles.same_outlet,
+              backgroundColor: '#10b981',
+              borderRadius: 3
+            },
+            {
+              label: 'Tunas Group (TG)',
+              data: dMiles.tunas_group,
+              backgroundColor: '#f59e0b',
+              borderRadius: 3
+            },
+            {
+              label: 'Other Dealer (OD)',
+              data: dMiles.other_dealer,
+              backgroundColor: '#ef4444',
+              borderRadius: 3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: { font: { size: 9.5, weight: '600' }, boxWidth: 10, padding: 6 }
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ` ${ctx.dataset.label}: ${ctx.raw}%`
+              }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 10, weight: '700' } } },
+            y: {
+              beginAtZero: true,
+              max: 80,
+              ticks: {
+                font: { size: 9 },
+                callback: (v) => v + '%'
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // 9. Chart 13: Remark Follow Up Service (Horizontal Bar Chart)
+    const fuCanvas = document.getElementById('chart-tcare-remark-fu');
+    if (fuCanvas) {
+      if (tcareChartInstances.remarkFu) tcareChartInstances.remarkFu.destroy();
+      const fuList = tcareData.remark_follow_up || [
+        { label: 'Booking', count: 188, rate: '64.4%', val: 64.4 },
+        { label: 'Service Di Tempat Lain', count: 91, rate: '31.2%', val: 31.2 },
+        { label: 'Nomer Tdk Dihubungi', count: 12, rate: '4.1%', val: 4.1 },
+        { label: 'Tidak Diangkat', count: 1, rate: '0.3%', val: 0.3 }
+      ];
+
+      tcareChartInstances.remarkFu = new Chart(fuCanvas, {
+        type: 'bar',
+        data: {
+          labels: fuList.map(item => item.label),
+          datasets: [{
+            label: 'Persentase (%)',
+            data: fuList.map(item => item.val),
+            backgroundColor: ['#10b981', '#3b82f6', '#f59e0b', '#ef4444'],
+            borderRadius: 4
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            universalDataLabels: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ` Persentase: ${ctx.raw}% (${formatNumber(fuList[ctx.dataIndex].count)} unit)`
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 75,
+              ticks: {
+                font: { size: 9 },
+                callback: (v) => v + '%'
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { font: { size: 9.5, weight: '600' } }
+            }
+          }
+        }
+      });
+    }
+  }
+
+  // ==========================================================================
+  // AO REPORT GR — EXACT GOOGLE SPREADSHEET MONITORING ENGINE
+  // Faithfully reproducing Google Sheets "Dashboard AO" layout and data
+  // ==========================================================================
+  let aoActiveWeek = 'W1'; // 'all', 'W1', 'W2', 'W3', 'W4', 'W5'
+  let aoActiveMonth = 'October';
+  let aoEventsInitialized = false;
+
+  let aoAutoRefreshSec = parseInt(localStorage.getItem('ao_autorefresh_sec') || '30', 10);
+  let aoCountdownTimer = null;
+  let aoCountdownLeft = aoAutoRefreshSec;
+
+  function startAoAutoRefreshTimer() {
+    if (aoCountdownTimer) clearInterval(aoCountdownTimer);
+    aoCountdownLeft = aoAutoRefreshSec > 0 ? aoAutoRefreshSec : 0;
+    updateAoCountdownDisplay();
+
+    if (aoAutoRefreshSec <= 0) return;
+
+    aoCountdownTimer = setInterval(() => {
+      aoCountdownLeft--;
+      if (aoCountdownLeft <= 0) {
+        triggerAoAutoRefresh(true);
+        aoCountdownLeft = aoAutoRefreshSec;
+      }
+      updateAoCountdownDisplay();
+    }, 1000);
+  }
+
+  function updateAoCountdownDisplay() {
+    const el = document.getElementById('ao-countdown-text');
+    if (!el) return;
+    if (aoAutoRefreshSec <= 0) {
+      el.textContent = '(Off)';
+      el.style.color = '#94a3b8';
+    } else {
+      el.textContent = `(${aoCountdownLeft}s)`;
+      el.style.color = '#16a34a';
+    }
+  }
+
+  async function triggerAoAutoRefresh(isAuto = false) {
+    const refreshBtn = document.getElementById('ao-btn-refresh-sheet');
+    const iframe = document.getElementById('ao-google-sheet-frame');
+    const lastUpdateTag = document.getElementById('ao-last-update-tag');
+
+    if (refreshBtn) {
+      refreshBtn.classList.add('ao-refreshing');
+    }
+
+    // 1. Refresh iframe with cache buster
+    if (iframe) {
+      const sheetModeSel = document.getElementById('ao-sheet-mode-select');
+      const currentMode = sheetModeSel ? sheetModeSel.value : (localStorage.getItem('ao_sheet_mode') || 'edit');
+      let baseSrc = 'https://docs.google.com/spreadsheets/d/1LQYpCsXsU3o6N4cAMQH7Da44rXhSlksO/edit?gid=1124551793#gid=1124551793';
+      if (currentMode === 'minimal') {
+        baseSrc = 'https://docs.google.com/spreadsheets/d/1LQYpCsXsU3o6N4cAMQH7Da44rXhSlksO/edit?gid=1124551793&rm=minimal#gid=1124551793';
+      } else if (currentMode === 'htmlembed') {
+        baseSrc = 'https://docs.google.com/spreadsheets/d/1LQYpCsXsU3o6N4cAMQH7Da44rXhSlksO/htmlembed?gid=1124551793&widget=false&chrome=false';
+      }
+
+      // Only reload iframe when manual refresh OR when in static htmlembed mode
+      // (Preserves user's cell focus/dropdown interaction in interactive sheet mode)
+      if (!isAuto || currentMode === 'htmlembed') {
+        iframe.src = `${baseSrc}&_t=${Date.now()}`;
+      }
+    }
+
+    // 2. Refresh native data via JSONP (bypasses CORS in all browsers)
+    if (typeof syncAoFromLiveSheet === 'function') {
+      await syncAoFromLiveSheet(isAuto);
+    }
+
+    // 3. Update last sync timestamp
+    if (lastUpdateTag) {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      lastUpdateTag.textContent = `Terakhir: ${timeStr}`;
+    }
+
+    setTimeout(() => {
+      if (refreshBtn) refreshBtn.classList.remove('ao-refreshing');
+    }, 900);
+  }
+
+  async function loadAoData() {
+    // 1. Try Live Google Sheets JSONP on initial load
+    try {
+      if (typeof fetchAoFromGoogleSheetsJSONP === 'function' && typeof parseAoGvizTable === 'function') {
+        const table = await fetchAoFromGoogleSheetsJSONP();
+        const parsed = parseAoGvizTable(table);
+        if (parsed && parsed.summary) {
+          aoData = parsed;
+          if (aoData.meta?.active_week) {
+            aoActiveWeek = aoData.meta.active_week;
+            const weekSel = document.getElementById('ao-week-select');
+            if (weekSel) weekSel.value = aoActiveWeek;
+          }
+          console.log('AO Report loaded LIVE from Google Sheets:', aoActiveWeek, aoData.meta?.outlet);
+          renderAoReport();
+          return aoData;
+        }
+      }
+    } catch (liveErr) {
+      console.warn('Live AO JSONP load failed, trying local fallback:', liveErr);
+    }
+
+    // 2. Fallback to local ao_report_data.json
+    try {
+      const cacheBuster = '?v=' + Date.now();
+      let res = await fetch('data/ao_report_data.json' + cacheBuster);
+      if (!res.ok) {
+        res = await fetch('data/ao_report_data.json');
+      }
+      if (res.ok) {
+        aoData = await res.json();
+        console.log('AO Report data loaded from local cache:', aoData?.meta?.title);
+        renderAoReport();
+        return aoData;
+      }
+    } catch (err) {
+      console.error('Error loading AO report data:', err);
+    }
+  }
+
+  let aoCurrentViewMode = localStorage.getItem('ao_view_mode') || 'embed';
+
+  function initAoViewToggle() {
+    const toggleEmbed = document.getElementById('ao-toggle-embed');
+    const toggleNative = document.getElementById('ao-toggle-native');
+    const embedView = document.getElementById('ao-embed-view');
+    const nativeView = document.getElementById('ao-native-view');
+    const refreshBtn = document.getElementById('ao-btn-refresh-sheet');
+    const fullscreenBtn = document.getElementById('ao-btn-fullscreen');
+    const iframeWrapper = document.getElementById('ao-iframe-wrapper');
+    const iframe = document.getElementById('ao-google-sheet-frame');
+    const iframeLoading = document.getElementById('ao-iframe-loading');
+
+    if (!toggleEmbed || !toggleNative || !embedView || !nativeView) return;
+
+    function setViewMode(mode) {
+      aoCurrentViewMode = mode;
+      localStorage.setItem('ao_view_mode', mode);
+      if (mode === 'embed') {
+        embedView.style.display = 'block';
+        nativeView.style.display = 'none';
+        toggleEmbed.classList.add('active');
+        toggleNative.classList.remove('active');
+      } else {
+        embedView.style.display = 'none';
+        nativeView.style.display = 'block';
+        toggleNative.classList.add('active');
+        toggleEmbed.classList.remove('active');
+        if (aoData) {
+          renderAoReport();
+        }
+      }
+    }
+
+    // Bind clicks once
+    if (!toggleEmbed.dataset.bound) {
+      toggleEmbed.dataset.bound = 'true';
+      toggleEmbed.addEventListener('click', () => setViewMode('embed'));
+      toggleNative.addEventListener('click', () => setViewMode('native'));
+
+      // Handle iframe load event & fallback timeout
+      const hideLoading = () => {
+        if (iframeLoading) {
+          iframeLoading.style.opacity = '0';
+          setTimeout(() => {
+            iframeLoading.style.display = 'none';
+          }, 300);
+        }
+      };
+
+      if (iframe && iframeLoading) {
+        iframe.addEventListener('load', hideLoading);
+        setTimeout(hideLoading, 2000);
+      }
+
+      // Refresh sheet button
+      if (refreshBtn) {
+        refreshBtn.addEventListener('click', () => {
+          triggerAoAutoRefresh(false);
+          aoCountdownLeft = aoAutoRefreshSec;
+          updateAoCountdownDisplay();
+        });
+      }
+
+      // Sheet Mode Selector (Interactive Edit vs Minimal vs HTML)
+      const sheetModeSel = document.getElementById('ao-sheet-mode-select');
+      if (sheetModeSel) {
+        const savedMode = localStorage.getItem('ao_sheet_mode') || 'edit';
+        sheetModeSel.value = savedMode;
+        sheetModeSel.addEventListener('change', () => {
+          const mode = sheetModeSel.value;
+          localStorage.setItem('ao_sheet_mode', mode);
+          let targetSrc = 'https://docs.google.com/spreadsheets/d/1LQYpCsXsU3o6N4cAMQH7Da44rXhSlksO/edit?gid=1124551793#gid=1124551793';
+          if (mode === 'minimal') {
+            targetSrc = 'https://docs.google.com/spreadsheets/d/1LQYpCsXsU3o6N4cAMQH7Da44rXhSlksO/edit?gid=1124551793&rm=minimal#gid=1124551793';
+          } else if (mode === 'htmlembed') {
+            targetSrc = 'https://docs.google.com/spreadsheets/d/1LQYpCsXsU3o6N4cAMQH7Da44rXhSlksO/htmlembed?gid=1124551793&widget=false&chrome=false';
+          }
+          if (iframe) {
+            if (iframeLoading) {
+              iframeLoading.style.display = 'flex';
+              iframeLoading.style.opacity = '1';
+            }
+            iframe.src = targetSrc;
+          }
+          if (mode === 'htmlembed') {
+            applyZoom(40);
+          } else {
+            applyZoom(100);
+          }
+        });
+      }
+
+      // Auto-refresh interval dropdown
+      const autoRefreshSel = document.getElementById('ao-autorefresh-select');
+      if (autoRefreshSel) {
+        autoRefreshSel.value = String(aoAutoRefreshSec);
+        autoRefreshSel.addEventListener('change', () => {
+          aoAutoRefreshSec = parseInt(autoRefreshSel.value, 10);
+          localStorage.setItem('ao_autorefresh_sec', aoAutoRefreshSec);
+          startAoAutoRefreshTimer();
+        });
+      }
+      startAoAutoRefreshTimer();
+
+      // Fullscreen toggle
+      if (fullscreenBtn && iframeWrapper) {
+        fullscreenBtn.addEventListener('click', () => {
+          if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+            if (iframeWrapper.requestFullscreen) {
+              iframeWrapper.requestFullscreen().catch(() => {
+                iframeWrapper.classList.toggle('ao-fullscreen-mode');
+              });
+            } else if (iframeWrapper.webkitRequestFullscreen) {
+              iframeWrapper.webkitRequestFullscreen();
+            } else {
+              iframeWrapper.classList.toggle('ao-fullscreen-mode');
+            }
+          } else {
+            if (document.exitFullscreen) {
+              document.exitFullscreen();
+            } else if (document.webkitExitFullscreen) {
+              document.webkitExitFullscreen();
+            }
+          }
+        });
+
+        document.addEventListener('fullscreenchange', () => {
+          if (!document.fullscreenElement) {
+            iframeWrapper.classList.remove('ao-fullscreen-mode');
+          }
+        });
+        document.addEventListener('webkitfullscreenchange', () => {
+          if (!document.webkitFullscreenElement) {
+            iframeWrapper.classList.remove('ao-fullscreen-mode');
+          }
+        });
+      }
+
+      // Dynamic Zoom control system (Default 100% for interactive sheet, range 25%-120%)
+      let currentZoomPct = parseInt(localStorage.getItem('ao_iframe_zoom_v3') || '100', 10);
+      const zoomDisplay = document.getElementById('ao-zoom-display');
+      const zoomBtns = document.querySelectorAll('.ao-zoom-btn');
+      const zoomInBtn = document.getElementById('ao-zoom-in');
+      const zoomOutBtn = document.getElementById('ao-zoom-out');
+
+      function applyZoom(pct) {
+        pct = Math.max(25, Math.min(120, pct));
+        currentZoomPct = pct;
+        localStorage.setItem('ao_iframe_zoom_v3', pct);
+
+        if (zoomDisplay) zoomDisplay.textContent = `${pct}%`;
+
+        if (iframe) {
+          if (pct === 100) {
+            iframe.style.width = '100%';
+            iframe.style.height = '100%';
+            iframe.style.transform = 'none';
+            iframe.style.transformOrigin = '0 0';
+          } else {
+            const scale = pct / 100;
+            const inv = (100 / scale).toFixed(3);
+            iframe.style.width = `${inv}%`;
+            iframe.style.height = `${inv}%`;
+            iframe.style.transform = `scale(${scale})`;
+            iframe.style.transformOrigin = '0 0';
+          }
+        }
+
+        zoomBtns.forEach(btn => {
+          const bVal = parseInt(btn.dataset.zoom, 10);
+          btn.classList.toggle('active', bVal === pct);
+        });
+      }
+
+      zoomBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = parseInt(btn.dataset.zoom, 10);
+          if (!isNaN(val)) applyZoom(val);
+        });
+      });
+
+      if (zoomInBtn) {
+        zoomInBtn.addEventListener('click', () => {
+          applyZoom(currentZoomPct + 5);
+        });
+      }
+
+      if (zoomOutBtn) {
+        zoomOutBtn.addEventListener('click', () => {
+          applyZoom(currentZoomPct - 5);
+        });
+      }
+
+      // Apply initial zoom
+      applyZoom(currentZoomPct);
+    }
+
+    // Set initial mode (defaults to 'embed' per user request)
+    setViewMode(aoCurrentViewMode);
+  }
+
+  function initAoEvents() {
+    initAoViewToggle();
+    if (aoEventsInitialized) return;
+    aoEventsInitialized = true;
+
+    // Week Selector Dropdown
+    const weekSel = document.getElementById('ao-week-select');
+    if (weekSel) {
+      weekSel.value = aoActiveWeek;
+      weekSel.addEventListener('change', () => {
+        aoActiveWeek = weekSel.value;
+        renderAoReport();
+      });
+    }
+
+    // Month Selector Dropdown
+    const monthSel = document.getElementById('ao-month-select');
+    if (monthSel) {
+      monthSel.value = aoActiveMonth;
+      monthSel.addEventListener('change', () => {
+        aoActiveMonth = monthSel.value;
+        renderAoReport();
+      });
+    }
+
+    // Sync Button
+    const syncBtn = document.getElementById('btn-sync-ao-sheet');
+    if (syncBtn) {
+      syncBtn.addEventListener('click', syncAoFromLiveSheet);
+    }
+  }
+
+  function renderAoReport() {
+    if (!aoData) return;
+    initAoEvents();
+
+    // 1. Render Top Header & Vertical KPI Strip
+    renderAoHeaderAndCenterStrip();
+
+    // 2. Render KPI Tree Box
+    renderAoKpiTree();
+
+    // 3. Render Weekly Performance Tables
+    renderAoWeeklyCpusTable();
+    renderAoWeeklyBookingTable();
+
+    // 4. Render Cumulative Chart
+    renderAoCumulativeChart();
+
+    // 5. Render Prospecting Funneling Tables (T-Care & Non T-Care Stacked)
+    renderAoFunnelTables();
+
+    // 6. Render Section III SBI Table
+    renderAoSbiTable();
+
+    // 7. Render Section IV Action Plan Table
+    renderAoActionPlanTable();
+  }
+
+  function renderAoHeaderAndCenterStrip() {
+    const s = aoData.summary || {};
+    const monthTargets = aoData.kpi_tree_monthly_targets || {};
+    const currTarget = monthTargets[aoActiveMonth]?.target || s.closing_commitment || 714;
+
+    // Header Box (Top Right)
+    const est = s.this_month_closing_estimation || {};
+    const elEstCpus = document.getElementById('ao-est-cpus-val');
+    const elEstPct = document.getElementById('ao-est-pct-val');
+    if (elEstCpus) elEstCpus.textContent = (est.cpus || 714).toLocaleString('id-ID');
+    if (elEstPct) elEstPct.textContent = `${est.vs_tar_pct || 105}%`;
+
+    // Center Vertical Strip (Column O)
+    const setTxt = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+
+    setTxt('ao-vkpi-closing-comm', currTarget.toLocaleString('id-ID'));
+    setTxt('ao-vkpi-total-gap', (s.total_cpus_gap_fm || -619).toLocaleString('id-ID'));
+    setTxt('ao-vkpi-walkin-gap', (s.gap_cpus_walkin_fm || -226).toLocaleString('id-ID'));
+    setTxt('ao-vkpi-walkin-act', (s.act_cpus_walkin_fm || 42).toLocaleString('id-ID'));
+    setTxt('ao-vkpi-booking-gap', (s.gap_cpus_booking_fm || -393).toLocaleString('id-ID'));
+    setTxt('ao-vkpi-booking-act', (s.act_cpus_booking_fm || 53).toLocaleString('id-ID'));
+
+    // Target Total in Sec 1
+    setTxt('ao-sec1-target-total', currTarget.toLocaleString('id-ID'));
+
+    // Mini Week Box (Top Right of Sec 1 Table)
+    const wp = aoData.section_1_target_setting?.weekly_performance || {};
+    let wIdx = 0;
+    if (aoActiveWeek === 'W2') wIdx = 1;
+    else if (aoActiveWeek === 'W3') wIdx = 2;
+    else if (aoActiveWeek === 'W4') wIdx = 3;
+    else if (aoActiveWeek === 'W5') wIdx = 4;
+
+    const wLabel = aoActiveWeek === 'all' ? 'W1' : aoActiveWeek;
+    setTxt('ao-mini-week-label', wLabel);
+
+    const miniW = aoData.section_1_target_setting?.mini_week_performance || {};
+    let actW = (wp.total_cpus_actual && wp.total_cpus_actual[wIdx] !== undefined) ? wp.total_cpus_actual[wIdx] : (miniW.actual || 95);
+    let pctW = '130%';
+    if (aoActiveWeek === 'W1' || aoActiveWeek === 'all') {
+      pctW = miniW.vs_tar || '130%';
+      actW = miniW.actual || 95;
+    } else {
+      const planW = (wp.total_cpus_plan && wp.total_cpus_plan[wIdx] !== undefined) ? wp.total_cpus_plan[wIdx] : 160;
+      pctW = planW > 0 ? `${Math.round((actW / planW) * 100)}%` : '0%';
+    }
+
+    setTxt('ao-mini-w1-act', actW);
+    setTxt('ao-mini-w1-pct', pctW);
+  }
+
+  function renderAoKpiTree() {
+    const tree = aoData.section_1_target_setting?.kpi_tree || {};
+    const monthTargets = aoData.kpi_tree_monthly_targets || {};
+    const mData = monthTargets[aoActiveMonth] || { target: 714, booking_show: 446, tcare: 229, non_tcare: 217 };
+
+    const cpusVal = mData.target || tree.cpus_target || 714;
+    const walkinVal = (tree.walk_in && tree.walk_in.target) ? tree.walk_in.target : Math.round(cpusVal * 0.375);
+    const walkinPct = (tree.walk_in && tree.walk_in.pct) ? `${tree.walk_in.pct}%` : '38%';
+
+    const bookingVal = (tree.booking_show && tree.booking_show.target) ? tree.booking_show.target : (mData.booking_show || 446);
+    const bookingPct = (tree.booking_show && tree.booking_show.pct) ? `${tree.booking_show.pct}%` : '62%';
+
+    const bs = tree.booking_show || {};
+    const tcareVal = (bs.tcare && bs.tcare.target) ? bs.tcare.target : (mData.tcare || 229);
+    const tcarePct = (bs.tcare && bs.tcare.pct) ? `${bs.tcare.pct}%` : '51%';
+
+    const nts = bs.non_tcare || {};
+    const nonTcareVal = (nts.target) ? nts.target : (mData.non_tcare || 217);
+    const nonTcarePct = (nts.pct) ? `${nts.pct}%` : '49%';
+
+    const oilVal = (nts.oil && nts.oil.target) ? nts.oil.target : 26;
+    const oilPct = (nts.oil && nts.oil.pct) ? `${nts.oil.pct}%` : '12%';
+
+    const grVal = (nts.gr && nts.gr.target) ? nts.gr.target : 140;
+    const grPct = (nts.gr && nts.gr.pct) ? `${nts.gr.pct}%` : '65%';
+
+    const sbeVal = (nts.sbe && nts.sbe.target) ? nts.sbe.target : 50;
+    const sbePct = (nts.sbe && nts.sbe.pct) ? `${nts.sbe.pct}%` : '23%';
+
+    const setT = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setT('ao-tree-cpus', Math.round(cpusVal).toLocaleString('id-ID'));
+    setT('ao-tree-walkin', Math.round(walkinVal).toLocaleString('id-ID'));
+    setT('ao-tree-walkin-pct', walkinPct);
+    setT('ao-tree-booking', Math.round(bookingVal).toLocaleString('id-ID'));
+    setT('ao-tree-booking-pct', bookingPct);
+
+    setT('ao-tree-tcare', Math.round(tcareVal).toLocaleString('id-ID'));
+    setT('ao-tree-tcare-pct', tcarePct);
+    setT('ao-tree-nontcare', Math.round(nonTcareVal).toLocaleString('id-ID'));
+    setT('ao-tree-nontcare-pct', nonTcarePct);
+
+    setT('ao-tree-oil', Math.round(oilVal));
+    setT('ao-tree-oil-pct', oilPct);
+    setT('ao-tree-gr', Math.round(grVal));
+    setT('ao-tree-gr-pct', grPct);
+    setT('ao-tree-sbe', Math.round(sbeVal));
+    setT('ao-tree-sbe-pct', sbePct);
+  }
+
+  function renderAoWeeklyCpusTable() {
+    const tbody = document.getElementById('ao-tbody-sec1-cpus');
+    if (!tbody) return;
+
+    const wp = aoData.section_1_target_setting?.weekly_performance || {};
+    const getWeekClass = (wIdx) => (aoActiveWeek === `W${wIdx + 1}`) ? 'style="background: #fef9c3; font-weight: 800;"' : '';
+
+    const rows = [
+      { label: 'TOTAL CPUS PLAN', data: wp.total_cpus_plan || [73, 160, 160, 160, 160], isInt: true },
+      { label: 'TOTAL CPUS ACTUAL', data: wp.total_cpus_actual || [95, 162, 143, 0, 0], isInt: true, bold: true, isBlueRow: true },
+      { label: 'TOTAL GAP', data: wp.total_gap || [22, 2, -17, -160, -160], isDiff: true, isInt: true },
+      { label: 'COMMULATIVE GAP CPUS', data: wp.cumulative_gap_cpus || [22, 24, 7, -154, -314], isDiff: true, isInt: true, italic: true },
+      { label: 'WALK-IN ASSUMPT.', data: wp.walkin_assumpt || [27, 60, 60, 60, 60], isInt: true },
+      { label: 'WALK-IN ACTUAL', data: wp.walkin_actual || [42, 42, 43, 0, 0], isInt: true, bold: true, isBlueRow: true },
+      { label: 'GAP', data: wp.walkin_gap || [15, -18, -17, -60, -60], isDiff: true, isInt: true },
+      { label: 'COMMULATIVE GAP WALK-IN', data: wp.cumulative_gap_walkin || [15, -4, -21, -81, -141], isDiff: true, isInt: true, italic: true }
+    ];
+
+    let html = '';
+    rows.forEach(r => {
+      const trClass = r.isBlueRow ? 'class="ao-actual-blue-row"' : '';
+      html += `<tr ${trClass}>`;
+      const labelStyle = r.italic ? 'font-style: italic;' : '';
+      html += `<td style="text-align: left; font-weight: ${r.bold ? '800' : '600'}; ${labelStyle}">${r.label}</td>`;
+      for (let i = 0; i < 5; i++) {
+        let v = r.data[i] !== undefined ? r.data[i] : 0;
+        if (r.isInt) v = Math.round(v);
+        let disp = v.toLocaleString('id-ID');
+        let cellStyle = r.italic ? 'font-style: italic;' : '';
+        if (r.isDiff) {
+          if (v < 0) cellStyle += ' color: #cc0000; font-weight: 800;';
+          else if (v > 0) { cellStyle += ' color: #15803d; font-weight: 800;'; disp = `+${disp}`; }
+        }
+        html += `<td ${getWeekClass(i)} style="text-align: center; ${cellStyle}">${disp}</td>`;
+      }
+      html += `</tr>`;
+    });
+
+    tbody.innerHTML = html;
+  }
+
+  function renderAoWeeklyBookingTable() {
+    const tbody = document.getElementById('ao-tbody-sec1-booking');
+    if (!tbody) return;
+
+    const wp = aoData.section_1_target_setting?.weekly_performance || {};
+    const getWeekClass = (wIdx) => (aoActiveWeek === `W${wIdx + 1}`) ? 'style="background: #fef9c3; font-weight: 800;"' : '';
+
+    const rows = [
+      { label: 'WORKING DAY', data: wp.working_days || [5, 6, 6, 6, 4], total: wp.working_days_total || 27 },
+      { label: 'BOOKING SHOW PLAN (CPUS)', data: wp.booking_show_plan || [46, 100, 100, 100, 100], total: wp.booking_show_plan_total || 446 },
+      { label: 'BOOKING SHOW ACTUAL', data: wp.booking_show_actual || [53, 120, 100, 0, 0], total: wp.booking_show_actual_total || 273, bold: true, isBlueRow: true },
+      { label: 'GAP', data: wp.booking_show_gap || [7, 20, 0, -100, -100], total: wp.booking_show_gap_total || -173, isDiff: true },
+      { label: 'COMMULATIVE GAP BOOKING SHOW', data: wp.booking_show_gap_cumulative || [7, 27, 27, -73, -173], total: wp.booking_show_gap_total || -173, isDiff: true, italic: true },
+      { label: 'NO SHOW ASSUMPTION', data: wp.no_show_assumption || [10, 22, 22, 22, 22], total: wp.no_show_assumption_total || 98 },
+      { label: 'NO SHOW ACTUAL', data: wp.no_show_actual || [31, 45, 40, 56, 42], total: wp.no_show_actual_total || 214, bold: true, isBlueRow: true },
+      { label: 'NO SHOW RATIO', data: wp.no_show_ratio || ['37%', '27%', '29%', '100%', '100%'], total: wp.no_show_ratio_total || '44%' },
+      { label: 'COMMULATIVE NO-SHOW', data: wp.cumulative_no_show || [31, 76, 116, 172, 214], total: wp.cumulative_no_show_total || 214, italic: true },
+      { label: 'BOOKING GROSS PLAN', data: wp.booking_gross_plan || [56, 122, 122, 122, 122], total: wp.booking_gross_plan_total || 544, bold: true },
+      { label: 'INITIAL (N-1)', data: wp.booking_gross_initial || [5, 1, 1, 0, 0], total: wp.booking_gross_initial_total || 7, indent: true },
+      { label: 'BOOKING (N)', data: wp.booking_gross_n || [51, 121, 121, 122, 122], total: wp.booking_gross_n_total || 537, indent: true },
+      { label: 'BOOKING ACTUAL', data: wp.booking_actual || [84, 165, 140, 56, 42], total: wp.booking_actual_total || 487, bold: true, isBlueRow: true },
+      { label: 'GAP', data: wp.booking_gap || [28, 43, 18, -66, -80], total: wp.booking_gap_total || -57, isDiff: true },
+      { label: 'COMMULATIVE GAP BOOKING', data: wp.cumulative_gap_booking || [28, 71, 89, 23, -57], total: wp.booking_gap_total || -57, isDiff: true, italic: true }
+    ];
+
+    let html = '';
+    rows.forEach(r => {
+      const trClass = r.isBlueRow ? 'class="ao-actual-blue-row"' : '';
+      html += `<tr ${trClass}>`;
+      const indentStyle = r.indent ? 'padding-left: 16px; font-size: 10px; color: #475569;' : '';
+      const labelStyle = (r.italic ? 'font-style: italic;' : '') + indentStyle;
+      html += `<td style="text-align: left; font-weight: ${r.bold ? '800' : '600'}; ${labelStyle}">${r.label}</td>`;
+      for (let i = 0; i < 5; i++) {
+        let v = r.data[i] !== undefined ? r.data[i] : 0;
+        let disp = v;
+        let cellStyle = r.italic ? 'font-style: italic;' : '';
+        if (typeof v === 'number') {
+          disp = Math.round(v).toLocaleString('id-ID');
+          if (r.isDiff) {
+            if (v < 0) cellStyle += ' color: #cc0000; font-weight: 800;';
+            else if (v > 0) { cellStyle += ' color: #15803d; font-weight: 800;'; disp = `+${disp}`; }
+          }
+        }
+        html += `<td ${getWeekClass(i)} style="text-align: center; ${cellStyle}">${disp}</td>`;
+      }
+      let totDisp = r.total;
+      let totStyle = r.italic ? 'font-style: italic;' : '';
+      if (typeof r.total === 'number') {
+        totDisp = Math.round(r.total).toLocaleString('id-ID');
+        if (r.isDiff && r.total < 0) totStyle += ' color: #cc0000; font-weight: 800;';
+        else if (r.isDiff && r.total > 0) totStyle += ' color: #15803d; font-weight: 800;';
+      }
+      html += `<td style="text-align: center; font-weight: 800; background: #f8fafc; ${totStyle}">${totDisp}</td>`;
+      html += `</tr>`;
+    });
+
+    tbody.innerHTML = html;
+  }
+
+  function renderAoCumulativeChart() {
+    const canvas = document.getElementById('chart-ao-cumulative');
+    if (!canvas || typeof Chart === 'undefined') return;
+
+    if (aoChartInstances.cumulative) {
+      aoChartInstances.cumulative.destroy();
+    }
+
+    const chartConfig = aoData.section_1_target_setting?.cumulative_chart || {};
+    const weeks = chartConfig.weeks || ['W1', 'W2', 'W3', 'W4', 'W5'];
+    const targetData = chartConfig.target || [73, 233, 393, 554, 714];
+    const actualData = chartConfig.actual || [95, 257, 400, 400, 400];
+
+    aoChartInstances.cumulative = new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: weeks,
+        datasets: [
+          {
+            label: 'CPUS TARGET COMMULATIVE',
+            data: targetData,
+            borderColor: '#000000',
+            backgroundColor: 'transparent',
+            borderWidth: 2,
+            borderDash: [4, 4],
+            pointRadius: 4,
+            pointBackgroundColor: '#000000',
+            tension: 0.1
+          },
+          {
+            label: 'CPUS ACTUAL COMMULATIVE',
+            data: actualData,
+            borderColor: '#10b981',
+            backgroundColor: 'rgba(16, 185, 129, 0.12)',
+            borderWidth: 2.5,
+            pointRadius: 5,
+            pointBackgroundColor: '#10b981',
+            tension: 0.1,
+            fill: true
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'top', labels: { boxWidth: 12, font: { size: 10, weight: '700' } } },
+          tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${ctx.raw} Unit` } }
+        },
+        scales: {
+          y: { beginAtZero: true, grid: { color: '#e2e8f0' }, ticks: { font: { size: 9.5 } } },
+          x: { grid: { display: false }, ticks: { font: { size: 10, weight: '700' } } }
+        }
+      }
+    });
+  }
+
+  function renderAoFunnelTables() {
+    const renderFunnelTbody = (tbodyId, stagesObj) => {
+      const tbody = document.getElementById(tbodyId);
+      if (!tbody || !stagesObj) return;
+
+      const stages = [
+        { key: 'data', name: 'DATA' },
+        { key: 'connected', name: 'CONNECTED' },
+        { key: 'contacted', name: 'CONTACTED' },
+        { key: 'booking', name: 'BOOKING' },
+        { key: 'booking_show', name: 'BOOKING SHOW' }
+      ];
+
+      let html = '';
+      stages.forEach(st => {
+        const d = stagesObj[st.key] || {};
+        const targetVal = d.target !== undefined ? d.target : 0;
+        const targetWeeks = d.target_weeks || (Array.isArray(targetVal) ? targetVal : [targetVal, targetVal, targetVal, targetVal, targetVal]);
+        const actuals = d.actual || [0, 0, 0, 0, 0];
+        const vsTarWeeks = d.vs_tar_weeks || [0, 0, 0, 0, 0];
+        const actualTotal = d.actual_total !== undefined ? d.actual_total : 0;
+        const targetTotal = d.target_total !== undefined ? d.target_total : (typeof targetVal === 'number' ? targetVal : 0);
+        const vsTarTotal = d.vs_tar_total_pct !== undefined ? d.vs_tar_total_pct : 0;
+
+        // Row 1: TARGET
+        html += `<tr>`;
+        html += `<td rowspan="3" style="text-align: left; font-weight: 800; vertical-align: middle; border-bottom: 2px solid #000; min-width: 75px; background: #ffffff;">${st.name}</td>`;
+        html += `<td style="text-align: left; font-weight: 700; background: #ffffff;">TARGET</td>`;
+        for (let i = 0; i < 5; i++) {
+          let tw = Array.isArray(targetWeeks) ? (targetWeeks[i] !== undefined ? targetWeeks[i] : targetVal) : targetVal;
+          html += `<td style="text-align: center; color: #475569; background: #ffffff;">${Math.round(tw).toLocaleString('id-ID')}</td>`;
+        }
+        html += `<td style="text-align: center; font-weight: 800; background: #f8fafc;">${Math.round(targetTotal).toLocaleString('id-ID')}</td>`;
+        html += `</tr>`;
+
+        // Row 2: ACTUAL (Yellow Highlight across ALL weeks + Total, matching Google Sheet)
+        html += `<tr>`;
+        html += `<td style="text-align: left; font-weight: 800; background: #ffffff;">ACTUAL</td>`;
+        for (let i = 0; i < 5; i++) {
+          const act = actuals[i] !== undefined ? actuals[i] : 0;
+          const disp = typeof act === 'number' ? (Number.isInteger(act) ? act.toLocaleString('id-ID') : act.toFixed(1)) : act;
+          html += `<td class="ao-yellow-cell" style="font-weight: 800; font-size: 11px;">${disp}</td>`;
+        }
+        html += `<td class="ao-yellow-cell" style="font-weight: 900; font-size: 11px;">${Math.round(actualTotal).toLocaleString('id-ID')}</td>`;
+        html += `</tr>`;
+
+        // Row 3: VS TAR (Green Highlight across ALL weeks + Total, matching Google Sheet)
+        html += `<tr style="border-bottom: 2px solid #000;">`;
+        html += `<td style="text-align: left; font-weight: 700; background: #ffffff;">VS TAR</td>`;
+        for (let i = 0; i < 5; i++) {
+          const vt = vsTarWeeks[i] !== undefined ? vsTarWeeks[i] : 0;
+          html += `<td class="ao-green-cell" style="font-size: 10.5px;">${vt}%</td>`;
+        }
+        html += `<td class="ao-green-cell" style="font-size: 11px; font-weight: 900;">${vsTarTotal}%</td>`;
+        html += `</tr>`;
+      });
+
+      tbody.innerHTML = html;
+    };
+
+    const f = aoData.section_2_prospecting_funneling || {};
+    renderFunnelTbody('ao-tbody-funnel-tcare', f.tcare);
+    renderFunnelTbody('ao-tbody-funnel-nontcare', f.non_tcare);
+  }
+
+  function renderAoSbiTable() {
+    const tbody = document.getElementById('ao-tbody-sbi-matrix');
+    if (!tbody) return;
+
+    const sbi = aoData.section_3_sbi || {};
+    const t = sbi.target || {};
+    const a = sbi.actual || {};
+    const g = sbi.gap || {};
+
+    const rows = [
+      { cat: 'TARGET', label: 'NCS M-1', data: t.ncs_m1 || [16, 19, 19, 19, 13], total: t.ncs_m1_total || 87 },
+      { cat: 'TARGET', label: 'NOT CAI', data: t.not_cai || [5, 4, 3, 2, 2], total: t.not_cai_total || 16 },
+      { cat: 'TARGET', label: 'TOTAL', data: t.total || [21, 23, 22, 21, 15], total: t.total_total || 103, bold: true },
+
+      { cat: 'ACTUAL', label: 'NCS M-1', data: a.ncs_m1 || [9, 13, 19, 18, 3], total: a.ncs_m1_total || 62, isYellow: true },
+      { cat: 'ACTUAL', label: 'NOT CAI', data: a.not_cai || [7, 6, 0, 1, 10], total: a.not_cai_total || 25, isYellow: true },
+      { cat: 'ACTUAL', label: 'TOTAL', data: a.total || [16, 19, 19, 19, 13], total: a.total_total || 87, bold: true, isYellow: true },
+
+      { cat: 'GAP', label: 'GAP KUMULATIF', data: g.gap_kumulatif || [-5, -4, -3, -2, -2], total: g.gap_kumulatif_total || -16, isSalmon: true, bold: true }
+    ];
+
+    let html = '';
+    rows.forEach(r => {
+      html += `<tr>`;
+      html += `<td style="text-align: left; font-weight: ${r.bold ? '800' : '600'}; background: #ffffff;">${r.cat}: ${r.label}</td>`;
+      for (let i = 0; i < 5; i++) {
+        const v = r.data[i] !== undefined ? r.data[i] : 0;
+        if (r.isSalmon) {
+          html += `<td class="ao-salmon-cell">${v}</td>`;
+        } else if (r.isYellow) {
+          html += `<td class="ao-yellow-cell">${v}</td>`;
+        } else {
+          html += `<td style="text-align: center; background: #ffffff;">${v}</td>`;
+        }
+      }
+      if (r.isSalmon) {
+        html += `<td class="ao-salmon-cell">${r.total}</td>`;
+      } else if (r.isYellow) {
+        html += `<td class="ao-yellow-cell" style="font-weight: 900;">${r.total}</td>`;
+      } else {
+        html += `<td style="text-align: center; font-weight: 800; background: #f8fafc;">${r.total}</td>`;
+      }
+      html += `</tr>`;
+    });
+
+    tbody.innerHTML = html;
+
+    // Target Rate Badge
+    const badgeEl = document.getElementById('ao-sbi-rate-badge');
+    if (badgeEl) {
+      badgeEl.textContent = sbi.target_rate_badge || '81,61%';
+    }
+  }
+
+  function renderAoActionPlanTable() {
+    const tbody = document.getElementById('ao-tbody-action-plan');
+    if (!tbody) return;
+
+    const plans = aoData.section_4_action_plan || [
+      { category: 'TCARE', plan: 'reminder by MRA - Akselerasi Reminder potency W4-W5', pic: 'MRA', status: 'on process' },
+      { category: 'TCARE', plan: 'THS aktivitas reminder cust fleet (sudeco-TPI-Movus)', pic: 'THS', status: 'on process' },
+      { category: 'TCARE', plan: 'REMINDER BY SA potency by appsheet', pic: 'SA', status: 'on process' },
+      { category: 'NON TCARE', plan: 'reminder by MRA', pic: 'MRA', status: 'on process' },
+      { category: 'NON TCARE', plan: 'THS aktivitas by app sheet', pic: 'THS', status: 'on process' },
+      { category: 'NON TCARE', plan: 'REMINDER BY SA potency', pic: 'SA', status: 'on process' },
+      { category: 'SBI', plan: 'reminder by MRA dan Sales - report monitoring SPV & Branch Head', pic: 'MRA - Kabeng', status: 'on process' }
+    ];
+
+    let html = '';
+    plans.forEach(p => {
+      html += `<tr>`;
+      html += `<td style="text-align: left; font-weight: 800; background: #ffffff;">${p.category}</td>`;
+      html += `<td style="text-align: left; font-size: 11px; background: #ffffff;">${p.plan}</td>`;
+      html += `<td style="text-align: center; font-weight: 700; background: #ffffff;">${p.pic}</td>`;
+      html += `<td style="text-align: center; background: #ffffff;"><span class="ao-status-pill">on process</span></td>`;
+      html += `</tr>`;
+    });
+
+    tbody.innerHTML = html;
+  }
+
+  function fetchAoFromGoogleSheetsJSONP() {
+    return new Promise((resolve, reject) => {
+      const callbackName = 'aoGvizCallback_' + Math.floor(Math.random() * 10000000);
+      const script = document.createElement('script');
+      const timeout = setTimeout(() => {
+        cleanup();
+        reject(new Error('Google Sheets JSONP timeout (10s)'));
+      }, 10000);
+
+      function cleanup() {
+        clearTimeout(timeout);
+        try {
+          delete window[callbackName];
+        } catch (e) {
+          window[callbackName] = undefined;
+        }
+        if (script.parentNode) {
+          script.parentNode.removeChild(script);
+        }
+      }
+
+      window[callbackName] = function (json) {
+        cleanup();
+        if (json && json.status === 'ok' && json.table) {
+          resolve(json.table);
+        } else {
+          reject(new Error('Invalid GViz response: ' + (json ? json.status : 'null')));
+        }
+      };
+
+      script.onerror = function () {
+        cleanup();
+        reject(new Error('GViz script network error'));
+      };
+
+      const gvizUrl = `https://docs.google.com/spreadsheets/d/1LQYpCsXsU3o6N4cAMQH7Da44rXhSlksO/gviz/tq?gid=1124551793&tqx=responseHandler:${callbackName}&_t=${Date.now()}`;
+      script.src = gvizUrl;
+      document.head.appendChild(script);
+    });
+  }
+
+  function parseAoGvizTable(gvizTable) {
+    if (!gvizTable || !Array.isArray(gvizTable.rows)) return null;
+    const rows = gvizTable.rows.map(r => {
+      if (!r || !Array.isArray(r.c)) return [];
+      return r.c.map(cell => {
+        if (!cell || cell === null || (cell.v === null && cell.f === null)) return '';
+        if (cell.f !== undefined && cell.f !== null) {
+          return String(cell.f).trim();
+        }
+        if (cell.v !== undefined && cell.v !== null) {
+          return String(cell.v).trim();
+        }
+        return '';
+      });
+    });
+    return parseAoSheetRowsMatrix(rows);
+  }
+
+  function parseAoSheetRowsMatrix(rows) {
+    if (!rows || !Array.isArray(rows) || rows.length === 0) return null;
+
+    const getNum = (r, c, def = 0) => {
+      if (!rows[r] || rows[r][c] === undefined || rows[r][c] === null) return def;
+      let v = String(rows[r][c]).replace(/,/g, '.').replace(/%/g, '').trim();
+      if (!v) return def;
+      let n = parseFloat(v);
+      return isNaN(n) ? def : (Number.isInteger(n) ? parseInt(v, 10) : n);
+    };
+
+    const getStr = (r, c, def = '') => {
+      if (!rows[r] || rows[r][c] === undefined || rows[r][c] === null) return def;
+      return String(rows[r][c]).trim() || def;
+    };
+
+    const cleanWeeks = (r, startCol = 8, count = 5) => {
+      const arr = [];
+      for (let c = startCol; c < startCol + count; c++) {
+        arr.push(getNum(r, c, 0));
+      }
+      return arr;
+    };
+
+    const cleanWeeksStr = (r, startCol = 8, count = 5) => {
+      const arr = [];
+      for (let c = startCol; c < startCol + count; c++) {
+        arr.push(getStr(r, c, '0%'));
+      }
+      return arr;
+    };
+
+    const activeWeekFound = getStr(1, 6, "W3") || "W3";
+
+    return {
+      meta: {
+        title: "AO REPORT GR - Executive Intelligence & Monitoring",
+        outlet: getStr(2, 6, "TUNAS TOYOTA KIARA CONDONG"),
+        active_week: activeWeekFound,
+        active_month: getStr(1, 8, "October"),
+        active_year: "2026",
+        source_url: "https://docs.google.com/spreadsheets/d/1LQYpCsXsU3o6N4cAMQH7Da44rXhSlksO/edit?gid=1124551793#gid=1124551793"
+      },
+      summary: {
+        this_month_closing_estimation: {
+          cpus: getNum(1, 22, 714),
+          vs_tar_pct: getNum(1, 23, 105)
+        },
+        closing_commitment: getNum(4, 14, 714),
+        total_cpus_gap_fm: getNum(9, 14, -245),
+        gap_cpus_walkin_fm: getNum(14, 14, -131),
+        act_cpus_walkin_fm: getNum(19, 14, 137),
+        gap_cpus_booking_fm: getNum(24, 14, -114),
+        act_cpus_booking_fm: getNum(31, 14, 332)
+      },
+      section_1_target_setting: {
+        kpi_tree: {
+          cpus_target: getNum(9, 1, 714),
+          walk_in: { target: getNum(9, 3, 268), pct: getNum(10, 3, 38) },
+          booking_show: {
+            target: getNum(24, 3, 446),
+            pct: getNum(25, 3, 62),
+            tcare: { target: getNum(24, 4, 229), pct: getNum(25, 4, 51) },
+            non_tcare: {
+              target: getNum(35, 4, 217),
+              pct: getNum(36, 4, 49),
+              oil: { target: getNum(34, 6, 26), pct: getNum(35, 6, 12) },
+              gr: { target: getNum(37, 6, 140), pct: getNum(38, 6, 65) },
+              sbe: { target: getNum(40, 6, 50), pct: getNum(41, 6, 23) }
+            }
+          }
+        },
+        mini_week_performance: {
+          week: activeWeekFound,
+          actual: getNum(8, 11, 469),
+          vs_tar: getStr(8, 12, "119%")
+        },
+        weekly_performance: {
+          weeks: ["W1", "W2", "W3", "W4", "W5"],
+          total_cpus_plan: cleanWeeks(13, 8),
+          total_cpus_plan_total: getNum(12, 8, 714),
+          total_cpus_actual: cleanWeeks(14, 8),
+          total_cpus_actual_total: getNum(14, 14, 469),
+          total_gap: cleanWeeks(15, 8),
+          cumulative_gap_cpus: cleanWeeks(16, 8),
+          walkin_assumpt: cleanWeeks(17, 8),
+          walkin_actual: cleanWeeks(18, 8),
+          walkin_gap: cleanWeeks(19, 8),
+          cumulative_gap_walkin: cleanWeeks(20, 8),
+          working_days: cleanWeeks(46, 8),
+          working_days_total: getNum(46, 14, 27),
+          booking_show_plan: cleanWeeks(50, 8),
+          booking_show_plan_total: getNum(49, 8, 446),
+          booking_show_actual: cleanWeeks(51, 8),
+          booking_show_actual_total: getNum(51, 14, 332),
+          booking_show_gap: cleanWeeks(52, 8),
+          booking_show_gap_total: getNum(52, 14, -114),
+          booking_show_gap_cumulative: cleanWeeks(53, 8),
+          no_show_assumption: cleanWeeks(54, 8),
+          no_show_assumption_total: getNum(54, 14, 98),
+          no_show_actual: cleanWeeks(55, 8),
+          no_show_actual_total: getNum(55, 14, 222),
+          no_show_ratio: cleanWeeksStr(56, 8),
+          no_show_ratio_total: getStr(56, 14, "40%"),
+          cumulative_no_show: cleanWeeks(57, 8),
+          cumulative_no_show_total: getNum(57, 14, 222),
+          booking_gross_plan: cleanWeeks(59, 8),
+          booking_gross_plan_total: getNum(58, 8, 544),
+          booking_gross_initial: cleanWeeks(60, 8),
+          booking_gross_initial_total: getNum(60, 14, 7),
+          booking_gross_n: cleanWeeks(61, 8),
+          booking_gross_n_total: getNum(61, 14, 537),
+          booking_actual: cleanWeeks(62, 8),
+          booking_actual_total: getNum(62, 14, 554),
+          booking_gap: cleanWeeks(63, 8),
+          booking_gap_total: getNum(63, 14, 10),
+          cumulative_gap_booking: cleanWeeks(64, 8)
+        },
+        cumulative_chart: {
+          weeks: ["W1", "W2", "W3", "W4", "W5"],
+          target: cleanWeeks(71, 8),
+          actual: cleanWeeks(72, 8)
+        },
+        staircase_matrix: (aoData && aoData.section_1_target_setting && aoData.section_1_target_setting.staircase_matrix) || [
+          { "row": 1, "cells": [{ "col": 4, "val": -49, "type": "neg" }, { "col": 5, "val": 49, "type": "pos" }, { "col": 6, "val": -62, "type": "neg" }] },
+          { "row": 2, "cells": [{ "col": 4, "val": -51, "type": "neg" }, { "col": 5, "val": 51, "type": "pos" }, { "col": 6, "val": -52, "type": "neg" }] },
+          { "row": 3, "cells": [{ "col": 3, "val": -49, "type": "neg" }, { "col": 4, "val": 49, "type": "pos" }, { "col": 5, "val": -13, "type": "neg" }] },
+          { "row": 4, "cells": [{ "col": 3, "val": -51, "type": "neg" }, { "col": 4, "val": 51, "type": "pos" }, { "col": 5, "val": -1, "type": "neg" }] },
+          { "row": 5, "cells": [{ "col": 2, "val": -49, "type": "neg" }, { "col": 3, "val": 49, "type": "pos" }, { "col": 4, "val": -11, "type": "neg" }] },
+          { "row": 6, "cells": [{ "col": 2, "val": -51, "type": "neg" }, { "col": 3, "val": 51, "type": "pos" }, { "col": 4, "val": 39, "type": "pos" }] },
+          { "row": 7, "cells": [{ "col": 1, "val": 18, "type": "pos" }, { "col": 2, "val": 49, "type": "pos" }, { "col": 3, "val": 17, "type": "pos" }] },
+          { "row": 8, "cells": [{ "col": 1, "val": 20, "type": "pos" }, { "col": 2, "val": 51, "type": "pos" }, { "col": 3, "val": 51, "type": "pos" }] },
+          { "row": 9, "cells": [{ "col": 0, "val": 10, "type": "pos" }, { "col": 1, "val": 49, "type": "pos" }, { "col": 2, "val": 36, "type": "pos" }] },
+          { "row": 10, "cells": [{ "col": 0, "val": 27, "type": "pos" }, { "col": 1, "val": 51, "type": "pos" }, { "col": 2, "val": 31, "type": "pos" }] }
+        ]
+      },
+      section_2_prospecting_funneling: {
+        tcare: {
+          data: { target_total: getNum(5, 18, 872), actual: cleanWeeks(6, 18), actual_total: getNum(6, 23, 580), vs_tar_weeks: cleanWeeks(7, 18), vs_tar_total_pct: getNum(7, 23, 67) },
+          connected: { target_weeks: cleanWeeks(8, 18), target_total: getNum(8, 23, 864), actual: cleanWeeks(9, 18), actual_total: getNum(9, 23, 498), vs_tar_weeks: cleanWeeks(10, 18), vs_tar_total_pct: getNum(10, 23, 58) },
+          contacted: { target_weeks: cleanWeeks(11, 18), target_total: getNum(11, 23, 398), actual: cleanWeeks(12, 18), actual_total: getNum(12, 23, 307), vs_tar_weeks: cleanWeeks(13, 18), vs_tar_total_pct: getNum(13, 23, 77) },
+          booking: { target_weeks: cleanWeeks(14, 18), target_total: getNum(14, 23, 266), actual: cleanWeeks(15, 18), actual_total: getNum(15, 23, 130), vs_tar_weeks: cleanWeeks(16, 18), vs_tar_total_pct: getNum(16, 23, 49) },
+          booking_show: { target_weeks: cleanWeeks(17, 18), target_total: getNum(17, 23, 229), actual: cleanWeeks(18, 18), actual_total: getNum(18, 23, 177), vs_tar_weeks: cleanWeeks(19, 18), vs_tar_total_pct: getNum(19, 23, 77) }
+        },
+        non_tcare: {
+          data: { target_total: getNum(26, 18, 725), actual: cleanWeeks(27, 18), actual_total: getNum(27, 23, 479), vs_tar_weeks: cleanWeeks(28, 18), vs_tar_total_pct: getNum(28, 23, 66) },
+          connected: { target_weeks: cleanWeeks(29, 18), target_total: getNum(29, 23, 639), actual: cleanWeeks(30, 18), actual_total: getNum(30, 23, 428), vs_tar_weeks: cleanWeeks(31, 18), vs_tar_total_pct: getNum(31, 23, 67) },
+          contacted: { target_weeks: cleanWeeks(32, 18), target_total: getNum(32, 23, 447), actual: cleanWeeks(33, 18), actual_total: getNum(33, 23, 354), vs_tar_weeks: cleanWeeks(34, 18), vs_tar_total_pct: getNum(34, 23, 79) },
+          booking: { target_weeks: cleanWeeks(35, 18), target_total: getNum(35, 23, 263), actual: cleanWeeks(36, 18), actual_total: getNum(36, 23, 293), vs_tar_weeks: cleanWeeks(37, 18), vs_tar_total_pct: getNum(37, 23, 111) },
+          booking_show: { target_weeks: cleanWeeks(38, 18), target_total: getNum(38, 23, 217), actual: cleanWeeks(39, 18), actual_total: getNum(39, 23, 155), vs_tar_weeks: cleanWeeks(40, 18), vs_tar_total_pct: getNum(40, 23, 72) }
+        }
+      },
+      section_3_sbi: {
+        target_rate_badge: getStr(46, 25, "81,82%"),
+        weight_row: cleanWeeksStr(43, 18),
+        target: {
+          ncs_m1: cleanWeeks(45, 18),
+          ncs_m1_total: getNum(45, 23, 88),
+          not_cai: cleanWeeks(46, 18),
+          not_cai_total: getNum(46, 23, 16),
+          total: cleanWeeks(47, 18),
+          total_total: getNum(47, 23, 104)
+        },
+        actual: {
+          ncs_m1: cleanWeeks(48, 18),
+          ncs_m1_total: getNum(48, 23, 41),
+          not_cai: cleanWeeks(49, 18),
+          not_cai_total: getNum(49, 23, 47),
+          total: cleanWeeks(50, 18),
+          total_total: getNum(50, 23, 88)
+        },
+        gap: {
+          gap_kumulatif: cleanWeeks(51, 18),
+          gap_kumulatif_total: getNum(51, 23, -16)
+        }
+      },
+      section_4_action_plan: [
+        { category: "TCARE", plan: getStr(58, 17, "reminder by MRA - Akselerasi Reminder potency W4-W5"), pic: "MRA", status: "on process" },
+        { category: "TCARE", plan: getStr(59, 17, "THS aktivitas reminder cust fleet (sudeco-TPI-Movus)"), pic: "THS", status: "on process" },
+        { category: "TCARE", plan: getStr(60, 17, "REMINDER BY SA potency by appsheet"), pic: "SA", status: "on process" },
+        { category: "NON TCARE", plan: getStr(63, 17, "reminder by MRA"), pic: "MRA", status: "on process" },
+        { category: "NON TCARE", plan: getStr(64, 17, "THS aktivitas by app sheet"), pic: "THS", status: "on process" },
+        { category: "NON TCARE", plan: getStr(65, 17, "REMINDER BY SA potency"), pic: "SA", status: "on process" },
+        { category: "SBI", plan: getStr(67, 17, "reminder by MRA dan Sales - report monitoring SPV & Branch Head"), pic: "MRA - Kabeng", status: "on process" }
+      ],
+      kpi_tree_monthly_targets: (aoData && aoData.kpi_tree_monthly_targets) || {}
+    };
+  }
+
+  function parseAoSheetCsv(csvText) {
+    if (!csvText || typeof csvText !== 'string') return null;
+    const lines = csvText.split(/\r?\n/).filter(l => l.trim().length > 0);
+    const rows = lines.map(line => {
+      const row = [];
+      let insideQuotes = false;
+      let currentCell = '';
+      for (let i = 0; i < line.length; i++) {
+        const char = line[i];
+        if (char === '"') {
+          if (insideQuotes && line[i + 1] === '"') {
+            currentCell += '"';
+            i++;
+          } else {
+            insideQuotes = !insideQuotes;
+          }
+        } else if (char === ',' && !insideQuotes) {
+          row.push(currentCell.trim());
+          currentCell = '';
+        } else {
+          currentCell += char;
+        }
+      }
+      row.push(currentCell.trim());
+      return row;
+    });
+    return parseAoSheetRowsMatrix(rows);
+  }
+
+  async function syncAoFromLiveSheet(silent = false) {
+    const syncBtn = document.getElementById('btn-sync-ao-sheet');
+    if (!silent && syncBtn) {
+      syncBtn.disabled = true;
+      syncBtn.innerHTML = `<span>⏳</span> Menyinkronkan...`;
+    }
+
+    let syncSuccess = false;
+    let sourceLabel = 'Google Sheets Live';
+
+    // 1. Try Google Sheets JSONP (No CORS restrictions, loads directly in all browsers)
+    try {
+      const gvizTable = await fetchAoFromGoogleSheetsJSONP();
+      if (gvizTable) {
+        const parsedData = parseAoGvizTable(gvizTable);
+        if (parsedData && parsedData.summary) {
+          aoData = parsedData;
+          syncSuccess = true;
+          sourceLabel = 'Google Sheets Live (JSONP)';
+        }
+      }
+    } catch (err) {
+      console.warn('Live Google Sheets JSONP fetch failed, trying GViz CSV:', err);
+    }
+
+    // 2. Fallback to GViz CSV fetch
+    if (!syncSuccess) {
+      try {
+        const liveCsvUrl = 'https://docs.google.com/spreadsheets/d/1LQYpCsXsU3o6N4cAMQH7Da44rXhSlksO/gviz/tq?tqx=out:csv&gid=1124551793&_t=' + Date.now();
+        const resp = await fetch(liveCsvUrl);
+        if (resp.ok) {
+          const csvText = await resp.text();
+          const parsedData = parseAoSheetCsv(csvText);
+          if (parsedData && parsedData.summary) {
+            aoData = parsedData;
+            syncSuccess = true;
+            sourceLabel = 'Google Sheets Live (CSV)';
+          }
+        }
+      } catch (err) {
+        console.warn('Live Google Sheets GViz CSV fetch failed (possibly CORS), fallback to local ao_report_data.json:', err);
+      }
+    }
+
+    // 3. Fallback to local server json
+    if (!syncSuccess) {
+      try {
+        const res = await fetch('data/ao_report_data.json?v=' + Date.now());
+        if (res.ok) {
+          aoData = await res.json();
+          syncSuccess = true;
+          sourceLabel = 'Server Cache Data';
+        }
+      } catch (e) {
+        console.error('Error fallback AO sync:', e);
+      }
+    }
+
+    if (syncSuccess) {
+      // If the active week changed in Google Sheets (e.g. from W1 to W3), auto-sync UI week
+      if (aoData.meta && aoData.meta.active_week) {
+        aoActiveWeek = aoData.meta.active_week;
+        const weekSel = document.getElementById('ao-week-select');
+        if (weekSel && weekSel.value !== aoActiveWeek) {
+          weekSel.value = aoActiveWeek;
+        }
+      }
+
+      renderAoReport();
+
+      // Update last sync timestamp
+      const timeStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const lastUpdateTag = document.getElementById('ao-last-update-tag');
+      if (lastUpdateTag) {
+        lastUpdateTag.textContent = `Terakhir: ${timeStr}`;
+      }
+
+      if (!silent) {
+        if (typeof showFloatingToast === 'function') {
+          showFloatingToast(`Data Dashboard AO berhasil disinkronkan dari ${sourceLabel}!`, 'success');
+        } else {
+          alert(`Data Dashboard AO berhasil disinkronkan dari ${sourceLabel}!`);
+        }
+      }
+    } else if (!silent) {
+      alert('Gagal menyinkronkan data AO Report.');
+    }
+
+    if (!silent && syncBtn) {
+      syncBtn.disabled = false;
+      syncBtn.innerHTML = `🔄 Sinkronkan Data`;
+    }
+  }
+
+  // Early initialization for AO dual-mode monitoring viewer
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAoViewToggle);
+  } else {
+    initAoViewToggle();
+  }
+
+
