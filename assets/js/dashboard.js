@@ -256,8 +256,8 @@ async function loadDashboardData() {
           }
           const dlBtn = document.getElementById('btn-download-json');
           if (dlBtn) dlBtn.style.display = 'inline-block';
-          applyCachedWsMatrix();
-          syncWsMatrixFromServerDb();
+          const loadedFromDb = await syncWsMatrixFromServerDb();
+          if (!loadedFromDb) applyCachedWsMatrix();
           populateFilterOptions();
           renderAll();
           return;
@@ -274,8 +274,8 @@ async function loadDashboardData() {
       if (statusLabel) {
         statusLabel.textContent = 'DASH KIARACONDONG 24-26.xlsx';
       }
-      applyCachedWsMatrix();
-      syncWsMatrixFromServerDb();
+      const loadedFromDb = await syncWsMatrixFromServerDb();
+      if (!loadedFromDb) applyCachedWsMatrix();
       populateFilterOptions();
       renderAll();
       return;
@@ -6724,28 +6724,41 @@ window.selectAreaFilter = function (areaKey) {
             renderExecutiveTrendCharts();
           }
 
-          // 6. Save permanently to Neon Postgres (/api/snapshot?key=ws_matrix)
+          // 6. Save permanently to Neon Postgres (/api/snapshot?key=ws_matrix) BEFORE showing success
+          let savedToDb = false;
+          let dbErrorMsg = '';
           try {
-            fetch('api/snapshot?key=ws_matrix', {
+            showWsStatus('info', '<span>Menyimpan data WS Matrix ke Database Neon...</span>');
+            const dbRes = await fetch('api/snapshot?key=ws_matrix', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(pendingKabengData)
-            })
-              .then(res => res.json())
-              .then(data => {
-                if (data && data.ok) {
-                  console.log('WS Matrix saved permanently to Neon DB.');
-                }
-              })
-              .catch(e => console.warn('Neon DB WS Matrix save warning:', e));
-          } catch (e) {}
+            });
+            const dbJson = await dbRes.json().catch(() => ({}));
+            if (dbRes.ok && dbJson && dbJson.ok) {
+              savedToDb = true;
+              console.log('WS Matrix saved permanently to Neon DB.');
+            } else {
+              dbErrorMsg = dbJson.error || ('HTTP ' + dbRes.status);
+            }
+          } catch (e) {
+            dbErrorMsg = e.message;
+          }
 
-          showWsStatus('success', `
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            <span><strong>Berhasil!</strong> Data Workshop Performance Matrix telah diperbarui dan aktif di dashboard.</span>
-          </div>
-        `);
+          if (savedToDb) {
+            showWsStatus('success', `
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Tersimpan di Database Neon!</strong> Semua perangkat otomatis membaca data terbaru ini.</span>
+              </div>
+            `);
+          } else {
+            showWsStatus('warning', `
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span><strong>Tersimpan di browser ini saja</strong> (Gagal simpan ke Database: ${dbErrorMsg || 'unknown'}).</span>
+              </div>
+            `);
+          }
 
           setTimeout(() => {
             closeWsModal();
