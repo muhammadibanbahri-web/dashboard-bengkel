@@ -392,6 +392,9 @@
           <button type="button" class="tab-nav-link" data-target="pane-ao">
             AO Report <span style="font-size: 9px; background: #dcfce7; color: #166534; padding: 1px 6px; border-radius: 8px; font-weight: 700; margin-left: 4px;">LIVE</span>
           </button>
+          <button type="button" class="tab-nav-link" data-target="pane-psdn">
+            PSDN <span style="font-size: 9px; background: #fee2e2; color: #b91c1c; padding: 1px 6px; border-radius: 8px; font-weight: 700; margin-left: 4px;">KPI PART</span>
+          </button>
           <button type="button" class="tab-nav-link" data-target="pane-ar-bengkel">
             AR Bengkel
           </button>
@@ -3656,6 +3659,95 @@
       </div>
     </footer>
 
+  <!-- TAB: PSDN (REPORT KPI PART - 2026) -->
+  <div id="pane-psdn" class="tab-pane-container">
+    <section class="card" style="padding: 18px 20px; margin-bottom: 18px;">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px;">
+        <div>
+          <h2 id="psdn-sheet-title" style="margin: 0; font-size: 16px; font-weight: 800; color: #0f172a;">KIARA CONDONG (140400 - 146) — REPORT KPI PART - 2026</h2>
+          <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap;">
+            <span id="psdn-file-badge" class="tag-badge green" style="font-weight: 700;">File: PSDN GR-okt.xlsx</span>
+            <span style="font-size: 11px; color: #64748b;">Update data dilakukan melalui impor file Excel PSDN (.xlsx)</span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <input type="file" id="psdn-excel-input" accept=".xlsx,.xls" style="display: none;">
+          <button type="button" id="btn-import-psdn" style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 8px; border: none; background: #16a34a; color: #ffffff; font-weight: 700; font-size: 12px; cursor: pointer; box-shadow: 0 2px 6px rgba(22,163,74,0.25);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <span>Impor Excel PSDN (.xlsx)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 KPI Summary Cards (Red Rows) -->
+      <div id="psdn-kpi-cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px;"></div>
+
+      <!-- Filter Controls -->
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;">
+        <input type="text" id="psdn-search-input" placeholder="Cari indikator PSDN / Part / TMO / Inventory..." style="padding: 7px 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 12px; min-width: 260px;">
+        <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #b91c1c; cursor: pointer;">
+          <input type="checkbox" id="psdn-only-red-toggle">
+          <span>Tampilkan Hanya Baris Merah (5 KPI Grafik)</span>
+        </label>
+      </div>
+
+      <!-- Excel-Identical Table -->
+      <div style="overflow-x: auto; border: 1px solid #cbd5e1; border-radius: 10px; max-height: 540px; overflow-y: auto;">
+        <table id="psdn-excel-table" style="width: 100%; border-collapse: collapse; min-width: 1080px;">
+          <thead style="position: sticky; top: 0; z-index: 3; background: #002060; color: #ffffff;">
+            <tr>
+              <th style="position: sticky; left: 0; z-index: 4; background: #002060; text-align: left; padding: 9px 12px; font-size: 11.5px; font-weight: 800; border-right: 1px solid rgba(255,255,255,0.2);">140400 - 146</th>
+              <th style="text-align: right; padding: 9px 10px; font-size: 11.5px;">Jan</th>
+              <th style="text-align: right; padding: 9px 10px; font-size: 11.5px;">Feb</th>
+              <th style="text-align: right; padding: 9px 10px; font-size: 11.5px;">Mar</th>
+              <th style="text-align: right; padding: 9px 10px; font-size: 11.5px;">Apr</th>
+              <th style="text-align: right; padding: 9px 10px; font-size: 11.5px;">Mei</th>
+              <th style="text-align: right; padding: 9px 10px; font-size: 11.5px;">Jun</th>
+              <th style="text-align: right; padding: 9px 10px; font-size: 11.5px;">Jul</th>
+              <th style="text-align: right; padding: 9px 10px; font-size: 11.5px;">Agt</th>
+              <th style="text-align: right; padding: 9px 10px; font-size: 11.5px;">Sep</th>
+              <th style="text-align: right; padding: 9px 10px; font-size: 11.5px;">Okt</th>
+              <th style="text-align: right; padding: 9px 10px; font-size: 11.5px;">Nov</th>
+              <th style="text-align: right; padding: 9px 10px; font-size: 11.5px;">Des</th>
+              <th style="text-align: right; padding: 9px 10px; font-size: 11.5px; border-left: 1px solid rgba(255,255,255,0.25);">Summary</th>
+            </tr>
+          </thead>
+          <tbody id="psdn-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4 Charts Below Table (From Red-Highlighted Rows) -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px;">
+      <section class="card" style="padding: 16px 18px;">
+        <h3 style="margin: 0 0 4px 0; font-size: 14px; font-weight: 800; color: #0f172a;">PSDN % Bulanan vs Target (100%)</h3>
+        <p style="margin: 0 0 12px 0; font-size: 11.5px; color: #64748b;">Realisasi Purchase Part PSDN % (12 Bulan Jan–Des)</p>
+        <div style="height: 270px; position: relative;"><canvas id="chart-psdn-pct"></canvas></div>
+      </section>
+
+      <section class="card" style="padding: 16px 18px;">
+        <h3 style="margin: 0 0 4px 0; font-size: 14px; font-weight: 800; color: #0f172a;">Service Rate (%) &amp; Fill Rate (%)</h3>
+        <p style="margin: 0 0 12px 0; font-size: 11.5px; color: #64748b;">Tren bulanan pemenuhan Order Item &amp; Work Order (12 Bulan Jan–Des)</p>
+        <div style="height: 270px; position: relative;"><canvas id="chart-psdn-service-fill"></canvas></div>
+      </section>
+
+      <section class="card" style="padding: 16px 18px;">
+        <h3 style="margin: 0 0 4px 0; font-size: 14px; font-weight: 800; color: #0f172a;">Gross Profit Ratio (Part + TMO) %</h3>
+        <p style="margin: 0 0 12px 0; font-size: 11.5px; color: #64748b;">Tren margin Gross Profit Part + TMO bulanan (12 Bulan Jan–Des)</p>
+        <div style="height: 270px; position: relative;"><canvas id="chart-psdn-gp-ratio"></canvas></div>
+      </section>
+
+      <section class="card" style="padding: 16px 18px;">
+        <h3 style="margin: 0 0 4px 0; font-size: 14px; font-weight: 800; color: #0f172a;">TMO % Bulanan vs Target (100%)</h3>
+        <p style="margin: 0 0 12px 0; font-size: 11.5px; color: #64748b;">Pencapaian TMO % terhadap target bulanan (12 Bulan Jan–Des)</p>
+        <div style="height: 270px; position: relative;"><canvas id="chart-psdn-tmo-pct"></canvas></div>
+      </section>
+    </div>
+  </div>
   </main>
 
   <!-- Pusat Pembaruan & Impor Data Bengkel Modal -->
@@ -4559,5 +4651,6 @@
   <script src="assets/js/dashboard.js?v=17.4_ws_db_fix"></script>
   <script src="assets/js/booking_calendar.js?v=20261204_cal_v1"></script>
   <script src="assets/js/ar_finance.js?v=20261204_ar_aging_v1"></script>
+  <script src="assets/js/psdn.js?v=20261212_psdn_v1"></script>
 </body>
 </html>
