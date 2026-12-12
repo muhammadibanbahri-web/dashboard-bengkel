@@ -148,9 +148,43 @@ document.addEventListener('DOMContentLoaded', async () => {
   loadSbiData().catch(e => console.warn('Preload SBI error:', e));
   loadTcareData().catch(e => console.warn('Preload T-Care error:', e));
   loadAoData().catch(e => console.warn('Preload AO error:', e));
+  setTimeout(() => {
+    if (typeof window.syncBengkelFromGoogleSheets === 'function') {
+      window.syncBengkelFromGoogleSheets({ silent: true, isManual: false });
+    }
+  }, 250);
 });
 
-// Load Data (Fetch static JSON directly for instant CDN loading, fallback to API)
+// Neon DB Snapshot Helpers
+async function fetchBengkelDbSnapshot(key, timeoutMs = 2500) {
+  try {
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+    const res = await fetch('/api/snapshot?key=' + encodeURIComponent(key) + '&v=' + Date.now(), {
+      cache: 'no-store',
+      signal: ctrl ? ctrl.signal : undefined
+    });
+    if (timer) clearTimeout(timer);
+    if (!res.ok) return null;
+    const json = await res.json();
+    return (json && typeof json === 'object' && !json.error) ? json : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function saveBengkelDbSnapshot(key, payload) {
+  if (!payload || typeof payload !== 'object') return;
+  try {
+    fetch('/api/snapshot?key=' + encodeURIComponent(key), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).catch(() => {});
+  } catch (e) {}
+}
+
+// Load Data (Fetch Neon DB snapshot & static JSON in parallel for instant up-to-date loading)
 async function loadDashboardData() {
   const loadingEl = document.getElementById('global-loading');
   const currentHash = window.location.hash.replace('#', '');
@@ -168,20 +202,23 @@ async function loadDashboardData() {
   }, 700);
 
   try {
-    // Always fetch latest authoritative server data first with versioned caching (instant HTTP cache)
+    // Always fetch Neon DB snapshot & static JSON in parallel, pick whichever is newer
     let serverData = null;
     try {
-      const cacheBuster = '?v=9.3_oct_verified';
-      let response;
-      try {
-        response = await fetch('data/dashboard_data.json' + cacheBuster);
-        if (!response.ok) throw new Error('Static JSON failed');
-      } catch (e) {
-        response = await fetch('api/data.php' + cacheBuster);
-      }
-      if (response && response.ok) {
-        serverData = await response.json();
-      }
+      const cacheBuster = '?v=12_dec_synced';
+      const [dbSnap, staticData] = await Promise.all([
+        fetchBengkelDbSnapshot('bengkel_dashboard', 2500),
+        (async () => {
+          try {
+            let r = await fetch('data/dashboard_data.json' + cacheBuster);
+            if (!r.ok) r = await fetch('api/data.php' + cacheBuster);
+            return (r && r.ok) ? await r.json() : null;
+          } catch (_) { return null; }
+        })()
+      ]);
+      const dbTime = dbSnap?.meta?.generated_at ? new Date(dbSnap.meta.generated_at).getTime() : 0;
+      const stTime = staticData?.meta?.generated_at ? new Date(staticData.meta.generated_at).getTime() : 0;
+      serverData = (dbSnap && dbSnap.monthly_kpis && dbTime >= stTime) ? dbSnap : (staticData || dbSnap);
     } catch (err) {
       console.warn('Could not fetch server data:', err);
     }
@@ -234,8 +271,9 @@ async function loadDashboardData() {
         const hasNovBreakdownCached = parsed?.breakdown?.some(b => String(b.year) === '2026' && b.month_name === 'November');
         const isNovMissing = hasNovBreakdownServer && !hasNovBreakdownCached;
 
-        // If corrupted, stale July, stale October, missing modules, missing Oct/Nov, stale tires, or server data is strictly newer and has more records, discard stale cache
-        if (isCorrupt || isJulyStale || isOctStale || isMissingModules || isOctMissing || isNovMissing || isTireStale || (serverData && serverRecords > customRecords && (serverTime > customTime + 60000))) {
+        // If corrupted, or if server data is strictly newer (not superseded by live Google Sheets sync), discard stale cache
+        const isLiveNewer = customTime > serverTime;
+        if (isCorrupt || (!isLiveNewer && (isJulyStale || isOctStale || isMissingModules || isOctMissing || isNovMissing || isTireStale || (serverData && serverRecords > customRecords && (serverTime > customTime + 60000))))) {
           console.log('Using authoritative server data. Clearing outdated localStorage cache.');
           localStorage.removeItem('bengkel_custom_dashboard_data');
         } else if (parsed && parsed.monthly_kpis && typeof parsed.monthly_kpis === 'object' && Object.keys(parsed.monthly_kpis).length > 0) {
@@ -3609,13 +3647,7 @@ window.selectAreaFilter = function (areaKey) {
     const ringTrend = funnellingData.monthly_ring_area_trend || {};
     const fleetTrend = funnellingData.monthly_fleet_retail_trend || {};
     const all12 = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
-    const activeMonthsList = all12.filter(m => {
-      const r = ringTrend[m];
-      const f = fleetTrend[m];
-      return (r && (r['Ring 1']?.cust_fu > 0 || r['Ring 2']?.cust_fu > 0 || r['Ring 3']?.cust_fu > 0 || r['Out of Area']?.cust_fu > 0)) ||
-        (f && (f['Retail']?.cust_fu > 0 || f['Fleet']?.cust_fu > 0));
-    });
-    const months = activeMonthsList.length > 0 ? activeMonthsList : ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
+    const months = all12;
 
     // 1. Chart Ring Area in Mapping Pane
     const ringCanvas = document.getElementById('chart-map-ring-area');
@@ -5409,6 +5441,7 @@ window.selectAreaFilter = function (areaKey) {
 
             totalAttacklistRows = parsed.total_rows;
             localStorage.setItem('bengkel_custom_funnelling_data', JSON.stringify(funnellingData));
+            saveBengkelDbSnapshot('bengkel_funnelling', funnellingData);
             attacklistSynced = true;
           }
         }
@@ -5599,7 +5632,17 @@ window.selectAreaFilter = function (areaKey) {
               dashboardData.meta.generated_at = new Date().toISOString();
             }
 
-            localStorage.setItem('bengkel_custom_dashboard_data', JSON.stringify(dashboardData));
+            try {
+              localStorage.setItem('bengkel_custom_dashboard_data', JSON.stringify(dashboardData));
+            } catch (quotaErr) {
+              try {
+                localStorage.removeItem('bengkel_custom_sbi_data');
+                localStorage.removeItem('bengkel_custom_tcare_data');
+                const slimCache = { ...dashboardData, sample_pkb: (dashboardData.sample_pkb || []).slice(0, 100) };
+                localStorage.setItem('bengkel_custom_dashboard_data', JSON.stringify(slimCache));
+              } catch (e2) {}
+            }
+            saveBengkelDbSnapshot('bengkel_dashboard', { ...dashboardData, sample_pkb: (dashboardData.sample_pkb || []).slice(0, 50) });
             pkbSynced = true;
           }
         }
@@ -5623,6 +5666,7 @@ window.selectAreaFilter = function (areaKey) {
               bookingData.meta.updated_at = new Date().toISOString();
               bookingData.meta.note = `Data tersinkronkan live dari Google Sheets (GID: ${BOOKING_GSHEET_CONFIG.gid})`;
               localStorage.setItem('bengkel_custom_booking_data', JSON.stringify(bookingData));
+              saveBengkelDbSnapshot('bengkel_booking', bookingData);
               bookingSheetSynced = true;
             }
           }
@@ -5779,6 +5823,8 @@ window.selectAreaFilter = function (areaKey) {
       if (labelModal) labelModal.textContent = 'Sinkronkan Sekarang dari Google Sheets';
     }
   }
+
+  window.syncBengkelFromGoogleSheets = syncFromGoogleSheets;
 
   function showStatus(el, type, msg) {
     if (!el) return;
@@ -7853,13 +7899,7 @@ window.selectAreaFilter = function (areaKey) {
     const ringTrend = funnellingData.monthly_ring_area_trend || {};
     const fleetTrend = funnellingData.monthly_fleet_retail_trend || {};
     const all12 = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
-    const activeMonthsList = all12.filter(m => {
-      const r = ringTrend[m];
-      const f = fleetTrend[m];
-      return (r && (r['Ring 1']?.cust_fu > 0 || r['Ring 2']?.cust_fu > 0 || r['Ring 3']?.cust_fu > 0 || r['Out of Area']?.cust_fu > 0)) ||
-        (f && (f['Retail']?.cust_fu > 0 || f['Fleet']?.cust_fu > 0));
-    });
-    const months = activeMonthsList.length > 0 ? activeMonthsList : ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
+    const months = all12;
 
     // 1. Chart Ring Area (Connected Call vs Cust FU per Ring Area)
     const ringCanvas = document.getElementById('chart-funnel-ring-area');
@@ -8078,10 +8118,18 @@ window.selectAreaFilter = function (areaKey) {
     const canvas = document.getElementById('chart-funnel-monthly');
     if (!canvas) return;
 
-    const labels = summary.map(s => s.month);
-    const custFuData = summary.map(s => s.cust_fu);
-    const contactedData = summary.map(s => s.contacted);
-    const caiData = summary.map(s => s.cai);
+    const FM_12 = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
+    const fmMap = {};
+    (summary || []).forEach(s => { fmMap[String(s.month || '').trim().toLowerCase().slice(0, 3)] = s; });
+    const paddedSummary = FM_12.map(lbl => {
+      const k = lbl.toLowerCase();
+      const alt = k === 'agt' ? 'agu' : (k === 'des' ? 'dec' : k);
+      return fmMap[k] || fmMap[alt] || { month: lbl, cust_fu: 0, contacted: 0, cai: 0, target_cai: 0 };
+    });
+    const labels = paddedSummary.map(s => s.month);
+    const custFuData = paddedSummary.map(s => s.cust_fu);
+    const contactedData = paddedSummary.map(s => s.contacted);
+    const caiData = paddedSummary.map(s => s.cai);
 
     if (funnelMonthlyChartInstance) {
       funnelMonthlyChartInstance.destroy();
@@ -10105,15 +10153,24 @@ window.selectAreaFilter = function (areaKey) {
       if (tiktokChartInstance) tiktokChartInstance.destroy();
       const ctx = trendCanvas.getContext('2d');
 
+      const B_TK_12 = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
+      const bTkMap = {};
+      (trendRows || []).forEach(r => { bTkMap[String(r.month || '').trim().toLowerCase().slice(0, 3)] = r; });
+      const paddedTrendRows = B_TK_12.map(lbl => {
+        const k = lbl.toLowerCase();
+        const alt = k === 'agt' ? 'agu' : (k === 'des' ? 'dec' : k);
+        return bTkMap[k] || bTkMap[alt] || { month: lbl, booking: 0, likes: 0, comments: 0, viewer: 0 };
+      });
+
       tiktokChartInstance = new Chart(ctx, {
         type: 'bar',
         data: {
-          labels: trendRows.map(r => r.month),
+          labels: paddedTrendRows.map(r => r.month),
           datasets: [
             {
               type: 'bar',
               label: 'Booking Acquired (Unit)',
-              data: trendRows.map(r => r.booking),
+              data: paddedTrendRows.map(r => r.booking),
               backgroundColor: 'rgba(37, 99, 235, 0.85)',
               borderColor: '#1d4ed8',
               borderWidth: 1,
@@ -10124,7 +10181,7 @@ window.selectAreaFilter = function (areaKey) {
             {
               type: 'line',
               label: 'Likes / Hari',
-              data: trendRows.map(r => r.likes),
+              data: paddedTrendRows.map(r => r.likes),
               borderColor: '#ef4444',
               backgroundColor: '#ef4444',
               borderWidth: 2,
@@ -10136,7 +10193,7 @@ window.selectAreaFilter = function (areaKey) {
             {
               type: 'line',
               label: 'Viewer / Hari',
-              data: trendRows.map(r => r.viewer),
+              data: paddedTrendRows.map(r => r.viewer),
               borderColor: '#8b5cf6',
               backgroundColor: '#8b5cf6',
               borderWidth: 2,
@@ -10148,7 +10205,7 @@ window.selectAreaFilter = function (areaKey) {
             {
               type: 'line',
               label: 'Komentar / Hari',
-              data: trendRows.map(r => r.comments),
+              data: paddedTrendRows.map(r => r.comments),
               borderColor: '#10b981',
               backgroundColor: '#10b981',
               borderWidth: 2,
