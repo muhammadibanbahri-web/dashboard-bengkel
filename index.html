@@ -359,6 +359,9 @@
           <button type="button" class="tab-nav-link active" data-target="pane-executive">
             Ringkasan Eksekutif &amp; Tren
           </button>
+          <button type="button" class="tab-nav-link" data-target="pane-daily">
+            Daily <span style="font-size: 9px; background: #dbeafe; color: #1d4ed8; padding: 1px 6px; border-radius: 8px; font-weight: 700; margin-left: 4px;">LIVE</span>
+          </button>
           <button type="button" class="tab-nav-link" data-target="pane-ws-matrix">
             WS Performance Matrix (12 Bulan)
           </button>
@@ -3659,6 +3662,60 @@
       </div>
     </footer>
 
+  <!-- TAB: DAILY MONITORING (Sheet "biweekly", GID: 891349423) -->
+  <div id="pane-daily" class="tab-pane-container">
+    <div class="ao-monitoring-header">
+      <div class="ao-monitoring-left">
+        <div class="ao-live-indicator">
+          <span class="ao-pulsing-dot"></span>
+          <span class="ao-live-status-text">LIVE MONITORING SPREADSHEET &bull; Sheet "biweekly" (GID: 891349423)</span>
+        </div>
+        <div class="ao-outlet-tag">Tunas Toyota Kiara Condong</div>
+        <div class="ao-last-update-tag" id="daily-last-update-tag">Terakhir: Baru saja</div>
+      </div>
+      <div class="ao-monitoring-controls">
+        <div class="ao-sheet-mode-group">
+          <span class="ao-mode-label">Mode Sheet:</span>
+          <select id="daily-sheet-mode-select" class="ao-mode-select" title="Pilih mode tampilan Google Sheets">
+            <option value="edit" selected>Interaktif (Full Sheet)</option>
+            <option value="minimal">Minimal (Tanpa Menu Bar)</option>
+            <option value="htmlembed">HTML Cepat (Monitor Ringan)</option>
+          </select>
+        </div>
+        <button type="button" class="ao-action-btn" id="daily-btn-refresh-sheet" title="Muat ulang spreadsheet">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          Muat Ulang
+        </button>
+        <button type="button" class="ao-action-btn" id="daily-btn-fullscreen" title="Layar penuh">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          Layar Penuh
+        </button>
+        <a href="https://docs.google.com/spreadsheets/d/1-x2tUD2B736V21nHjuQjS0AoZW41lAiXcfWGUf2wzeA/edit?gid=891349423#gid=891349423" target="_blank" rel="noopener noreferrer" class="ao-action-btn ao-btn-open-ext" title="Buka Sheet biweekly di Google Sheets">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Buka Sheet Biweekly
+        </a>
+      </div>
+    </div>
+
+    <div class="ao-iframe-wrapper" id="daily-iframe-wrapper">
+      <div class="ao-iframe-loading" id="daily-iframe-loading">
+        <div class="ao-spinner"></div>
+        <span>Menghubungkan langsung ke Google Sheets "biweekly"...</span>
+      </div>
+      <iframe
+        id="daily-google-sheet-frame"
+        src="https://docs.google.com/spreadsheets/d/1-x2tUD2B736V21nHjuQjS0AoZW41lAiXcfWGUf2wzeA/edit?gid=891349423#gid=891349423"
+        title="Google Spreadsheet Daily Monitoring Biweekly"
+        loading="lazy"
+        allow="clipboard-read; clipboard-write"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <div class="ao-embed-footer-tip">
+      <span>💡 <strong>Tips Monitoring:</strong> Tampilan di atas terhubung langsung ke sheet Google Sheets <em>biweekly</em>. Jika tampilan belum muncul karena izin akun Google di browser, pastikan Anda sudah login Google yang memiliki akses ke spreadsheet tersebut atau klik <strong>"Buka Sheet Biweekly"</strong>.</span>
+    </div>
+  </div>
+
   <!-- TAB: PSDN (REPORT KPI PART - 2026) -->
   <div id="pane-psdn" class="tab-pane-container">
     <section class="card" style="padding: 18px 20px; margin-bottom: 18px;">
@@ -4652,5 +4709,6 @@
   <script src="assets/js/booking_calendar.js?v=20261204_cal_v1"></script>
   <script src="assets/js/ar_finance.js?v=20261204_ar_aging_v1"></script>
   <script src="assets/js/psdn.js?v=20261212_psdn_v1"></script>
+  <script src="assets/js/daily_sheet.js?v=20261212_daily_v1"></script>
 </body>
 </html>
