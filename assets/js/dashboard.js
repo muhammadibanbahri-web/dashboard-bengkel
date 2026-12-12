@@ -5538,15 +5538,19 @@ window.selectAreaFilter = function (areaKey) {
               const mIdx = MONTH_NAMES.indexOf(mName);
               const qVal = mIdx >= 0 ? Math.floor(mIdx / 3) + 1 : 4;
 
-              dashboardData.monthly_kpis['2026'][mName].quartal = qVal;
-              if (mUe > 0) dashboardData.monthly_kpis['2026'][mName].ue_total = mUe;
-              if (mCpus > 0) dashboardData.monthly_kpis['2026'][mName].cpus = mCpus;
-              dashboardData.monthly_kpis['2026'][mName].raw_cpus = mCpus;
-              if (mRev > 0) dashboardData.monthly_kpis['2026'][mName].total_revenue = mRev;
-              if (mCpusRev > 0) dashboardData.monthly_kpis['2026'][mName].cpus_revenue = mCpusRev;
-              dashboardData.monthly_kpis['2026'][mName].tcare_count = mData.tcare_count;
-              dashboardData.monthly_kpis['2026'][mName].sbe_count = mData.sbe_count;
-              dashboardData.monthly_kpis['2026'][mName].sbi_count = mData.sbi_count;
+              const curM = dashboardData.monthly_kpis['2026'][mName];
+              const isActiveMonth = mIdx >= 10; // Nov & Des live from Input PKB; Jan-Okt keep official Kabeng KPI if higher
+              curM.quartal = qVal;
+              if (mUe > 0 && (isActiveMonth || !curM.ue_total || mUe > curM.ue_total)) curM.ue_total = mUe;
+              if (mCpus > 0 && (isActiveMonth || !curM.cpus || mCpus > curM.cpus)) {
+                curM.cpus = mCpus;
+                curM.raw_cpus = mCpus;
+              }
+              if (mRev > 0 && (isActiveMonth || !curM.total_revenue || mRev > curM.total_revenue)) curM.total_revenue = mRev;
+              if (mCpusRev > 0 && (isActiveMonth || !curM.cpus_revenue || mCpusRev > curM.cpus_revenue)) curM.cpus_revenue = mCpusRev;
+              if (isActiveMonth || !curM.tcare_count) curM.tcare_count = mData.tcare_count;
+              if (isActiveMonth || !curM.sbe_count) curM.sbe_count = mData.sbe_count;
+              if (isActiveMonth || !curM.sbi_count) curM.sbi_count = mData.sbi_count;
 
               const matrixSets = [
                 dashboardData.ws_matrix_kabeng?.rows,
@@ -5557,15 +5561,20 @@ window.selectAreaFilter = function (areaKey) {
                 if (mIdx >= 0) {
                   const setM = (noStr, kpiName, val) => {
                     const row = rowsList.find(r => String(r.no) === noStr || (kpiName && r.kpi === kpiName));
-                    if (row && row.months && row.months.length > mIdx) row.months[mIdx] = val;
+                    if (row && row.months && row.months.length > mIdx) {
+                      const prev = row.months[mIdx];
+                      if (isActiveMonth || prev === null || prev === undefined || prev === 0 || (typeof val === 'number' && typeof prev === 'number' && val > prev && ['1','2','5','7','10','11','12'].includes(noStr))) {
+                        row.months[mIdx] = val;
+                      }
+                    }
                   };
                   if (mUe > 0) setM('1', 'Unit Entry', mUe);
                   if (mCpus > 0) setM('2', 'CPUS (PKB)', mCpus);
-                  if (mUe > 0) setM('3', 'CPUS Composition', Math.round((mCpus / mUe) * 10000) / 10000);
+                  if (isActiveMonth && mUe > 0) setM('3', 'CPUS Composition', Math.round((mCpus / mUe) * 10000) / 10000);
                   setM('5', 'Unit SBE Total', mData.sbe_count);
-                  if (mCpus > 0) setM('6', 'SBE/CPUS', Math.round((mData.sbe_count / mCpus) * 10000) / 10000);
+                  if (isActiveMonth && mCpus > 0) setM('6', 'SBE/CPUS', Math.round((mData.sbe_count / mCpus) * 10000) / 10000);
                   setM('7', 'SBE Tcare', mData.tcare_count);
-                  if (mData.sbe_count > 0) {
+                  if (isActiveMonth && mData.sbe_count > 0) {
                     setM('8', 'SBE Tcare Composition', Math.round((mData.tcare_count / mData.sbe_count) * 10000) / 10000);
                     setM('9', 'SBE Non Tcare', Math.round(((mData.sbe_count - mData.tcare_count) / mData.sbe_count) * 10000) / 10000);
                   }
@@ -6382,6 +6391,28 @@ window.selectAreaFilter = function (areaKey) {
       if (!resp.ok) return false;
       const dbWs = await resp.json();
       if (dbWs && Array.isArray(dbWs.rows) && dbWs.rows.length > 0) {
+        const prevRows = dashboardData.ws_matrix_kabeng?.rows || [];
+        dbWs.rows.forEach(r => {
+          const pr = prevRows.find(x => String(x.no) === String(r.no) && x.kpi === r.kpi);
+          if (pr && Array.isArray(r.months) && Array.isArray(pr.months)) {
+            for (let i = 10; i < 12; i++) {
+              if ((r.months[i] === null || r.months[i] === undefined || r.months[i] === 0) && pr.months[i] > 0) {
+                r.months[i] = pr.months[i];
+              }
+            }
+          }
+        });
+        const cpusDbRow = dbWs.rows.find(r => String(r.no) === '2' || r.kpi === 'CPUS (PKB)');
+        if (cpusDbRow && Array.isArray(cpusDbRow.months) && dashboardData.monthly_kpis?.['2026']) {
+          for (let i = 0; i < 10; i++) {
+            const mName = MONTH_NAMES[i];
+            const v = Number(cpusDbRow.months[i]) || 0;
+            if (v > 0 && dashboardData.monthly_kpis['2026'][mName] && v > (dashboardData.monthly_kpis['2026'][mName].cpus || 0)) {
+              dashboardData.monthly_kpis['2026'][mName].cpus = v;
+              dashboardData.monthly_kpis['2026'][mName].raw_cpus = v;
+            }
+          }
+        }
         dashboardData.ws_matrix_kabeng = dbWs;
         dashboardData.ws_matrix_excel = {
           '2026': dbWs.rows,
