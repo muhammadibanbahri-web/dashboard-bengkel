@@ -19,6 +19,17 @@
     'tmo %'
   ];
 
+  const SECTION_STYLES = {
+    'UNIT ENTRY': { bg: '#0f766e', border: '#115e59' },
+    'PART SALES': { bg: '#15803d', border: '#166534' },
+    'PURCHASE PART': { bg: '#1e293b', border: '#0f172a' },
+    'ORDER COMPOSITION': { bg: '#b45309', border: '#92400e' },
+    'INVENTORY': { bg: '#475569', border: '#334155' },
+    'SERVICE': { bg: '#7e22ce', border: '#6b21a8' },
+    'TMO': { bg: '#0369a1', border: '#075985' },
+    'CROSS SELLING TIRE AND TGB': { bg: '#334155', border: '#1e293b' }
+  };
+
   let psdnData = null;
   let searchQuery = '';
   let onlyRedRows = false;
@@ -188,28 +199,58 @@
       psdnData.rows.find(r => !r.isSection && r.label.toLowerCase().includes(q));
   }
 
+  function getRowYtdAndLatest(row) {
+    if (!row || !Array.isArray(row.values)) return { ytd: null, latestVal: null, latestMonth: '-' };
+    // In Excel PSDN GR-okt, some rows without Nov/Dec formulas store their YTD summary in col L (index 10) while col N (summary) is null
+    const isColLSummary = row.summary === null && row.values[10] !== null && row.values[11] === null;
+    const activeSlice = isColLSummary ? row.values.slice(0, 10) : row.values;
+    const ytd = row.summary !== null ? row.summary : (isColLSummary ? row.values[10] : null);
+    let latestIdx = -1;
+    for (let i = activeSlice.length - 1; i >= 0; i--) {
+      if (activeSlice[i] !== null && activeSlice[i] !== undefined && activeSlice[i] !== 0) {
+        latestIdx = i;
+        break;
+      }
+    }
+    return {
+      ytd,
+      latestVal: latestIdx >= 0 ? activeSlice[latestIdx] : null,
+      latestMonth: latestIdx >= 0 ? MONTHS_12[latestIdx] : '-'
+    };
+  }
+
   function renderSummaryCards() {
     const mount = document.getElementById('psdn-kpi-cards');
     if (!mount || !psdnData) return;
 
     const cards = [
-      { label: 'PSDN % (YTD)', row: findRowByLabel('psdn %'), color: '#dc2626', bg: '#fef2f2', target: 'Target: ≥ 100%' },
-      { label: 'GP Ratio (Part+TMO)', row: findRowByLabel('gross profit ratio (part+tmo)'), color: '#2563eb', bg: '#eff6ff', target: 'Profitability Part+TMO' },
-      { label: 'Service Rate (%)', row: findRowByLabel('service rate (%)'), color: '#059669', bg: '#ecfdf5', target: 'Order vs Supply Item' },
-      { label: 'Fill Rate (%)', row: findRowByLabel('fill rate (%)'), color: '#7c3aed', bg: '#f5f3ff', target: 'WO Order vs Supply' },
-      { label: 'TMO % (YTD)', row: findRowByLabel('tmo %'), color: '#d97706', bg: '#fffbeb', target: 'Target: ≥ 100%' }
+      { label: 'PSDN % (YTD)', row: findRowByLabel('psdn %'), color: '#dc2626', bg: 'linear-gradient(135deg, #fff5f5 0%, #ffffff 100%)', target: 1.0, sub: 'Purchase Part vs Target' },
+      { label: 'GP Ratio (Part+TMO)', row: findRowByLabel('gross profit ratio (part+tmo)'), color: '#2563eb', bg: 'linear-gradient(135deg, #eff6ff 0%, #ffffff 100%)', target: null, sub: 'Profitability Part+TMO' },
+      { label: 'Service Rate (%)', row: findRowByLabel('service rate (%)'), color: '#059669', bg: 'linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%)', target: 0.99, sub: 'Order vs Supply Item' },
+      { label: 'Fill Rate (%)', row: findRowByLabel('fill rate (%)'), color: '#7c3aed', bg: 'linear-gradient(135deg, #f5f3ff 0%, #ffffff 100%)', target: 0.99, sub: 'WO Order vs Supply' },
+      { label: 'TMO % (YTD)', row: findRowByLabel('tmo %'), color: '#d97706', bg: 'linear-gradient(135deg, #fffbeb 0%, #ffffff 100%)', target: 1.0, sub: 'Jual TMO vs Target' }
     ];
 
     mount.innerHTML = cards.map(c => {
-      const val = c.row ? formatCell(c.row.summary, true, c.row.label) : '-';
-      const latestIdx = c.row ? c.row.values.reduce((last, v, i) => (v !== null ? i : last), -1) : -1;
-      const latestVal = (c.row && latestIdx >= 0) ? formatCell(c.row.values[latestIdx], true, c.row.label) : '-';
-      const latestMonth = latestIdx >= 0 ? MONTHS_12[latestIdx] : '-';
+      const { ytd, latestVal, latestMonth } = getRowYtdAndLatest(c.row);
+      const valTxt = ytd !== null ? formatCell(ytd, true, c.row?.label) : '-';
+      const latTxt = latestVal !== null ? formatCell(latestVal, true, c.row?.label) : '-';
+      let statusBadge = '';
+      if (c.target !== null && ytd !== null) {
+        const ok = ytd >= c.target;
+        statusBadge = `<span style="font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: ${ok ? '#dcfce7' : '#fee2e2'}; color: ${ok ? '#15803d' : '#b91c1c'};">${ok ? 'ON TARGET' : 'BELOW TGT'}</span>`;
+      }
       return `
-        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-top: 3px solid ${c.color}; border-radius: 10px; padding: 12px 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
-          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">${escapeHtml(c.label)}</div>
-          <div style="font-size: 22px; font-weight: 800; color: ${c.color}; margin: 4px 0;">${val}</div>
-          <div style="font-size: 11px; color: #475569;">${latestMonth}: <strong>${latestVal}</strong> &bull; <span style="color:#64748b;">${c.target}</span></div>
+        <div style="background: ${c.bg}; border: 1px solid #e2e8f0; border-top: 3.5px solid ${c.color}; border-radius: 12px; padding: 13px 15px; box-shadow: 0 2px 6px rgba(15,23,42,0.04); transition: transform .15s ease;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <span style="font-size: 10.5px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.3px;">${escapeHtml(c.label)}</span>
+            ${statusBadge}
+          </div>
+          <div style="font-size: 24px; font-weight: 800; color: ${c.color}; margin: 6px 0 4px 0; letter-spacing: -0.5px;">${valTxt}</div>
+          <div style="font-size: 11px; color: #475569; display:flex; justify-content:space-between; align-items:center;">
+            <span>${latestMonth}: <strong style="color:#0f172a;">${latTxt}</strong></span>
+            <span style="color:#94a3b8; font-size:10.5px;">${c.sub}</span>
+          </div>
         </div>
       `;
     }).join('');
@@ -235,38 +276,45 @@
       return true;
     });
 
+    let zebra = 0;
     tbody.innerHTML = filtered.map(r => {
       if (r.isSection) {
+        zebra = 0;
+        const st = SECTION_STYLES[r.label.toUpperCase()] || { bg: '#1e293b', border: '#0f172a' };
         return `
-          <tr style="background: #1e293b; color: #ffffff;">
-            <td colspan="14" style="padding: 8px 12px; font-weight: 800; font-size: 11.5px; letter-spacing: 0.4px; text-transform: uppercase;">
+          <tr style="background: ${st.bg}; color: #ffffff;">
+            <td colspan="14" style="padding: 8px 14px; font-weight: 800; font-size: 11.5px; letter-spacing: 0.5px; text-transform: uppercase; border-top: 1px solid ${st.border}; border-bottom: 1px solid ${st.border};">
               ${escapeHtml(r.label)}
             </td>
           </tr>
         `;
       }
 
-      const rowBg = r.isRed ? 'background: #fef2f2;' : '';
-      const stickyBg = r.isRed ? 'background: #fee2e2;' : 'background: #ffffff;';
-      const labelColor = r.isRed ? 'color: #b91c1c; font-weight: 800;' : 'color: #0f172a; font-weight: 600;';
+      zebra++;
+      const evenBg = zebra % 2 === 0 ? '#f8fafc' : '#ffffff';
+      const rowBg = r.isRed ? 'background: #fff1f2;' : `background: ${evenBg};`;
+      const stickyBg = r.isRed ? 'background: #ffe4e6;' : `background: ${evenBg};`;
+      const labelColor = r.isRed ? 'color: #be123c; font-weight: 800;' : 'color: #0f172a; font-weight: 600;';
+      const leftAccent = r.isRed ? 'border-left: 3.5px solid #dc2626;' : '';
       const redBadge = r.isRed
-        ? `<span style="display:inline-block; margin-left:6px; font-size:9px; padding:1px 5px; border-radius:4px; background:#dc2626; color:#ffffff; font-weight:700;">GRAFIK</span>`
+        ? `<span style="display:inline-block; margin-left:7px; font-size:9px; padding:1px 6px; border-radius:999px; background:#dc2626; color:#ffffff; font-weight:800; letter-spacing:0.2px;">KPI GRAFIK</span>`
         : '';
 
-      const monthCells = (r.values || []).slice(0, 12).map(v => {
-        const txt = formatCell(v, r.isPercent, r.label);
-        const dim = v === null ? 'color: #cbd5e1;' : (r.isRed ? 'color: #991b1b; font-weight: 700;' : 'color: #334155;');
-        return `<td style="text-align: right; padding: 6px 10px; font-variant-numeric: tabular-nums; font-size: 11.5px; border-bottom: 1px solid #e2e8f0; ${dim}">${txt}</td>`;
+      const monthCells = (r.values || []).slice(0, 12).map((v, idx) => {
+        const displayZeroAsDash = r.isRed && v === 0 && idx >= 10;
+        const txt = displayZeroAsDash ? '-' : formatCell(v, r.isPercent, r.label);
+        const dim = (v === null || displayZeroAsDash) ? 'color: #cbd5e1;' : (r.isRed ? 'color: #9f1239; font-weight: 700;' : 'color: #334155;');
+        return `<td style="text-align: right; padding: 7px 10px; font-variant-numeric: tabular-nums; font-size: 11.5px; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #f1f5f9; ${dim}">${txt}</td>`;
       }).join('');
 
       const sumTxt = formatCell(r.summary, r.isPercent, r.label);
       return `
         <tr style="${rowBg}">
-          <td style="position: sticky; left: 0; z-index: 1; padding: 6px 12px; font-size: 11.5px; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #cbd5e1; white-space: nowrap; ${stickyBg} ${labelColor}">
+          <td style="position: sticky; left: 0; z-index: 1; padding: 7px 12px; font-size: 11.5px; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #cbd5e1; white-space: nowrap; ${stickyBg} ${labelColor} ${leftAccent}">
             ${escapeHtml(r.label)}${redBadge}
           </td>
           ${monthCells}
-          <td style="text-align: right; padding: 6px 10px; font-variant-numeric: tabular-nums; font-size: 11.5px; font-weight: 800; border-bottom: 1px solid #e2e8f0; border-left: 1px solid #cbd5e1; background: ${r.isRed ? '#fecaca' : '#f8fafc'}; color: ${r.isRed ? '#991b1b' : '#0f172a'};">
+          <td style="text-align: right; padding: 7px 12px; font-variant-numeric: tabular-nums; font-size: 11.5px; font-weight: 800; border-bottom: 1px solid #e2e8f0; border-left: 1px solid #cbd5e1; background: ${r.isRed ? '#fecdd3' : '#f1f5f9'}; color: ${r.isRed ? '#9f1239' : '#0f172a'};">
             ${sumTxt}
           </td>
         </tr>
@@ -276,7 +324,9 @@
 
   function toPctSeries(row) {
     if (!row || !Array.isArray(row.values)) return new Array(12).fill(null);
+    const isColLSummary = row.summary === null && row.values[10] !== null && row.values[11] === null;
     return MONTHS_12.map((_, i) => {
+      if (isColLSummary && i >= 10) return null;
       const v = row.values[i];
       if (v === null || v === undefined || v === 0) return null;
       return Number((v * 100).toFixed(2));
@@ -298,6 +348,15 @@
     const frPct = toPctSeries(frRow);
     const tmoPct = toPctSeries(tmoRow);
 
+    const commonTooltip = {
+      backgroundColor: '#0f172a',
+      padding: 10,
+      cornerRadius: 8,
+      callbacks: {
+        label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y !== null ? ctx.parsed.y.toFixed(1) + '%' : '-'}`
+      }
+    };
+
     // 1. PSDN % vs Target 100%
     const c1 = document.getElementById('chart-psdn-pct');
     if (c1) {
@@ -310,8 +369,9 @@
             {
               label: 'PSDN % Aktual',
               data: psdnPct,
-              backgroundColor: psdnPct.map(v => (v !== null && v >= 100 ? '#16a34a' : '#dc2626')),
-              borderRadius: 4,
+              backgroundColor: psdnPct.map(v => (v !== null && v >= 100 ? 'rgba(22, 163, 74, 0.88)' : 'rgba(220, 38, 38, 0.88)')),
+              borderRadius: 6,
+              maxBarThickness: 32,
               order: 2
             },
             {
@@ -332,6 +392,7 @@
           maintainAspectRatio: false,
           plugins: {
             legend: { position: 'top' },
+            tooltip: commonTooltip,
             datalabels: {
               display: ctx => ctx.datasetIndex === 0 && ctx.dataset.data[ctx.dataIndex] !== null,
               anchor: 'end',
@@ -341,7 +402,8 @@
             }
           },
           scales: {
-            y: { beginAtZero: true, suggestedMax: 125, ticks: { callback: v => v + '%' } }
+            x: { grid: { display: false } },
+            y: { beginAtZero: true, suggestedMax: 128, ticks: { callback: v => v + '%' }, grid: { color: '#f1f5f9' } }
           }
         }
       });
@@ -361,18 +423,24 @@
               data: srPct,
               borderColor: '#059669',
               backgroundColor: 'rgba(5, 150, 105, 0.1)',
-              borderWidth: 2.5,
+              borderWidth: 2.6,
               tension: 0.25,
-              pointRadius: 4
+              pointRadius: 4.5,
+              pointBackgroundColor: '#ffffff',
+              pointBorderColor: '#059669',
+              pointBorderWidth: 2
             },
             {
               label: 'Fill Rate (%)',
               data: frPct,
               borderColor: '#7c3aed',
               backgroundColor: 'rgba(124, 58, 237, 0.1)',
-              borderWidth: 2.5,
+              borderWidth: 2.6,
               tension: 0.25,
-              pointRadius: 4
+              pointRadius: 4.5,
+              pointBackgroundColor: '#ffffff',
+              pointBorderColor: '#7c3aed',
+              pointBorderWidth: 2
             }
           ]
         },
@@ -381,10 +449,12 @@
           maintainAspectRatio: false,
           plugins: {
             legend: { position: 'top' },
+            tooltip: commonTooltip,
             datalabels: { display: false }
           },
           scales: {
-            y: { suggestedMin: 95, suggestedMax: 100.5, ticks: { callback: v => v + '%' } }
+            x: { grid: { display: false } },
+            y: { suggestedMin: 97, suggestedMax: 100.5, ticks: { callback: v => v + '%' }, grid: { color: '#f1f5f9' } }
           }
         }
       });
@@ -407,7 +477,10 @@
               borderWidth: 2.8,
               fill: true,
               tension: 0.3,
-              pointRadius: 4
+              pointRadius: 4.5,
+              pointBackgroundColor: '#ffffff',
+              pointBorderColor: '#2563eb',
+              pointBorderWidth: 2.2
             }
           ]
         },
@@ -416,6 +489,7 @@
           maintainAspectRatio: false,
           plugins: {
             legend: { position: 'top' },
+            tooltip: commonTooltip,
             datalabels: {
               display: ctx => ctx.dataset.data[ctx.dataIndex] !== null,
               align: 'top',
@@ -424,7 +498,8 @@
             }
           },
           scales: {
-            y: { suggestedMin: 15, suggestedMax: 32, ticks: { callback: v => v + '%' } }
+            x: { grid: { display: false } },
+            y: { suggestedMin: 18, suggestedMax: 30, ticks: { callback: v => v + '%' }, grid: { color: '#f1f5f9' } }
           }
         }
       });
@@ -442,8 +517,9 @@
             {
               label: 'TMO % Aktual',
               data: tmoPct,
-              backgroundColor: tmoPct.map(v => (v !== null && v >= 100 ? '#0284c7' : '#d97706')),
-              borderRadius: 4,
+              backgroundColor: tmoPct.map(v => (v !== null && v >= 100 ? 'rgba(2, 132, 199, 0.88)' : 'rgba(217, 119, 6, 0.88)')),
+              borderRadius: 6,
+              maxBarThickness: 32,
               order: 2
             },
             {
@@ -464,6 +540,7 @@
           maintainAspectRatio: false,
           plugins: {
             legend: { position: 'top' },
+            tooltip: commonTooltip,
             datalabels: {
               display: ctx => ctx.datasetIndex === 0 && ctx.dataset.data[ctx.dataIndex] !== null,
               anchor: 'end',
@@ -473,7 +550,8 @@
             }
           },
           scales: {
-            y: { beginAtZero: true, suggestedMax: 135, ticks: { callback: v => v + '%' } }
+            x: { grid: { display: false } },
+            y: { beginAtZero: true, suggestedMax: 135, ticks: { callback: v => v + '%' }, grid: { color: '#f1f5f9' } }
           }
         }
       });
