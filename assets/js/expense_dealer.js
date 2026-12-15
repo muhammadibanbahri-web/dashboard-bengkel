@@ -14,10 +14,12 @@
     return sign + 'Rp ' + abs.toLocaleString('id-ID');
   }
 
-  function fmtJt(val) {
+  function fmtShort(val) {
     if (val === null || val === undefined || isNaN(val)) return '-';
+    const abs = Math.abs(val);
+    if (abs >= 1e9) return (val / 1e9).toFixed(2).replace('.', ',') + ' M';
     const jt = val / 1e6;
-    return (Math.abs(jt) >= 100 ? jt.toFixed(0) : jt.toFixed(1)) + ' Jt';
+    return (Math.abs(jt) >= 100 ? jt.toFixed(0) : jt.toFixed(1).replace('.', ',')) + ' Jt';
   }
 
   async function loadExpenseData() {
@@ -90,7 +92,7 @@
     }
     if (elVarSub) elVarSub.textContent = `${diff > 0 ? 'Over' : 'Under'} budget ${Math.abs(parseFloat(diffPct))}% vs Budget`;
     if (elAvg) elAvg.textContent = fmtRp(avg);
-    if (elAvgSub) elAvgSub.textContent = `Puncak: ${peak.m} (${fmtJt(peak.v)})`;
+    if (elAvgSub) elAvgSub.textContent = `Puncak: ${peak.m} (${fmtShort(peak.v)})`;
   }
 
   function renderExpenseTrendChart() {
@@ -150,26 +152,31 @@
         interaction: { mode: 'index', intersect: false },
         plugins: {
           legend: { position: 'bottom' },
+          universalDataLabels: { display: false },
           tooltip: {
             callbacks: {
               label: (c) => `${c.dataset.label}: ${fmtRp(c.parsed.y)}`
             }
           },
           datalabels: {
-            display: (c) => typeof c.dataset.data[c.dataIndex] === 'number' && c.dataset.data[c.dataIndex] !== 0,
+            display: (c) => {
+              const targetIdx = selectedYear === '2024' ? 0 : (selectedYear === '2025' ? 1 : 2);
+              return c.datasetIndex === targetIdx && typeof c.dataset.data[c.dataIndex] === 'number' && c.dataset.data[c.dataIndex] !== 0;
+            },
             align: 'top',
-            offset: 3,
-            font: { size: 9, weight: '700' },
+            offset: 4,
+            font: { size: 10, weight: '700' },
             color: (c) => c.dataset.borderColor,
-            formatter: (v) => v ? fmtJt(v) : ''
+            formatter: (v) => v ? fmtShort(v) : ''
           }
         },
         scales: {
           x: { grid: { display: false } },
           y: {
             beginAtZero: true,
+            grace: '14%',
             ticks: {
-              callback: (v) => fmtJt(v)
+              callback: (v) => fmtShort(v)
             }
           }
         }
@@ -222,6 +229,7 @@
         interaction: { mode: 'index', intersect: false },
         plugins: {
           legend: { position: 'bottom' },
+          universalDataLabels: { display: false },
           tooltip: {
             callbacks: {
               label: (c) => `${c.dataset.label}: ${fmtRp(c.parsed.x)}`
@@ -233,14 +241,15 @@
             align: 'right',
             offset: 4,
             color: '#1e293b',
-            font: { size: 9.5, weight: '700' },
-            formatter: (v) => fmtJt(v)
+            font: { size: 10, weight: '700' },
+            formatter: (v) => fmtShort(v)
           }
         },
         scales: {
           x: {
             beginAtZero: true,
-            ticks: { callback: (v) => fmtJt(v) }
+            grace: '16%',
+            ticks: { callback: (v) => fmtShort(v) }
           },
           y: {
             grid: { display: false },
@@ -264,7 +273,7 @@
       const isSelected = selectedCat === c.name;
       const monthCells = c.actual.map(v => {
         if (typeof v !== 'number' || v === 0) return '<td style="text-align:right;padding:7px 8px;color:#cbd5e1;">-</td>';
-        return `<td style="text-align:right;padding:7px 8px;color:#334155;font-variant-numeric:tabular-nums;">${fmtJt(v)}</td>`;
+        return `<td style="text-align:right;padding:7px 8px;color:#334155;font-variant-numeric:tabular-nums;">${fmtShort(v)}</td>`;
       }).join('');
 
       return `
@@ -281,7 +290,7 @@
       const totYear = sumValid(yObj.totalActual);
       const totCells = (yObj.totalActual || []).map(v => {
         if (typeof v !== 'number' || v === 0) return '<td style="text-align:right;padding:8px;color:#94a3b8;">-</td>';
-        return `<td style="text-align:right;padding:8px;font-weight:800;color:#0f172a;">${fmtJt(v)}</td>`;
+        return `<td style="text-align:right;padding:8px;font-weight:800;color:#0f172a;">${fmtShort(v)}</td>`;
       }).join('');
       tfoot.innerHTML = `
         <tr style="background:#eff6ff;border-top:2px solid #bfdbfe;font-size:12px;">
