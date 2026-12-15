@@ -404,6 +404,9 @@
           <button type="button" class="tab-nav-link" data-target="pane-explorer">
             Data Explorer PKB
           </button>
+          <button type="button" class="tab-nav-link" data-target="pane-expense-dealer">
+            Expense Dealer
+          </button>
         </nav>
       </div>
 
@@ -3805,6 +3808,105 @@
       </section>
     </div>
   </div>
+
+    <!-- TAB: EXPENSE DEALER (START 2024) -->
+    <div id="pane-expense-dealer" class="tab-pane-container">
+      <div style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); border-radius: 12px; padding: 16px 20px; color: #fff; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center; font-size: 18px;">
+            <i class="fa-solid fa-file-invoice-dollar"></i>
+          </div>
+          <div>
+            <h2 style="margin: 0; font-size: 16px; font-weight: 800;">EXPENSE DEALER (START 2024)</h2>
+            <p style="margin: 2px 0 0 0; font-size: 12px; color: #cbd5e1;">Tren pencapaian aktual bulanan per pos biaya dealer (2024 &ndash; 2026) vs Budget</p>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <select id="exp-filter-year" style="padding: 6px 10px; font-size: 12px; font-weight: 700; border-radius: 6px; border: 1px solid rgba(255,255,255,0.25); background: #fff; color: #0f172a; cursor: pointer;">
+            <option value="2026" selected>Tahun 2026</option>
+            <option value="2025">Tahun 2025</option>
+            <option value="2024">Tahun 2024</option>
+          </select>
+          <select id="exp-filter-category" style="padding: 6px 10px; font-size: 12px; font-weight: 700; border-radius: 6px; border: 1px solid rgba(255,255,255,0.25); background: #fff; color: #0f172a; cursor: pointer; max-width: 240px;">
+            <option value="ALL">Semua Pos (Total Expense)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px;">
+        <div class="executive-panel" style="padding: 14px 16px; border-top: 3px solid #2563eb;">
+          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Total Aktual</div>
+          <div id="exp-kpi-actual" style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 4px 0;">Rp 0</div>
+          <div id="exp-kpi-actual-sub" style="font-size: 11px; color: #64748b;">-</div>
+        </div>
+        <div class="executive-panel" style="padding: 14px 16px; border-top: 3px solid #64748b;">
+          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Total Budget</div>
+          <div id="exp-kpi-budget" style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 4px 0;">Rp 0</div>
+          <div id="exp-kpi-budget-sub" style="font-size: 11px; color: #64748b;">-</div>
+        </div>
+        <div class="executive-panel" style="padding: 14px 16px; border-top: 3px solid #10b981;">
+          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Selisih (Actual vs Budget)</div>
+          <div id="exp-kpi-var" style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 4px 0;">Rp 0</div>
+          <div id="exp-kpi-var-sub" style="font-size: 11px; color: #64748b;">-</div>
+        </div>
+        <div class="executive-panel" style="padding: 14px 16px; border-top: 3px solid #d97706;">
+          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Rata-Rata Aktual / Bulan</div>
+          <div id="exp-kpi-avg" style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 4px 0;">Rp 0</div>
+          <div id="exp-kpi-avg-sub" style="font-size: 11px; color: #64748b;">-</div>
+        </div>
+      </div>
+
+      <div class="executive-panel" style="margin-bottom: 18px;">
+        <div class="panel-title-block flex-between" style="flex-wrap: wrap; gap: 8px;">
+          <div>
+            <h3 style="margin: 0;">TREN PENCAPAIAN AKTUAL PER BULAN (2024 VS 2025 VS 2026)</h3>
+            <p style="margin: 2px 0 0 0; font-size: 11.5px; color: #64748b;">Perbandingan tren naik/turun realisasi aktual bulanan setiap tahun berdasarkan pos expense terpilih</p>
+          </div>
+          <span class="chart-badge-total" id="exp-trend-badge">Total Semua Expense</span>
+        </div>
+        <div class="chart-canvas-shell" style="height: 320px; position: relative;">
+          <canvas id="chart-expense-yearly-trend"></canvas>
+        </div>
+      </div>
+
+      <div class="executive-panel" style="margin-bottom: 18px;">
+        <div class="panel-title-block flex-between" style="flex-wrap: wrap; gap: 8px;">
+          <div>
+            <h3 style="margin: 0;">AKTUAL VS BUDGET PER POS EXPENSE (16 KATEGORI)</h3>
+            <p style="margin: 2px 0 0 0; font-size: 11.5px; color: #64748b;">Peringkat realisasi aktual vs budget dari seluruh komponen biaya dealer pada tahun terpilih</p>
+          </div>
+          <span class="chart-badge-total" id="exp-cat-badge">Tahun 2026 (16 Pos)</span>
+        </div>
+        <div class="chart-canvas-shell" style="height: 430px; position: relative;">
+          <canvas id="chart-expense-categories"></canvas>
+        </div>
+      </div>
+
+      <div class="table-viewport-card">
+        <div class="table-header-stripe flex-between">
+          <div>
+            <h3 style="margin: 0; font-size: 14px; font-weight: 700; color: #0f172a;">Rekap Aktual Bulanan Expense Dealer (Januari &ndash; Desember)</h3>
+            <span style="font-size: 11px; color: #64748b;">Sumber: DATA EXPENSE DEALER START 2024.xlsx (nilai dalam Juta Rp / Total dalam Rp penuh)</span>
+          </div>
+        </div>
+        <div class="table-scroller">
+          <table class="corporate-data-table">
+            <thead>
+              <tr>
+                <th style="width: 40px; text-align: center;">No</th>
+                <th style="min-width: 210px;">Pos Expense</th>
+                <th class="numeric">Jan</th><th class="numeric">Feb</th><th class="numeric">Mar</th><th class="numeric">Apr</th>
+                <th class="numeric">Mei</th><th class="numeric">Jun</th><th class="numeric">Jul</th><th class="numeric">Agu</th>
+                <th class="numeric">Sep</th><th class="numeric">Okt</th><th class="numeric">Nov</th><th class="numeric">Des</th>
+                <th class="numeric" style="background: #eff6ff; color: #1d4ed8;">Total Tahun</th>
+              </tr>
+            </thead>
+            <tbody id="expense-dealer-tbody"></tbody>
+            <tfoot id="expense-dealer-tfoot"></tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
   </main>
 
   <!-- Pusat Pembaruan & Impor Data Bengkel Modal -->
@@ -4710,5 +4812,6 @@
   <script src="assets/js/ar_finance.js?v=20261204_ar_aging_v1"></script>
   <script src="assets/js/psdn.js?v=20261212_psdn_v1"></script>
   <script src="assets/js/daily_sheet.js?v=20261212_daily_v1"></script>
+  <script src="assets/js/expense_dealer.js?v=20261215_v1"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 const https = require('https');
 
 function fetchCsv(gid) {
-  const url = `https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/export?format=csv&gid=${gid}`;
+  const url = `https://docs.google.com/spreadsheets/d/1t9wzKG6-Fia6I61FiV_dAtkUw2_vTc_rMPzCWe7yZ7g/export?format=csv&gid=${gid}`;
   return new Promise((resolve, reject) => {
     https.get(url, { headers: { 'User-Agent': 'Mozilla/5.0' } }, (res) => {
       if ([301, 302, 303, 307, 308].includes(res.statusCode) && res.headers.location) {
@@ -261,8 +261,8 @@ module.exports = async (req, res) => {
 
   try {
     const [showroomRaw, bengkelRaw] = await Promise.all([
-      fetchCsv('1304926310'),
-      fetchCsv('812990235')
+      fetchCsv('266801233'),
+      fetchCsv('1356142208')
     ]);
 
     // 1. Process Showroom
