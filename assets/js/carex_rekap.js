@@ -303,21 +303,21 @@
     html += otherRows.map((r, i) => buildDistrictRow(r, i)).join('');
     tbody.innerHTML = html || `<tr><td colspan="${2 + months.length * 3 + 3}" style="text-align:center; padding:24px; color:#94a3b8;">Tidak ada kecamatan yang cocok.</td></tr>`;
 
-    const tdFoot = 'padding:8px 5px; font-size:11px; white-space:nowrap;';
+    const tdFoot = 'padding:8px 5px; font-size:11px; white-space:nowrap; background:#0f172a !important; color:#ffffff !important;';
     tfoot.innerHTML = `
-      <tr style="background:#0f172a; color:#ffffff; font-weight:800;">
-        <td colspan="2" style="position:sticky; left:0; background:#0f172a; z-index:1; padding:8px;">TOTAL 30 KECAMATAN</td>
+      <tr style="background:#0f172a !important; color:#ffffff !important; font-weight:800;">
+        <td colspan="2" style="position:sticky; left:0; background:#0f172a !important; color:#ffffff !important; z-index:1; padding:8px; font-weight:900;">TOTAL 30 KECAMATAN</td>
         ${months.map(m => {
           const cell = (grand.months && grand.months[m]) || { potensi: 0, cai: 0, pct: 0 };
           return `
             <td class="numeric" style="${tdFoot} border-left:2px solid #334155;">${cell.potensi}</td>
-            <td class="numeric" style="${tdFoot} color:#60a5fa;">${cell.cai}</td>
-            <td class="numeric" style="${tdFoot} color:#4ade80;">${cell.pct}%</td>
+            <td class="numeric" style="${tdFoot} color:#60a5fa !important;">${cell.cai}</td>
+            <td class="numeric" style="${tdFoot} color:#4ade80 !important;">${cell.pct}%</td>
           `;
         }).join('')}
         <td class="numeric" style="${tdFoot} border-left:2px solid #475569;">${grand.totalPotensi}</td>
-        <td class="numeric" style="${tdFoot} color:#60a5fa;">${grand.totalCai}</td>
-        <td class="numeric" style="${tdFoot} color:#4ade80;">${grand.totalPct}%</td>
+        <td class="numeric" style="${tdFoot} color:#60a5fa !important;">${grand.totalCai}</td>
+        <td class="numeric" style="${tdFoot} color:#4ade80 !important;">${grand.totalPct}%</td>
       </tr>
     `;
   }
