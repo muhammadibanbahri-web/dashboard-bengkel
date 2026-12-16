@@ -3935,10 +3935,18 @@
 
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button type="button" class="carex-prog-btn active" data-prog="carex" style="padding: 8px 16px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 12.5px; font-weight: 800; cursor: pointer; background: #0f172a; color: #ffffff;">Care-X</button>
-          <button type="button" class="carex-prog-btn" data-prog="winback" style="padding: 8px 16px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 12.5px; font-weight: 800; cursor: pointer; background: #f1f5f9; color: #334155;">Win Back</button>
-          <button type="button" class="carex-prog-btn" data-prog="tcarextra" style="padding: 8px 16px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 12.5px; font-weight: 800; cursor: pointer; background: #f1f5f9; color: #334155;">T-Care Xtra</button>
-          <button type="button" class="carex-prog-btn" data-prog="leadsolx" style="padding: 8px 16px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 12.5px; font-weight: 800; cursor: pointer; background: #f1f5f9; color: #334155;">Leads OLX</button>
+          <button type="button" class="carex-prog-btn active" data-prog="carex" style="padding: 8px 14px; border-radius: 10px; border: 1px solid #1e3a8a; font-size: 12.5px; font-weight: 800; cursor: pointer; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #ffffff; display: inline-flex; align-items: center; gap: 6px;">
+            <span>Care-X</span> <span class="carex-pill-pct" style="font-size: 10px; opacity: 0.85; background: rgba(255,255,255,0.16); padding: 1px 6px; border-radius: 6px;">-</span>
+          </button>
+          <button type="button" class="carex-prog-btn" data-prog="winback" style="padding: 8px 14px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 12.5px; font-weight: 800; cursor: pointer; background: #ffffff; color: #334155; display: inline-flex; align-items: center; gap: 6px;">
+            <span>Win Back</span> <span class="carex-pill-pct" style="font-size: 10px; opacity: 0.75;">-</span>
+          </button>
+          <button type="button" class="carex-prog-btn" data-prog="tcarextra" style="padding: 8px 14px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 12.5px; font-weight: 800; cursor: pointer; background: #ffffff; color: #334155; display: inline-flex; align-items: center; gap: 6px;">
+            <span>T-Care Xtra</span> <span class="carex-pill-pct" style="font-size: 10px; opacity: 0.75;">-</span>
+          </button>
+          <button type="button" class="carex-prog-btn" data-prog="leadsolx" style="padding: 8px 14px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 12.5px; font-weight: 800; cursor: pointer; background: #ffffff; color: #334155; display: inline-flex; align-items: center; gap: 6px;">
+            <span>Leads OLX</span> <span class="carex-pill-pct" style="font-size: 10px; opacity: 0.75;">-</span>
+          </button>
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
           <select id="carex-foa-filter" style="padding: 7px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 12px; font-weight: 700;">
@@ -3950,25 +3958,50 @@
         </div>
       </div>
 
-      <div class="kpi-grid-4" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 18px;">
-        <div class="executive-panel" style="padding: 14px 16px;">
-          <div id="carex-kpi-pot-label" style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Total Potensi (30 Kec)</div>
-          <div id="carex-kpi-pot-val" style="font-size: 24px; font-weight: 900; color: #0f172a; margin-top: 4px;">0</div>
+      <div class="kpi-grid-4" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px;">
+        <div class="executive-panel" style="padding: 16px 18px; border-top: 3px solid #0f172a;">
+          <div id="carex-kpi-pot-label" style="font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase;">Total Potensi (30 Kec)</div>
+          <div id="carex-kpi-pot-val" style="font-size: 26px; font-weight: 900; color: #0f172a; margin-top: 4px;">0</div>
+          <div style="font-size: 11px; color: #64748b; margin-top: 4px;">Periode Juli – Desember</div>
         </div>
-        <div class="executive-panel" style="padding: 14px 16px;">
-          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Total CAI (30 Kec)</div>
-          <div id="carex-kpi-cai-val" style="font-size: 24px; font-weight: 900; color: #2563eb; margin-top: 4px;">0</div>
-          <div id="carex-kpi-cai-pct" style="font-size: 11.5px; font-weight: 700; color: #15803d;">0%</div>
+        <div class="executive-panel" style="padding: 16px 18px; border-top: 3px solid #2563eb;">
+          <div style="font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase;">Total CAI (30 Kec)</div>
+          <div id="carex-kpi-cai-val" style="font-size: 26px; font-weight: 900; color: #2563eb; margin-top: 4px;">0</div>
+          <div id="carex-kpi-cai-pct" style="font-size: 11.5px; font-weight: 800; color: #15803d; margin-top: 2px;">0%</div>
+          <div style="height: 6px; background: #e2e8f0; border-radius: 99px; margin-top: 8px; overflow: hidden;">
+            <div id="carex-kpi-cai-bar" style="height: 100%; width: 0%; background: linear-gradient(90deg, #2563eb, #10b981); border-radius: 99px; transition: width 0.4s ease;"></div>
+          </div>
         </div>
-        <div class="executive-panel" style="padding: 14px 16px; background: #fffbeb; border-color: #fde68a;">
-          <div style="font-size: 11px; font-weight: 700; color: #92400e; text-transform: uppercase;">Fokus 8 Target FOA</div>
-          <div id="carex-kpi-foa-val" style="font-size: 22px; font-weight: 900; color: #b45309; margin-top: 4px;">0 / 0</div>
-          <div id="carex-kpi-foa-pct" style="font-size: 11.5px; font-weight: 700; color: #92400e;">0%</div>
+        <div class="executive-panel" style="padding: 16px 18px; background: linear-gradient(135deg, #fffbeb 0%, #fff7ed 100%); border-color: #fdba74; border-top: 3px solid #ea580c;">
+          <div style="font-size: 11px; font-weight: 800; color: #9a3412; text-transform: uppercase;">Fokus 8 Target FOA</div>
+          <div id="carex-kpi-foa-val" style="font-size: 24px; font-weight: 900; color: #c2410c; margin-top: 4px;">0 / 0</div>
+          <div id="carex-kpi-foa-pct" style="font-size: 11.5px; font-weight: 800; color: #9a3412; margin-top: 2px;">0%</div>
+          <div style="height: 6px; background: #fed7aa; border-radius: 99px; margin-top: 8px; overflow: hidden;">
+            <div id="carex-kpi-foa-bar" style="height: 100%; width: 0%; background: #ea580c; border-radius: 99px; transition: width 0.4s ease;"></div>
+          </div>
         </div>
-        <div class="executive-panel" style="padding: 14px 16px;">
-          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">22 Kecamatan Lainnya</div>
-          <div id="carex-kpi-other-val" style="font-size: 22px; font-weight: 900; color: #334155; margin-top: 4px;">0 / 0</div>
-          <div id="carex-kpi-other-pct" style="font-size: 11.5px; font-weight: 700; color: #64748b;">0%</div>
+        <div class="executive-panel" style="padding: 16px 18px; border-top: 3px solid #64748b;">
+          <div style="font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase;">22 Kecamatan Lainnya</div>
+          <div id="carex-kpi-other-val" style="font-size: 24px; font-weight: 900; color: #334155; margin-top: 4px;">0 / 0</div>
+          <div id="carex-kpi-other-pct" style="font-size: 11.5px; font-weight: 700; color: #64748b; margin-top: 2px;">0%</div>
+          <div style="height: 6px; background: #e2e8f0; border-radius: 99px; margin-top: 8px; overflow: hidden;">
+            <div id="carex-kpi-other-bar" style="height: 100%; width: 0%; background: #475569; border-radius: 99px; transition: width 0.4s ease;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 18px;">
+        <div class="executive-panel" style="padding: 16px 18px;">
+          <div style="font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 10px;">Tren Bulanan Potensi vs CAI &amp; Rasio %</div>
+          <div style="height: 230px; position: relative;">
+            <canvas id="chart-carex-monthly"></canvas>
+          </div>
+        </div>
+        <div class="executive-panel" style="padding: 16px 18px;">
+          <div style="font-size: 13px; font-weight: 800; color: #9a3412; margin-bottom: 10px;">Performa 8 Fokus Kecamatan FOA (Jul–Des)</div>
+          <div style="height: 230px; position: relative;">
+            <canvas id="chart-carex-foa"></canvas>
+          </div>
         </div>
       </div>
 
