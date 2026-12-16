@@ -718,11 +718,12 @@ function initTabs() {
   });
 
   // Restore saved active tab on refresh / load
-  const savedTab = window.location.hash.replace('#', '') || localStorage.getItem('bengkel_active_tab');
+  const rawHash = window.location.hash.replace('#', '').trim();
+  const savedTab = (rawHash && document.getElementById(rawHash))
+    ? rawHash
+    : localStorage.getItem('bengkel_active_tab');
   if (savedTab && document.getElementById(savedTab)) {
-    setTimeout(() => {
-      activateTab(savedTab, false);
-    }, 60);
+    activateTab(savedTab, !rawHash);
   }
 
   window.addEventListener('hashchange', () => {
