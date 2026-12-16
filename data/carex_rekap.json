@@ -1,0 +1,5304 @@
+{
+  "source": "Google Spreadsheet Live (REKAP Care-X / Win Back / T-Care Xtra)",
+  "sheet_id": "12MTilr_UnNUIS-mt7qMA_NAgUBInz2HT",
+  "gid": "868811077",
+  "updated_at": "2026-12-16T08:57:08.247Z",
+  "programs": {
+    "carex": {
+      "key": "carex",
+      "label": "Care-X",
+      "valueLabel": "Potensi",
+      "months": [
+        "Juli",
+        "Agustus",
+        "September",
+        "Oktober",
+        "November",
+        "Desember"
+      ],
+      "foaTotalRow": {
+        "no": null,
+        "kecamatan": "TOTAL 8 TARGET FOA",
+        "isFoa": false,
+        "isTotalFoa": true,
+        "months": {
+          "Juli": {
+            "potensi": 65,
+            "cai": 12,
+            "pct": 18
+          },
+          "Agustus": {
+            "potensi": 39,
+            "cai": 16,
+            "pct": 41
+          },
+          "September": {
+            "potensi": 58,
+            "cai": 14,
+            "pct": 24
+          },
+          "Oktober": {
+            "potensi": 71,
+            "cai": 14,
+            "pct": 20
+          },
+          "November": {
+            "potensi": 72,
+            "cai": 8,
+            "pct": 11
+          },
+          "Desember": {
+            "potensi": 65,
+            "cai": 7,
+            "pct": 11
+          }
+        },
+        "totalPotensi": 370,
+        "totalCai": 71,
+        "totalPct": 19
+      },
+      "grandTotalRow": {
+        "kecamatan": "TOTAL KESELURUHAN (30 KECAMATAN)",
+        "months": {
+          "Juli": {
+            "potensi": 188,
+            "cai": 31,
+            "pct": 16
+          },
+          "Agustus": {
+            "potensi": 98,
+            "cai": 33,
+            "pct": 34
+          },
+          "September": {
+            "potensi": 148,
+            "cai": 29,
+            "pct": 20
+          },
+          "Oktober": {
+            "potensi": 186,
+            "cai": 25,
+            "pct": 13
+          },
+          "November": {
+            "potensi": 190,
+            "cai": 19,
+            "pct": 10
+          },
+          "Desember": {
+            "potensi": 190,
+            "cai": 22,
+            "pct": 12
+          }
+        },
+        "totalPotensi": 1000,
+        "totalCai": 159,
+        "totalPct": 16
+      },
+      "rows": [
+        {
+          "no": 1,
+          "kecamatan": "Cidadap",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 2,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 2,
+          "kecamatan": "Arcamanik",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 6,
+              "cai": 4,
+              "pct": 67
+            },
+            "Agustus": {
+              "potensi": 3,
+              "cai": 3,
+              "pct": 100
+            },
+            "September": {
+              "potensi": 4,
+              "cai": 2,
+              "pct": 50
+            },
+            "Oktober": {
+              "potensi": 6,
+              "cai": 2,
+              "pct": 33
+            },
+            "November": {
+              "potensi": 8,
+              "cai": 1,
+              "pct": 13
+            },
+            "Desember": {
+              "potensi": 6,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 33,
+          "totalCai": 12,
+          "totalPct": 36
+        },
+        {
+          "no": 3,
+          "kecamatan": "Andir",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 9,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 1,
+              "cai": 2,
+              "pct": 200
+            },
+            "September": {
+              "potensi": 3,
+              "cai": 1,
+              "pct": 33
+            },
+            "Oktober": {
+              "potensi": 4,
+              "cai": 1,
+              "pct": 25
+            },
+            "November": {
+              "potensi": 4,
+              "cai": 1,
+              "pct": 25
+            },
+            "Desember": {
+              "potensi": 9,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 30,
+          "totalCai": 5,
+          "totalPct": 17
+        },
+        {
+          "no": 4,
+          "kecamatan": "BuahBatu",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 34,
+              "cai": 3,
+              "pct": 9
+            },
+            "Agustus": {
+              "potensi": 21,
+              "cai": 7,
+              "pct": 33
+            },
+            "September": {
+              "potensi": 31,
+              "cai": 3,
+              "pct": 10
+            },
+            "Oktober": {
+              "potensi": 46,
+              "cai": 9,
+              "pct": 20
+            },
+            "November": {
+              "potensi": 40,
+              "cai": 2,
+              "pct": 5
+            },
+            "Desember": {
+              "potensi": 34,
+              "cai": 5,
+              "pct": 15
+            }
+          },
+          "totalPotensi": 206,
+          "totalCai": 29,
+          "totalPct": 14
+        },
+        {
+          "no": 5,
+          "kecamatan": "UjungBerung",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 3,
+              "cai": 1,
+              "pct": 33
+            },
+            "Agustus": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 2,
+              "cai": 2,
+              "pct": 100
+            },
+            "Oktober": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 12,
+          "totalCai": 3,
+          "totalPct": 25
+        },
+        {
+          "no": 6,
+          "kecamatan": "Antapani",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 2,
+              "cai": 1,
+              "pct": 50
+            },
+            "Agustus": {
+              "potensi": 2,
+              "cai": 1,
+              "pct": 50
+            },
+            "September": {
+              "potensi": 4,
+              "cai": 2,
+              "pct": 50
+            },
+            "Oktober": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 5,
+              "cai": 1,
+              "pct": 20
+            },
+            "Desember": {
+              "potensi": 2,
+              "cai": 1,
+              "pct": 50
+            }
+          },
+          "totalPotensi": 19,
+          "totalCai": 6,
+          "totalPct": 32
+        },
+        {
+          "no": 7,
+          "kecamatan": "Kiaracondong",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 8,
+              "cai": 3,
+              "pct": 38
+            },
+            "Agustus": {
+              "potensi": 6,
+              "cai": 2,
+              "pct": 33
+            },
+            "September": {
+              "potensi": 11,
+              "cai": 2,
+              "pct": 18
+            },
+            "Oktober": {
+              "potensi": 6,
+              "cai": 1,
+              "pct": 17
+            },
+            "November": {
+              "potensi": 10,
+              "cai": 3,
+              "pct": 30
+            },
+            "Desember": {
+              "potensi": 8,
+              "cai": 1,
+              "pct": 13
+            }
+          },
+          "totalPotensi": 49,
+          "totalCai": 12,
+          "totalPct": 24
+        },
+        {
+          "no": 8,
+          "kecamatan": "Bojongloa Kidul",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 4,
+              "cai": 1,
+              "pct": 25
+            },
+            "September": {
+              "potensi": 3,
+              "cai": 2,
+              "pct": 67
+            },
+            "Oktober": {
+              "potensi": 4,
+              "cai": 1,
+              "pct": 25
+            },
+            "November": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 19,
+          "totalCai": 4,
+          "totalPct": 21
+        },
+        {
+          "no": 9,
+          "kecamatan": "Panyileukan",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 17,
+              "cai": 5,
+              "pct": 29
+            },
+            "Agustus": {
+              "potensi": 10,
+              "cai": 3,
+              "pct": 30
+            },
+            "September": {
+              "potensi": 11,
+              "cai": 3,
+              "pct": 27
+            },
+            "Oktober": {
+              "potensi": 16,
+              "cai": 3,
+              "pct": 19
+            },
+            "November": {
+              "potensi": 19,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 17,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 90,
+          "totalCai": 14,
+          "totalPct": 16
+        },
+        {
+          "no": 10,
+          "kecamatan": "Cicendo",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 6,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 11,
+          "kecamatan": "Rancasari",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 8,
+              "cai": 2,
+              "pct": 25
+            },
+            "Agustus": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 8,
+              "cai": 2,
+              "pct": 25
+            },
+            "Oktober": {
+              "potensi": 11,
+              "cai": 1,
+              "pct": 9
+            },
+            "November": {
+              "potensi": 13,
+              "cai": 3,
+              "pct": 23
+            },
+            "Desember": {
+              "potensi": 8,
+              "cai": 3,
+              "pct": 38
+            }
+          },
+          "totalPotensi": 50,
+          "totalCai": 11,
+          "totalPct": 22
+        },
+        {
+          "no": 12,
+          "kecamatan": "Sukasari",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 5,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 5,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 16,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 13,
+          "kecamatan": "Bandung Kidul",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 5,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 2,
+              "cai": 1,
+              "pct": 50
+            },
+            "September": {
+              "potensi": 5,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 6,
+              "cai": 1,
+              "pct": 17
+            },
+            "November": {
+              "potensi": 4,
+              "cai": 1,
+              "pct": 25
+            },
+            "Desember": {
+              "potensi": 5,
+              "cai": 1,
+              "pct": 20
+            }
+          },
+          "totalPotensi": 27,
+          "totalCai": 4,
+          "totalPct": 15
+        },
+        {
+          "no": 14,
+          "kecamatan": "Coblong",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 3,
+              "cai": 2,
+              "pct": 67
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 1,
+              "cai": 1,
+              "pct": 100
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 5,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 10,
+          "totalCai": 3,
+          "totalPct": 30
+        },
+        {
+          "no": 15,
+          "kecamatan": "Lengkong",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 16,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 16,
+          "kecamatan": "Mandalajati",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 4,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 17,
+          "kecamatan": "Cibeunying Kaler",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 1,
+              "cai": 1,
+              "pct": 100
+            },
+            "September": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 3,
+              "cai": 1,
+              "pct": 33
+            }
+          },
+          "totalPotensi": 14,
+          "totalCai": 2,
+          "totalPct": 14
+        },
+        {
+          "no": 18,
+          "kecamatan": "Bojongloa Kaler",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 5,
+              "cai": 1,
+              "pct": 20
+            },
+            "Agustus": {
+              "potensi": 2,
+              "cai": 2,
+              "pct": 100
+            },
+            "September": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 5,
+              "cai": 1,
+              "pct": 20
+            },
+            "Desember": {
+              "potensi": 5,
+              "cai": 2,
+              "pct": 40
+            }
+          },
+          "totalPotensi": 24,
+          "totalCai": 6,
+          "totalPct": 25
+        },
+        {
+          "no": 19,
+          "kecamatan": "Cibeunying Kidul",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 1,
+              "cai": 2,
+              "pct": 200
+            },
+            "September": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 15,
+          "totalCai": 2,
+          "totalPct": 13
+        },
+        {
+          "no": 20,
+          "kecamatan": "Regol",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 7,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 2,
+              "cai": 1,
+              "pct": 50
+            },
+            "September": {
+              "potensi": 3,
+              "cai": 1,
+              "pct": 33
+            },
+            "Oktober": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 7,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 26,
+          "totalCai": 2,
+          "totalPct": 8
+        },
+        {
+          "no": 21,
+          "kecamatan": "Bandung Wetan",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 7,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 22,
+          "kecamatan": "Bandung Kulon",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 2,
+              "cai": 2,
+              "pct": 100
+            },
+            "September": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 7,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 7,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 27,
+          "totalCai": 2,
+          "totalPct": 7
+        },
+        {
+          "no": 23,
+          "kecamatan": "Babakan Ciparay",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 5,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 5,
+              "cai": 2,
+              "pct": 40
+            },
+            "November": {
+              "potensi": 5,
+              "cai": 1,
+              "pct": 20
+            },
+            "Desember": {
+              "potensi": 5,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 28,
+          "totalCai": 3,
+          "totalPct": 11
+        },
+        {
+          "no": 24,
+          "kecamatan": "Gedebage",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 10,
+              "cai": 2,
+              "pct": 20
+            },
+            "Agustus": {
+              "potensi": 4,
+              "cai": 1,
+              "pct": 25
+            },
+            "September": {
+              "potensi": 7,
+              "cai": 3,
+              "pct": 43
+            },
+            "Oktober": {
+              "potensi": 11,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 8,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 10,
+              "cai": 3,
+              "pct": 30
+            }
+          },
+          "totalPotensi": 50,
+          "totalCai": 9,
+          "totalPct": 18
+        },
+        {
+          "no": 25,
+          "kecamatan": "Cinambo",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 3,
+              "cai": 1,
+              "pct": 33
+            },
+            "September": {
+              "potensi": 1,
+              "cai": 1,
+              "pct": 100
+            },
+            "Oktober": {
+              "potensi": 5,
+              "cai": 1,
+              "pct": 20
+            },
+            "November": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 4,
+              "cai": 2,
+              "pct": 50
+            }
+          },
+          "totalPotensi": 20,
+          "totalCai": 5,
+          "totalPct": 25
+        },
+        {
+          "no": 26,
+          "kecamatan": "Sumur Bandung",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 2,
+              "cai": 2,
+              "pct": 100
+            },
+            "Agustus": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 9,
+          "totalCai": 2,
+          "totalPct": 22
+        },
+        {
+          "no": 27,
+          "kecamatan": "Cibiru",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 3,
+              "cai": 1,
+              "pct": 33
+            },
+            "Agustus": {
+              "potensi": 2,
+              "cai": 1,
+              "pct": 50
+            },
+            "September": {
+              "potensi": 4,
+              "cai": 1,
+              "pct": 25
+            },
+            "Oktober": {
+              "potensi": 3,
+              "cai": 1,
+              "pct": 33
+            },
+            "November": {
+              "potensi": 4,
+              "cai": 1,
+              "pct": 25
+            },
+            "Desember": {
+              "potensi": 3,
+              "cai": 1,
+              "pct": 33
+            }
+          },
+          "totalPotensi": 19,
+          "totalCai": 6,
+          "totalPct": 32
+        },
+        {
+          "no": 28,
+          "kecamatan": "Astana Anyar",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 1,
+              "cai": 1,
+              "pct": 100
+            },
+            "September": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 5,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 3,
+              "cai": 2,
+              "pct": 67
+            },
+            "Desember": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 18,
+          "totalCai": 3,
+          "totalPct": 17
+        },
+        {
+          "no": 29,
+          "kecamatan": "Sukajadi",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 1,
+              "cai": 1,
+              "pct": 100
+            }
+          },
+          "totalPotensi": 5,
+          "totalCai": 1,
+          "totalPct": 20
+        },
+        {
+          "no": 30,
+          "kecamatan": "Batununggal",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 29,
+              "cai": 4,
+              "pct": 14
+            },
+            "Agustus": {
+              "potensi": 16,
+              "cai": 1,
+              "pct": 6
+            },
+            "September": {
+              "potensi": 21,
+              "cai": 4,
+              "pct": 19
+            },
+            "Oktober": {
+              "potensi": 25,
+              "cai": 1,
+              "pct": 4
+            },
+            "November": {
+              "potensi": 29,
+              "cai": 2,
+              "pct": 7
+            },
+            "Desember": {
+              "potensi": 29,
+              "cai": 1,
+              "pct": 3
+            }
+          },
+          "totalPotensi": 149,
+          "totalCai": 13,
+          "totalPct": 9
+        }
+      ]
+    },
+    "winback": {
+      "key": "winback",
+      "label": "Win Back",
+      "valueLabel": "Potensi",
+      "months": [
+        "Juli",
+        "Agustus",
+        "September",
+        "Oktober",
+        "November",
+        "Desember"
+      ],
+      "foaTotalRow": {
+        "no": null,
+        "kecamatan": "TOTAL 8 TARGET FOA",
+        "isFoa": false,
+        "isTotalFoa": true,
+        "months": {
+          "Juli": {
+            "potensi": 65,
+            "cai": 34,
+            "pct": 52
+          },
+          "Agustus": {
+            "potensi": 55,
+            "cai": 40,
+            "pct": 73
+          },
+          "September": {
+            "potensi": 76,
+            "cai": 22,
+            "pct": 29
+          },
+          "Oktober": {
+            "potensi": 63,
+            "cai": 33,
+            "pct": 52
+          },
+          "November": {
+            "potensi": 30,
+            "cai": 21,
+            "pct": 70
+          },
+          "Desember": {
+            "potensi": 53,
+            "cai": 15,
+            "pct": 28
+          }
+        },
+        "totalPotensi": 342,
+        "totalCai": 165,
+        "totalPct": 48
+      },
+      "grandTotalRow": {
+        "kecamatan": "TOTAL KESELURUHAN (30 KECAMATAN)",
+        "months": {
+          "Juli": {
+            "potensi": 140,
+            "cai": 44,
+            "pct": 31
+          },
+          "Agustus": {
+            "potensi": 127,
+            "cai": 45,
+            "pct": 35
+          },
+          "September": {
+            "potensi": 153,
+            "cai": 26,
+            "pct": 17
+          },
+          "Oktober": {
+            "potensi": 136,
+            "cai": 37,
+            "pct": 27
+          },
+          "November": {
+            "potensi": 74,
+            "cai": 23,
+            "pct": 31
+          },
+          "Desember": {
+            "potensi": 123,
+            "cai": 42,
+            "pct": 34
+          }
+        },
+        "totalPotensi": 753,
+        "totalCai": 217,
+        "totalPct": 29
+      },
+      "rows": [
+        {
+          "no": 1,
+          "kecamatan": "Cidadap",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 3,
+              "cai": 1,
+              "pct": 33
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 2,
+              "cai": 1,
+              "pct": 50
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 8,
+          "totalCai": 2,
+          "totalPct": 25
+        },
+        {
+          "no": 2,
+          "kecamatan": "Arcamanik",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 8,
+              "cai": 2,
+              "pct": 25
+            },
+            "Agustus": {
+              "potensi": 11,
+              "cai": 9,
+              "pct": 82
+            },
+            "September": {
+              "potensi": 9,
+              "cai": 3,
+              "pct": 33
+            },
+            "Oktober": {
+              "potensi": 10,
+              "cai": 11,
+              "pct": 110
+            },
+            "November": {
+              "potensi": 3,
+              "cai": 7,
+              "pct": 233
+            },
+            "Desember": {
+              "potensi": 5,
+              "cai": 2,
+              "pct": 40
+            }
+          },
+          "totalPotensi": 46,
+          "totalCai": 34,
+          "totalPct": 74
+        },
+        {
+          "no": 3,
+          "kecamatan": "Andir",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 11,
+              "cai": 6,
+              "pct": 55
+            },
+            "Agustus": {
+              "potensi": 10,
+              "cai": 6,
+              "pct": 60
+            },
+            "September": {
+              "potensi": 14,
+              "cai": 5,
+              "pct": 36
+            },
+            "Oktober": {
+              "potensi": 11,
+              "cai": 6,
+              "pct": 55
+            },
+            "November": {
+              "potensi": 5,
+              "cai": 2,
+              "pct": 40
+            },
+            "Desember": {
+              "potensi": 10,
+              "cai": 3,
+              "pct": 30
+            }
+          },
+          "totalPotensi": 61,
+          "totalCai": 28,
+          "totalPct": 46
+        },
+        {
+          "no": 4,
+          "kecamatan": "BuahBatu",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 32,
+              "cai": 9,
+              "pct": 28
+            },
+            "Agustus": {
+              "potensi": 20,
+              "cai": 15,
+              "pct": 75
+            },
+            "September": {
+              "potensi": 29,
+              "cai": 6,
+              "pct": 21
+            },
+            "Oktober": {
+              "potensi": 29,
+              "cai": 7,
+              "pct": 24
+            },
+            "November": {
+              "potensi": 16,
+              "cai": 7,
+              "pct": 44
+            },
+            "Desember": {
+              "potensi": 27,
+              "cai": 7,
+              "pct": 26
+            }
+          },
+          "totalPotensi": 153,
+          "totalCai": 51,
+          "totalPct": 33
+        },
+        {
+          "no": 5,
+          "kecamatan": "UjungBerung",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 2,
+              "cai": 2,
+              "pct": 100
+            },
+            "Agustus": {
+              "potensi": 2,
+              "cai": 1,
+              "pct": 50
+            },
+            "September": {
+              "potensi": 3,
+              "cai": 1,
+              "pct": 33
+            },
+            "Oktober": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 3,
+              "cai": 2,
+              "pct": 67
+            },
+            "Desember": {
+              "potensi": 2,
+              "cai": 1,
+              "pct": 50
+            }
+          },
+          "totalPotensi": 15,
+          "totalCai": 7,
+          "totalPct": 47
+        },
+        {
+          "no": 6,
+          "kecamatan": "Antapani",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 4,
+              "cai": 2,
+              "pct": 50
+            },
+            "Agustus": {
+              "potensi": 2,
+              "cai": 1,
+              "pct": 50
+            },
+            "September": {
+              "potensi": 7,
+              "cai": 3,
+              "pct": 43
+            },
+            "Oktober": {
+              "potensi": 2,
+              "cai": 2,
+              "pct": 100
+            },
+            "November": {
+              "potensi": 1,
+              "cai": 1,
+              "pct": 100
+            },
+            "Desember": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 19,
+          "totalCai": 9,
+          "totalPct": 47
+        },
+        {
+          "no": 7,
+          "kecamatan": "Kiaracondong",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 2,
+              "cai": 10,
+              "pct": 500
+            },
+            "Agustus": {
+              "potensi": 4,
+              "cai": 3,
+              "pct": 75
+            },
+            "September": {
+              "potensi": 6,
+              "cai": 1,
+              "pct": 17
+            },
+            "Oktober": {
+              "potensi": 4,
+              "cai": 6,
+              "pct": 150
+            },
+            "November": {
+              "potensi": 2,
+              "cai": 2,
+              "pct": 100
+            },
+            "Desember": {
+              "potensi": 2,
+              "cai": 1,
+              "pct": 50
+            }
+          },
+          "totalPotensi": 20,
+          "totalCai": 23,
+          "totalPct": 115
+        },
+        {
+          "no": 8,
+          "kecamatan": "Bojongloa Kidul",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 3,
+              "cai": 2,
+              "pct": 67
+            },
+            "Agustus": {
+              "potensi": 6,
+              "cai": 5,
+              "pct": 83
+            },
+            "September": {
+              "potensi": 6,
+              "cai": 2,
+              "pct": 33
+            },
+            "Oktober": {
+              "potensi": 4,
+              "cai": 1,
+              "pct": 25
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 1,
+              "cai": 1,
+              "pct": 100
+            }
+          },
+          "totalPotensi": 20,
+          "totalCai": 11,
+          "totalPct": 55
+        },
+        {
+          "no": 9,
+          "kecamatan": "Panyileukan",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 15,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 12,
+              "cai": 1,
+              "pct": 8
+            },
+            "September": {
+              "potensi": 15,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 11,
+              "cai": 1,
+              "pct": 9
+            },
+            "November": {
+              "potensi": 7,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 15,
+              "cai": 5,
+              "pct": 33
+            }
+          },
+          "totalPotensi": 75,
+          "totalCai": 7,
+          "totalPct": 9
+        },
+        {
+          "no": 10,
+          "kecamatan": "Cicendo",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 5,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 11,
+          "kecamatan": "Rancasari",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 4,
+              "cai": 1,
+              "pct": 25
+            },
+            "Agustus": {
+              "potensi": 3,
+              "cai": 1,
+              "pct": 33
+            },
+            "September": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 3,
+              "cai": 2,
+              "pct": 67
+            }
+          },
+          "totalPotensi": 17,
+          "totalCai": 4,
+          "totalPct": 24
+        },
+        {
+          "no": 12,
+          "kecamatan": "Sukasari",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 8,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 13,
+          "kecamatan": "Bandung Kidul",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 12,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 14,
+          "kecamatan": "Coblong",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 1,
+              "cai": 1,
+              "pct": 100
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 2,
+              "cai": 2,
+              "pct": 100
+            },
+            "November": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 3,
+              "cai": 2,
+              "pct": 67
+            }
+          },
+          "totalPotensi": 10,
+          "totalCai": 5,
+          "totalPct": 50
+        },
+        {
+          "no": 15,
+          "kecamatan": "Lengkong",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 7,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 16,
+          "kecamatan": "Mandalajati",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 0,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 17,
+          "kecamatan": "Cibeunying Kaler",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 1,
+              "cai": 1,
+              "pct": 100
+            },
+            "Oktober": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 4,
+          "totalCai": 1,
+          "totalPct": 25
+        },
+        {
+          "no": 18,
+          "kecamatan": "Bojongloa Kaler",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 5,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 6,
+              "cai": 1,
+              "pct": 17
+            },
+            "Oktober": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 4,
+              "cai": 2,
+              "pct": 50
+            }
+          },
+          "totalPotensi": 26,
+          "totalCai": 3,
+          "totalPct": 12
+        },
+        {
+          "no": 19,
+          "kecamatan": "Cibeunying Kidul",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 1,
+              "cai": 1,
+              "pct": 100
+            },
+            "September": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 3,
+          "totalCai": 1,
+          "totalPct": 33
+        },
+        {
+          "no": 20,
+          "kecamatan": "Regol",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 5,
+              "cai": 1,
+              "pct": 20
+            },
+            "Agustus": {
+              "potensi": 7,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 7,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 3,
+              "cai": 1,
+              "pct": 33
+            },
+            "Desember": {
+              "potensi": 5,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 31,
+          "totalCai": 2,
+          "totalPct": 6
+        },
+        {
+          "no": 21,
+          "kecamatan": "Bandung Wetan",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 3,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 22,
+          "kecamatan": "Bandung Kulon",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 4,
+              "cai": 1,
+              "pct": 25
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 4,
+              "cai": 2,
+              "pct": 50
+            }
+          },
+          "totalPotensi": 12,
+          "totalCai": 3,
+          "totalPct": 25
+        },
+        {
+          "no": 23,
+          "kecamatan": "Babakan Ciparay",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 7,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 24,
+          "kecamatan": "Gedebage",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 6,
+              "cai": 1,
+              "pct": 17
+            },
+            "Agustus": {
+              "potensi": 7,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 6,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 9,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 3,
+              "cai": 1,
+              "pct": 33
+            },
+            "Desember": {
+              "potensi": 5,
+              "cai": 1,
+              "pct": 20
+            }
+          },
+          "totalPotensi": 36,
+          "totalCai": 3,
+          "totalPct": 8
+        },
+        {
+          "no": 25,
+          "kecamatan": "Cinambo",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 3,
+              "cai": 1,
+              "pct": 33
+            },
+            "Agustus": {
+              "potensi": 11,
+              "cai": 1,
+              "pct": 9
+            },
+            "September": {
+              "potensi": 5,
+              "cai": 1,
+              "pct": 20
+            },
+            "Oktober": {
+              "potensi": 9,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 5,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 3,
+              "cai": 3,
+              "pct": 100
+            }
+          },
+          "totalPotensi": 36,
+          "totalCai": 6,
+          "totalPct": 17
+        },
+        {
+          "no": 26,
+          "kecamatan": "Sumur Bandung",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 8,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 15,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 27,
+          "kecamatan": "Cibiru",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 6,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 4,
+              "cai": 1,
+              "pct": 25
+            }
+          },
+          "totalPotensi": 18,
+          "totalCai": 1,
+          "totalPct": 6
+        },
+        {
+          "no": 28,
+          "kecamatan": "Astana Anyar",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 3,
+              "cai": 1,
+              "pct": 33
+            }
+          },
+          "totalPotensi": 11,
+          "totalCai": 1,
+          "totalPct": 9
+        },
+        {
+          "no": 29,
+          "kecamatan": "Sukajadi",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 2,
+              "cai": 1,
+              "pct": 50
+            },
+            "Agustus": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 1,
+              "cai": 1,
+              "pct": 100
+            }
+          },
+          "totalPotensi": 4,
+          "totalCai": 2,
+          "totalPct": 50
+        },
+        {
+          "no": 30,
+          "kecamatan": "Batununggal",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 13,
+              "cai": 3,
+              "pct": 23
+            },
+            "Agustus": {
+              "potensi": 13,
+              "cai": 1,
+              "pct": 8
+            },
+            "September": {
+              "potensi": 14,
+              "cai": 1,
+              "pct": 7
+            },
+            "Oktober": {
+              "potensi": 11,
+              "cai": 1,
+              "pct": 9
+            },
+            "November": {
+              "potensi": 8,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 12,
+              "cai": 7,
+              "pct": 58
+            }
+          },
+          "totalPotensi": 71,
+          "totalCai": 13,
+          "totalPct": 18
+        }
+      ]
+    },
+    "tcarextra": {
+      "key": "tcarextra",
+      "label": "T-Care Xtra",
+      "valueLabel": "Potensi",
+      "months": [
+        "Juli",
+        "Agustus",
+        "September",
+        "Oktober",
+        "November",
+        "Desember"
+      ],
+      "foaTotalRow": {
+        "no": null,
+        "kecamatan": "TOTAL 8 TARGET FOA",
+        "isFoa": false,
+        "isTotalFoa": true,
+        "months": {
+          "Juli": {
+            "potensi": 62,
+            "cai": 14,
+            "pct": 23
+          },
+          "Agustus": {
+            "potensi": 36,
+            "cai": 13,
+            "pct": 36
+          },
+          "September": {
+            "potensi": 54,
+            "cai": 19,
+            "pct": 35
+          },
+          "Oktober": {
+            "potensi": 63,
+            "cai": 23,
+            "pct": 37
+          },
+          "November": {
+            "potensi": 64,
+            "cai": 15,
+            "pct": 23
+          },
+          "Desember": {
+            "potensi": 62,
+            "cai": 3,
+            "pct": 5
+          }
+        },
+        "totalPotensi": 341,
+        "totalCai": 87,
+        "totalPct": 26
+      },
+      "grandTotalRow": {
+        "kecamatan": "TOTAL KESELURUHAN (30 KECAMATAN)",
+        "months": {
+          "Juli": {
+            "potensi": 181,
+            "cai": 25,
+            "pct": 14
+          },
+          "Agustus": {
+            "potensi": 90,
+            "cai": 21,
+            "pct": 23
+          },
+          "September": {
+            "potensi": 140,
+            "cai": 25,
+            "pct": 18
+          },
+          "Oktober": {
+            "potensi": 166,
+            "cai": 28,
+            "pct": 17
+          },
+          "November": {
+            "potensi": 170,
+            "cai": 23,
+            "pct": 14
+          },
+          "Desember": {
+            "potensi": 181,
+            "cai": 5,
+            "pct": 3
+          }
+        },
+        "totalPotensi": 928,
+        "totalCai": 127,
+        "totalPct": 14
+      },
+      "rows": [
+        {
+          "no": 1,
+          "kecamatan": "Cidadap",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 1,
+              "cai": 1,
+              "pct": 100
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 2,
+          "totalCai": 1,
+          "totalPct": 50
+        },
+        {
+          "no": 2,
+          "kecamatan": "Arcamanik",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 5,
+              "cai": 2,
+              "pct": 40
+            },
+            "Agustus": {
+              "potensi": 2,
+              "cai": 1,
+              "pct": 50
+            },
+            "September": {
+              "potensi": 3,
+              "cai": 1,
+              "pct": 33
+            },
+            "Oktober": {
+              "potensi": 5,
+              "cai": 2,
+              "pct": 40
+            },
+            "November": {
+              "potensi": 7,
+              "cai": 1,
+              "pct": 14
+            },
+            "Desember": {
+              "potensi": 5,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 27,
+          "totalCai": 7,
+          "totalPct": 26
+        },
+        {
+          "no": 3,
+          "kecamatan": "Andir",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 9,
+              "cai": 1,
+              "pct": 11
+            },
+            "Agustus": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 3,
+              "cai": 1,
+              "pct": 33
+            },
+            "Oktober": {
+              "potensi": 3,
+              "cai": 1,
+              "pct": 33
+            },
+            "November": {
+              "potensi": 3,
+              "cai": 1,
+              "pct": 33
+            },
+            "Desember": {
+              "potensi": 9,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 28,
+          "totalCai": 4,
+          "totalPct": 14
+        },
+        {
+          "no": 4,
+          "kecamatan": "BuahBatu",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 33,
+              "cai": 4,
+              "pct": 12
+            },
+            "Agustus": {
+              "potensi": 20,
+              "cai": 7,
+              "pct": 35
+            },
+            "September": {
+              "potensi": 29,
+              "cai": 7,
+              "pct": 24
+            },
+            "Oktober": {
+              "potensi": 42,
+              "cai": 14,
+              "pct": 33
+            },
+            "November": {
+              "potensi": 37,
+              "cai": 4,
+              "pct": 11
+            },
+            "Desember": {
+              "potensi": 33,
+              "cai": 2,
+              "pct": 6
+            }
+          },
+          "totalPotensi": 194,
+          "totalCai": 38,
+          "totalPct": 20
+        },
+        {
+          "no": 5,
+          "kecamatan": "UjungBerung",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 3,
+              "cai": 3,
+              "pct": 100
+            },
+            "Agustus": {
+              "potensi": 1,
+              "cai": 1,
+              "pct": 100
+            },
+            "September": {
+              "potensi": 2,
+              "cai": 1,
+              "pct": 50
+            },
+            "Oktober": {
+              "potensi": 1,
+              "cai": 1,
+              "pct": 100
+            },
+            "November": {
+              "potensi": 1,
+              "cai": 1,
+              "pct": 100
+            },
+            "Desember": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 11,
+          "totalCai": 7,
+          "totalPct": 64
+        },
+        {
+          "no": 6,
+          "kecamatan": "Antapani",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 2,
+              "cai": 1,
+              "pct": 50
+            },
+            "Agustus": {
+              "potensi": 2,
+              "cai": 1,
+              "pct": 50
+            },
+            "September": {
+              "potensi": 4,
+              "cai": 2,
+              "pct": 50
+            },
+            "Oktober": {
+              "potensi": 4,
+              "cai": 1,
+              "pct": 25
+            },
+            "November": {
+              "potensi": 5,
+              "cai": 2,
+              "pct": 40
+            },
+            "Desember": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 19,
+          "totalCai": 7,
+          "totalPct": 37
+        },
+        {
+          "no": 7,
+          "kecamatan": "Kiaracondong",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 7,
+              "cai": 1,
+              "pct": 14
+            },
+            "Agustus": {
+              "potensi": 6,
+              "cai": 2,
+              "pct": 33
+            },
+            "September": {
+              "potensi": 10,
+              "cai": 6,
+              "pct": 60
+            },
+            "Oktober": {
+              "potensi": 5,
+              "cai": 3,
+              "pct": 60
+            },
+            "November": {
+              "potensi": 7,
+              "cai": 6,
+              "pct": 86
+            },
+            "Desember": {
+              "potensi": 7,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 42,
+          "totalCai": 18,
+          "totalPct": 43
+        },
+        {
+          "no": 8,
+          "kecamatan": "Bojongloa Kidul",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 2,
+              "cai": 1,
+              "pct": 50
+            },
+            "Agustus": {
+              "potensi": 4,
+              "cai": 1,
+              "pct": 25
+            },
+            "September": {
+              "potensi": 3,
+              "cai": 1,
+              "pct": 33
+            },
+            "Oktober": {
+              "potensi": 3,
+              "cai": 1,
+              "pct": 33
+            },
+            "November": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 2,
+              "cai": 1,
+              "pct": 50
+            }
+          },
+          "totalPotensi": 18,
+          "totalCai": 5,
+          "totalPct": 28
+        },
+        {
+          "no": 9,
+          "kecamatan": "Panyileukan",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 17,
+              "cai": 2,
+              "pct": 12
+            },
+            "Agustus": {
+              "potensi": 10,
+              "cai": 2,
+              "pct": 20
+            },
+            "September": {
+              "potensi": 11,
+              "cai": 1,
+              "pct": 9
+            },
+            "Oktober": {
+              "potensi": 15,
+              "cai": 1,
+              "pct": 7
+            },
+            "November": {
+              "potensi": 17,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 17,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 87,
+          "totalCai": 6,
+          "totalPct": 7
+        },
+        {
+          "no": 10,
+          "kecamatan": "Cicendo",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 6,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 11,
+          "kecamatan": "Rancasari",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 8,
+              "cai": 1,
+              "pct": 13
+            },
+            "Agustus": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 7,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 10,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 11,
+              "cai": 3,
+              "pct": 27
+            },
+            "Desember": {
+              "potensi": 8,
+              "cai": 1,
+              "pct": 13
+            }
+          },
+          "totalPotensi": 46,
+          "totalCai": 5,
+          "totalPct": 11
+        },
+        {
+          "no": 12,
+          "kecamatan": "Sukasari",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 5,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 5,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 16,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 13,
+          "kecamatan": "Bandung Kidul",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 5,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 2,
+              "cai": 1,
+              "pct": 50
+            },
+            "September": {
+              "potensi": 4,
+              "cai": 1,
+              "pct": 25
+            },
+            "Oktober": {
+              "potensi": 5,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 5,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 25,
+          "totalCai": 2,
+          "totalPct": 8
+        },
+        {
+          "no": 14,
+          "kecamatan": "Coblong",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 2,
+              "cai": 1,
+              "pct": 50
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 1,
+              "cai": 1,
+              "pct": 100
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 6,
+          "totalCai": 2,
+          "totalPct": 33
+        },
+        {
+          "no": 15,
+          "kecamatan": "Lengkong",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 3,
+              "cai": 1,
+              "pct": 33
+            },
+            "Agustus": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 16,
+          "totalCai": 1,
+          "totalPct": 6
+        },
+        {
+          "no": 16,
+          "kecamatan": "Mandalajati",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 4,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 17,
+          "kecamatan": "Cibeunying Kaler",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 1,
+              "cai": 1,
+              "pct": 100
+            },
+            "September": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 14,
+          "totalCai": 1,
+          "totalPct": 7
+        },
+        {
+          "no": 18,
+          "kecamatan": "Bojongloa Kaler",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 5,
+              "cai": 1,
+              "pct": 20
+            },
+            "Agustus": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 4,
+              "cai": 1,
+              "pct": 25
+            },
+            "Desember": {
+              "potensi": 5,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 23,
+          "totalCai": 2,
+          "totalPct": 9
+        },
+        {
+          "no": 19,
+          "kecamatan": "Cibeunying Kidul",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 2,
+              "cai": 1,
+              "pct": 50
+            },
+            "November": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 15,
+          "totalCai": 1,
+          "totalPct": 7
+        },
+        {
+          "no": 20,
+          "kecamatan": "Regol",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 7,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 3,
+              "cai": 1,
+              "pct": 33
+            },
+            "Oktober": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 7,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 25,
+          "totalCai": 1,
+          "totalPct": 4
+        },
+        {
+          "no": 21,
+          "kecamatan": "Bandung Wetan",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 7,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 22,
+          "kecamatan": "Bandung Kulon",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 2,
+              "cai": 1,
+              "pct": 50
+            },
+            "September": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 5,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 7,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 25,
+          "totalCai": 1,
+          "totalPct": 4
+        },
+        {
+          "no": 23,
+          "kecamatan": "Babakan Ciparay",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 4,
+              "cai": 1,
+              "pct": 25
+            },
+            "Desember": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 21,
+          "totalCai": 1,
+          "totalPct": 5
+        },
+        {
+          "no": 24,
+          "kecamatan": "Gedebage",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 10,
+              "cai": 2,
+              "pct": 20
+            },
+            "Agustus": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 8,
+              "cai": 1,
+              "pct": 13
+            },
+            "Oktober": {
+              "potensi": 9,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 7,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 10,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 48,
+          "totalCai": 3,
+          "totalPct": 6
+        },
+        {
+          "no": 25,
+          "kecamatan": "Cinambo",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 2,
+              "cai": 1,
+              "pct": 50
+            },
+            "September": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 16,
+          "totalCai": 1,
+          "totalPct": 6
+        },
+        {
+          "no": 26,
+          "kecamatan": "Sumur Bandung",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 2,
+              "cai": 1,
+              "pct": 50
+            },
+            "Agustus": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 8,
+          "totalCai": 1,
+          "totalPct": 13
+        },
+        {
+          "no": 27,
+          "kecamatan": "Cibiru",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 3,
+              "cai": 1,
+              "pct": 33
+            },
+            "Agustus": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 3,
+              "cai": 1,
+              "pct": 33
+            },
+            "Oktober": {
+              "potensi": 3,
+              "cai": 1,
+              "pct": 33
+            },
+            "November": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 3,
+              "cai": 1,
+              "pct": 33
+            }
+          },
+          "totalPotensi": 17,
+          "totalCai": 4,
+          "totalPct": 24
+        },
+        {
+          "no": 28,
+          "kecamatan": "Astana Anyar",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 1,
+              "cai": 1,
+              "pct": 100
+            },
+            "September": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 4,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 3,
+              "cai": 1,
+              "pct": 33
+            },
+            "Desember": {
+              "potensi": 3,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 15,
+          "totalCai": 2,
+          "totalPct": 13
+        },
+        {
+          "no": 29,
+          "kecamatan": "Sukajadi",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 5,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 30,
+          "kecamatan": "Batununggal",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 28,
+              "cai": 1,
+              "pct": 4
+            },
+            "Agustus": {
+              "potensi": 14,
+              "cai": 1,
+              "pct": 7
+            },
+            "September": {
+              "potensi": 21,
+              "cai": 1,
+              "pct": 5
+            },
+            "Oktober": {
+              "potensi": 24,
+              "cai": 1,
+              "pct": 4
+            },
+            "November": {
+              "potensi": 27,
+              "cai": 2,
+              "pct": 7
+            },
+            "Desember": {
+              "potensi": 28,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 142,
+          "totalCai": 6,
+          "totalPct": 4
+        }
+      ]
+    },
+    "leadsolx": {
+      "key": "leadsolx",
+      "label": "Leads OLX",
+      "valueLabel": "Leads",
+      "months": [
+        "Juli",
+        "Agustus",
+        "September",
+        "Oktober",
+        "November",
+        "Desember"
+      ],
+      "foaTotalRow": {
+        "no": null,
+        "kecamatan": "TOTAL 8 TARGET FOA",
+        "isFoa": false,
+        "isTotalFoa": true,
+        "months": {
+          "Juli": {
+            "potensi": 0,
+            "cai": 0,
+            "pct": 0
+          },
+          "Agustus": {
+            "potensi": 2,
+            "cai": 0,
+            "pct": 0
+          },
+          "September": {
+            "potensi": 3,
+            "cai": 0,
+            "pct": 0
+          },
+          "Oktober": {
+            "potensi": 2,
+            "cai": 0,
+            "pct": 0
+          },
+          "November": {
+            "potensi": 1,
+            "cai": 0,
+            "pct": 0
+          },
+          "Desember": {
+            "potensi": 2,
+            "cai": 0,
+            "pct": 0
+          }
+        },
+        "totalPotensi": 10,
+        "totalCai": 0,
+        "totalPct": 0
+      },
+      "grandTotalRow": {
+        "kecamatan": "TOTAL KESELURUHAN (30 KECAMATAN)",
+        "months": {
+          "Juli": {
+            "potensi": 5,
+            "cai": 0,
+            "pct": 0
+          },
+          "Agustus": {
+            "potensi": 7,
+            "cai": 0,
+            "pct": 0
+          },
+          "September": {
+            "potensi": 8,
+            "cai": 0,
+            "pct": 0
+          },
+          "Oktober": {
+            "potensi": 4,
+            "cai": 0,
+            "pct": 0
+          },
+          "November": {
+            "potensi": 2,
+            "cai": 0,
+            "pct": 0
+          },
+          "Desember": {
+            "potensi": 9,
+            "cai": 0,
+            "pct": 0
+          }
+        },
+        "totalPotensi": 35,
+        "totalCai": 0,
+        "totalPct": 0
+      },
+      "rows": [
+        {
+          "no": 1,
+          "kecamatan": "Cidadap",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 0,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 2,
+          "kecamatan": "Arcamanik",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 0,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 3,
+          "kecamatan": "Andir",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 2,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 4,
+          "kecamatan": "BuahBatu",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 6,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 5,
+          "kecamatan": "UjungBerung",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 0,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 6,
+          "kecamatan": "Antapani",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 0,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 7,
+          "kecamatan": "Kiaracondong",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 2,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 8,
+          "kecamatan": "Bojongloa Kidul",
+          "isFoa": true,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 0,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 9,
+          "kecamatan": "Panyileukan",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 1,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 10,
+          "kecamatan": "Cicendo",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 0,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 11,
+          "kecamatan": "Rancasari",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 6,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 12,
+          "kecamatan": "Sukasari",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 0,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 13,
+          "kecamatan": "Bandung Kidul",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 3,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 14,
+          "kecamatan": "Coblong",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 0,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 15,
+          "kecamatan": "Lengkong",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 0,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 16,
+          "kecamatan": "Mandalajati",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 0,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 17,
+          "kecamatan": "Cibeunying Kaler",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 1,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 18,
+          "kecamatan": "Bojongloa Kaler",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 2,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 19,
+          "kecamatan": "Cibeunying Kidul",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 0,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 20,
+          "kecamatan": "Regol",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 0,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 21,
+          "kecamatan": "Bandung Wetan",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 0,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 22,
+          "kecamatan": "Bandung Kulon",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 0,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 23,
+          "kecamatan": "Babakan Ciparay",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 0,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 24,
+          "kecamatan": "Gedebage",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 0,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 25,
+          "kecamatan": "Cinambo",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 3,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 26,
+          "kecamatan": "Sumur Bandung",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 2,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 27,
+          "kecamatan": "Cibiru",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 1,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 28,
+          "kecamatan": "Astana Anyar",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 1,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 29,
+          "kecamatan": "Sukajadi",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 1,
+          "totalCai": 0,
+          "totalPct": 0
+        },
+        {
+          "no": 30,
+          "kecamatan": "Batununggal",
+          "isFoa": false,
+          "isTotalFoa": false,
+          "months": {
+            "Juli": {
+              "potensi": 2,
+              "cai": 0,
+              "pct": 0
+            },
+            "Agustus": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "September": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            },
+            "Oktober": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "November": {
+              "potensi": 0,
+              "cai": 0,
+              "pct": 0
+            },
+            "Desember": {
+              "potensi": 1,
+              "cai": 0,
+              "pct": 0
+            }
+          },
+          "totalPotensi": 4,
+          "totalCai": 0,
+          "totalPct": 0
+        }
+      ]
+    }
+  }
+}
