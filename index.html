@@ -359,9 +359,6 @@
           <button type="button" class="tab-nav-link active" data-target="pane-executive">
             Ringkasan Eksekutif &amp; Tren
           </button>
-          <button type="button" class="tab-nav-link" data-target="pane-carex">
-            Winback <span style="font-size: 9px; background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 8px; font-weight: 700; margin-left: 4px;">REKAP</span>
-          </button>
           <button type="button" class="tab-nav-link" data-target="pane-daily">
             Daily <span style="font-size: 9px; background: #dbeafe; color: #1d4ed8; padding: 1px 6px; border-radius: 8px; font-weight: 700; margin-left: 4px;">LIVE</span>
           </button>
@@ -409,6 +406,15 @@
           </button>
           <button type="button" class="tab-nav-link" data-target="pane-expense-dealer">
             Expense Dealer
+          </button>
+          <button type="button" class="tab-nav-link" data-target="pane-carex">
+            Winback <span style="font-size: 9px; background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 8px; font-weight: 700; margin-left: 4px;">REKAP</span>
+          </button>
+          <button type="button" class="tab-nav-link" data-target="pane-finance-pl">
+            Finance <span style="font-size: 9px; background: #dcfce7; color: #166534; padding: 1px 6px; border-radius: 8px; font-weight: 700; margin-left: 4px;">P&amp;L 2026</span>
+          </button>
+          <button type="button" class="tab-nav-link" data-target="pane-telematic">
+            Telematic <span style="font-size: 9px; background: #fee2e2; color: #b91c1c; padding: 1px 6px; border-radius: 8px; font-weight: 700; margin-left: 4px;">REKAP</span>
           </button>
         </nav>
       </div>
@@ -2175,12 +2181,12 @@
         </div>
 
         <div class="sbi-kpi-card" style="border-left: 4px solid #10b981;">
-          <div class="sbi-kpi-title">Unit Hybrid (HEV)</div>
+          <div class="sbi-kpi-title">Booking via M-Toyota</div>
           <div class="sbi-kpi-number-row">
-            <span class="sbi-kpi-val" style="color: #059669;" id="sbi-kpi-total-hybrid">130</span>
-            <span class="sbi-kpi-unit" id="sbi-kpi-hybrid-unit">Unit (20.0%)</span>
+            <span class="sbi-kpi-val" style="color: #059669;" id="sbi-kpi-total-hybrid">0</span>
+            <span class="sbi-kpi-unit" id="sbi-kpi-hybrid-unit">Unit (0.0%)</span>
           </div>
-          <div class="sbi-kpi-sub">Tren kendaraan elektrifikasi Toyota</div>
+          <div class="sbi-kpi-sub">Booking servis via aplikasi M-Toyota (FU Sales)</div>
         </div>
 
         <div class="sbi-kpi-card" style="border-left: 4px solid #f59e0b;">
@@ -2372,9 +2378,9 @@
             </div>
           </div>
 
-          <!-- 4. Unit Hybrid (HEV) -->
+          <!-- 4. Booking via M-Toyota -->
           <div class="sbi-delta-card" style="border-left: 3.5px solid #10b981;">
-            <div class="sbi-delta-title">Unit Hybrid (HEV)</div>
+            <div class="sbi-delta-title">Booking via M-Toyota</div>
             <div class="sbi-delta-values-row">
               <div>
                 <span class="sbi-delta-target-val" style="color: #059669;" id="sbi-cmp-hyb-target">105</span>
@@ -3661,6 +3667,44 @@
       </div>
     </div>
 
+    <!-- TAB FINANCE: LAPORAN LABA RUGI (REKAP PL 2026) -->
+    <div id="pane-finance-pl" class="tab-pane-container">
+      <div class="table-viewport-card" style="margin-bottom: 24px; border: 1px solid #cbd5e1; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);">
+        <div class="table-header-stripe flex-between" style="flex-wrap: wrap; gap: 10px; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff; padding: 14px 18px;">
+          <div class="panel-title-block" style="margin-bottom: 0;">
+            <h3 style="margin-bottom: 2px; color: #ffffff; font-size: 15px; font-weight: 800;">Laporan Laba Rugi — Profit &amp; Loss Tunas Toyota Kiaracondong (2026)</h3>
+            <p style="margin: 0; color: #cbd5e1; font-size: 11.5px;">Data resmi Rekap P&amp;L 2026 (Januari – Oktober &amp; Total 2026)</p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span class="tag-badge green" style="font-weight: 800; background: #dcfce7; color: #15803d; border: 1px solid #86efac;">
+              REKAP PL 2026 (Excel)
+            </span>
+          </div>
+        </div>
+        <div class="table-scroller" style="overflow-x: auto;">
+          <table class="corporate-data-table" id="bengkel-fin-pl-table" style="width: 100%; border-collapse: collapse; font-size: 12px;">
+            <thead>
+              <tr style="background: #f1f5f9; border-bottom: 2px solid #cbd5e1;">
+                <th style="padding: 10px 14px; text-align: left; min-width: 220px; position: sticky; left: 0; z-index: 2; background: #f1f5f9; color: #0f172a; font-weight: 800; border-right: 2px solid #cbd5e1;">KOMPONEN P&amp;L (2026)</th>
+                <th style="padding: 10px 10px; text-align: right; min-width: 96px; color: #334155; font-weight: 800;">JAN</th>
+                <th style="padding: 10px 10px; text-align: right; min-width: 96px; color: #334155; font-weight: 800;">FEB</th>
+                <th style="padding: 10px 10px; text-align: right; min-width: 96px; color: #334155; font-weight: 800;">MAR</th>
+                <th style="padding: 10px 10px; text-align: right; min-width: 96px; color: #334155; font-weight: 800;">APR</th>
+                <th style="padding: 10px 10px; text-align: right; min-width: 96px; color: #334155; font-weight: 800;">MEI</th>
+                <th style="padding: 10px 10px; text-align: right; min-width: 96px; color: #334155; font-weight: 800;">JUN</th>
+                <th style="padding: 10px 10px; text-align: right; min-width: 96px; color: #334155; font-weight: 800;">JUL</th>
+                <th style="padding: 10px 10px; text-align: right; min-width: 96px; color: #334155; font-weight: 800;">AGS</th>
+                <th style="padding: 10px 10px; text-align: right; min-width: 96px; color: #334155; font-weight: 800;">SEP</th>
+                <th style="padding: 10px 10px; text-align: right; min-width: 96px; color: #334155; font-weight: 800;">OKT</th>
+                <th style="padding: 10px 12px; text-align: right; min-width: 118px; background: #eff6ff; color: #1d4ed8; font-weight: 900; border-left: 2px solid #93c5fd;">TOTAL 2026</th>
+              </tr>
+            </thead>
+            <tbody id="bengkel-fin-pl-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
     <!-- Clean Corporate Footer -->
     <footer class="corporate-footer">
       <div>
@@ -4005,6 +4049,49 @@
         </div>
       </div>
 
+      <div class="executive-panel" id="retensi-cfam-tam-card" style="margin-bottom: 18px;">
+        <div class="panel-title-block" style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+          <div>
+            <h3 style="margin: 0; font-size: 14.5px; color: #0f172a;">RETENSI T-CARE — DATA TARIKAN CFAM TAM</h3>
+            <p style="margin: 2px 0 0 0; font-size: 11.5px; color: #64748b;">Performa retensi Own Sales berdasarkan data tarikan CFAM TAM (<span id="retensi-cfam-tam-period">YTM</span>)</p>
+          </div>
+          <a href="https://docs.google.com/spreadsheets/d/12MTilr_UnNUIS-mt7qMA_NAgUBInz2HT/edit?gid=57620963#gid=57620963" target="_blank" rel="noopener noreferrer" style="background: #f1f5f9; color: #0f172a; text-decoration: none; padding: 6px 12px; border-radius: 8px; font-size: 11.5px; font-weight: 700; border: 1px solid #cbd5e1;">
+            Buka Sheet CFAM TAM &rarr;
+          </a>
+        </div>
+        <div class="table-responsive-shell" style="overflow-x: auto;">
+          <table class="corporate-data-table" style="font-size: 11.5px; width: 100%; border-collapse: collapse;">
+            <thead id="retensi-cfam-tam-thead"></thead>
+            <tbody id="retensi-cfam-tam-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="executive-panel" style="margin-bottom: 18px;">
+        <div class="panel-title-block" style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+          <div>
+            <h3 style="margin: 0; font-size: 14.5px; color: #0f172a;">RETENSI T-CARE — SAME OUTLET VS OWN SALES</h3>
+            <p style="margin: 2px 0 0 0; font-size: 11.5px; color: #64748b;">Perbandingan retensi kunjungan service (1st – 8th) &amp; 8 Kecamatan Target FOA</p>
+          </div>
+          <a href="https://docs.google.com/spreadsheets/d/12MTilr_UnNUIS-mt7qMA_NAgUBInz2HT/edit?gid=57620963#gid=57620963" target="_blank" rel="noopener noreferrer" style="background: #f1f5f9; color: #0f172a; text-decoration: none; padding: 6px 12px; border-radius: 8px; font-size: 11.5px; font-weight: 700; border: 1px solid #cbd5e1;">
+            Buka Sheet Retensi &rarr;
+          </a>
+        </div>
+        <div class="table-responsive-shell" style="overflow-x: auto; margin-bottom: 14px;">
+          <table class="corporate-data-table" style="font-size: 11.5px; width: 100%; border-collapse: collapse;">
+            <thead id="retensi-visits-thead"></thead>
+            <tbody id="retensi-visits-tbody"></tbody>
+          </table>
+        </div>
+        <div class="table-responsive-shell" style="overflow-x: auto;">
+          <table class="corporate-data-table" style="font-size: 11.5px; width: 100%; border-collapse: collapse;">
+            <thead id="retensi-foa-thead"></thead>
+            <tbody id="retensi-foa-tbody"></tbody>
+            <tfoot id="retensi-foa-tfoot"></tfoot>
+          </table>
+        </div>
+      </div>
+
       <div class="executive-panel">
         <div class="panel-title-block" style="margin-bottom: 12px;">
           <h3 id="carex-table-title" style="margin: 0; font-size: 14.5px; color: #0f172a;">REKAP CARE-X — KECAMATAN KOTA BANDUNG (JULI – DESEMBER)</h3>
@@ -4017,6 +4104,11 @@
           </table>
         </div>
       </div>
+    </div>
+
+    <!-- TAB: TELEMATIC AFTER SALES -->
+    <div id="pane-telematic" class="tab-pane-container">
+      <div id="pane-telematic-body" style="padding: 4px 0;"></div>
     </div>
 
   </main>
@@ -4919,12 +5011,61 @@
     </div>
   </div>
 
-  <script src="assets/js/dashboard.js?v=20261216_tab_persist_v2"></script>
+  <script src="assets/js/dashboard.js?v=20261217_mtoyota_sbi_v2"></script>
   <script src="assets/js/booking_calendar.js?v=20261204_cal_v1"></script>
   <script src="assets/js/ar_finance.js?v=20261204_ar_aging_v1"></script>
   <script src="assets/js/psdn.js?v=20261212_psdn_v1"></script>
   <script src="assets/js/daily_sheet.js?v=20261212_daily_v1"></script>
   <script src="assets/js/expense_dealer.js?v=20261215_v2"></script>
-  <script src="assets/js/carex_rekap.js?v=20261216_v1"></script>
+  <script src="assets/js/carex_rekap.js?v=20261218_cfam_v6"></script>
+  <script>
+    (function () {
+      async function renderBengkelFinancePl() {
+        const tbody = document.getElementById('bengkel-fin-pl-tbody');
+        if (!tbody) return;
+        try {
+          const res = await fetch('data/rekap_pl_2026.json?v=20261218');
+          if (!res.ok) return;
+          const data = await res.json();
+          if (!data || !Array.isArray(data.rows)) return;
+          const cols = data.months || ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','TOTAL'];
+          const fmtRp = (v) => Math.round(Number(v) || 0).toLocaleString('id-ID');
+          const fmtPct = (v) => ((Number(v) || 0) * 100).toFixed(2).replace('.', ',') + '%';
+          const divRows = new Set([7, 11, 16, 19, 23, 27, 30]);
+          const getStyle = (r) => {
+            const lbl = r.label.toUpperCase();
+            if (lbl === 'TOTAL REVENUE') return { bg: '#f0fdf4', lc: '#166534', vc: '#15803d', b: true };
+            if (lbl === 'TOTAL GROSS PROFIT') return { bg: '#eff6ff', lc: '#1e40af', vc: '#1d4ed8', b: true };
+            if (lbl === 'TOTAL OPEX' || lbl.startsWith('FIXED COST')) return { bg: '#fef2f2', lc: '#991b1b', vc: '#b91c1c', b: true };
+            if (lbl.startsWith('PBT ')) return { bg: '#fefce8', lc: '#854d0e', vc: '#a16207', b: true };
+            if (lbl === 'ABSORTION RATE') return { bg: '#eef2ff', lc: '#3730a3', vc: '#4338ca', b: true };
+            if (lbl === 'TOTAL GP' || lbl === 'TOTAL RASIO OPEX') return { bg: '#f8fafc', lc: '#0f172a', vc: '#0f172a', b: true };
+            return { bg: '#ffffff', lc: '#334155', vc: '#1e293b', b: false };
+          };
+          let html = '';
+          data.rows.forEach(r => {
+            if (divRows.has(r.row)) html += '<tr style="background:#e2e8f0;height:3px;"><td colspan="12" style="padding:0;"></td></tr>';
+            const st = getStyle(r);
+            const fw = st.b ? '800' : '500';
+            const lbl = r.label === 'TOTAL GP' ? 'TOTAL RASIO GP' : r.label;
+            html += `<tr style="background:${st.bg};border-bottom:1px solid #e2e8f0;font-weight:${fw};">`;
+            html += `<td style="padding:9px 14px;white-space:nowrap;position:sticky;left:0;z-index:1;background:${st.bg};color:${st.lc};font-weight:${fw};border-right:2px solid #cbd5e1;">${lbl}</td>`;
+            cols.forEach(c => {
+              const val = r.values ? r.values[c] : 0;
+              const txt = r.isRatio ? fmtPct(val) : fmtRp(val);
+              const isTot = c === 'TOTAL';
+              const bg = isTot ? 'background:rgba(239,246,255,0.75);border-left:2px solid #93c5fd;font-weight:800;' : '';
+              html += `<td style="padding:9px 10px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:${isTot ? '#1d4ed8' : st.vc};${bg}">${txt}</td>`;
+            });
+            html += '</tr>';
+          });
+          tbody.innerHTML = html;
+        } catch (e) { console.warn('PL 2026 load error:', e); }
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderBengkelFinancePl);
+      else renderBengkelFinancePl();
+    })();
+  </script>
+  <script src="assets/js/telematic.js?v=20261222"></script>
 </body>
 </html>

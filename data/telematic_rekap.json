@@ -1,0 +1,174 @@
+{
+  "meta": {
+    "title": "Telematic After Sales Kiara Condong",
+    "sheet": "Rekap",
+    "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1LLqrZSxaOJG1VmwCSz6vxZmjQxQrmupld648gM5a8Ns/edit?gid=483377857#gid=483377857",
+    "updatedAt": "2026-12-22T04:43:40.123Z"
+  },
+  "telematic": [
+    {
+      "stage": "POTENCY",
+      "count": 99,
+      "pct": 100
+    },
+    {
+      "stage": "CUST. FU",
+      "count": 99,
+      "pct": 100
+    },
+    {
+      "stage": "CONNECTED",
+      "count": 98,
+      "pct": 99
+    },
+    {
+      "stage": "CONTACTED",
+      "count": 68,
+      "pct": 69
+    },
+    {
+      "stage": "CAI",
+      "count": 43,
+      "pct": 43
+    }
+  ],
+  "nonTelematic": [
+    {
+      "stage": "POTENCY",
+      "count": 1651,
+      "pct": 100
+    },
+    {
+      "stage": "CUST. FU",
+      "count": 1060,
+      "pct": 64
+    },
+    {
+      "stage": "CONNECTED",
+      "count": 1044,
+      "pct": 98
+    },
+    {
+      "stage": "CONTACTED",
+      "count": 674,
+      "pct": 65
+    },
+    {
+      "stage": "CAI",
+      "count": 338,
+      "pct": 32
+    }
+  ],
+  "composition": {
+    "potensi": {
+      "passive": 74,
+      "inaktif": 25,
+      "revenuePassive": "Rp 90.912.122",
+      "revenueInaktif": "Rp 2.263.261"
+    },
+    "cai": {
+      "passive": 39,
+      "inaktif": 4
+    },
+    "notCai": {
+      "passive": 35,
+      "inaktif": 21
+    }
+  },
+  "mra": [
+    {
+      "name": "MRA - Ranih",
+      "belumFu": 0,
+      "stages": [
+        {
+          "stage": "POTENCY",
+          "count": 42,
+          "pct": 100
+        },
+        {
+          "stage": "CUST. FU",
+          "count": 42,
+          "pct": 100
+        },
+        {
+          "stage": "CONNECTED",
+          "count": 41,
+          "pct": 98
+        },
+        {
+          "stage": "CONTACTED",
+          "count": 31,
+          "pct": 76
+        },
+        {
+          "stage": "CAI",
+          "count": 21,
+          "pct": 50
+        }
+      ]
+    },
+    {
+      "name": "MRA - Nuri",
+      "belumFu": 0,
+      "stages": [
+        {
+          "stage": "POTENCY",
+          "count": 57,
+          "pct": 100
+        },
+        {
+          "stage": "CUST. FU",
+          "count": 57,
+          "pct": 100
+        },
+        {
+          "stage": "CONNECTED",
+          "count": 57,
+          "pct": 100
+        },
+        {
+          "stage": "CONTACTED",
+          "count": 37,
+          "pct": 65
+        },
+        {
+          "stage": "CAI",
+          "count": 22,
+          "pct": 39
+        }
+      ]
+    }
+  ],
+  "reasonsNotCai": [
+    {
+      "reason": "Nomer Tidak Dapat Dihubungi",
+      "ranih": 1,
+      "nuri": 0
+    },
+    {
+      "reason": "Early",
+      "ranih": 1,
+      "nuri": 4
+    },
+    {
+      "reason": "Tidak Diangkat",
+      "ranih": 9,
+      "nuri": 18
+    },
+    {
+      "reason": "Service Di Tempat Lain",
+      "ranih": 5,
+      "nuri": 5
+    },
+    {
+      "reason": "Akan Menghubungi Bengkel",
+      "ranih": 4,
+      "nuri": 8
+    },
+    {
+      "reason": "Lokasi",
+      "ranih": 1,
+      "nuri": 0
+    }
+  ]
+}
