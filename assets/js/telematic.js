@@ -9,6 +9,11 @@
     return (isSub ? '../data/' : 'data/') + 'telematic_rekap.json?v=20261222';
   }
 
+  function getSnapshotApiUrl() {
+    const isSub = /\/(bengkel|cr|finance|oc|ryan)\//.test(window.location.pathname);
+    return (isSub ? '../api/snapshot?key=telematic_rekap' : 'api/snapshot?key=telematic_rekap');
+  }
+
   function parseCsvLine(line) {
     const out = []; let cur = ''; let inQ = false;
     for (let i = 0; i < line.length; i++) {
@@ -271,12 +276,23 @@
     if (syncBtn) {
       syncBtn.onclick = async () => {
         syncBtn.disabled = true;
-        syncBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyinkronkan...';
+        syncBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyinkronkan ke MySQL...';
         try {
           const res = await fetch(SHEET_CSV_URL + '&_t=' + Date.now());
           if (res.ok) {
             const csv = await res.text();
-            renderTelematic(parseRekapCsv(csv));
+            const parsed = parseRekapCsv(csv);
+            // Simpan ke MySQL via /api/snapshot?key=telematic_rekap (jika berjalan di Hostinger)
+            try {
+              await fetch(getSnapshotApiUrl(), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ payload: parsed, source: 'telematic_live_sync' })
+              });
+            } catch (dbErr) {
+              console.warn('[Telematic] DB save skipped:', dbErr && dbErr.message ? dbErr.message : dbErr);
+            }
+            renderTelematic(parsed);
           }
         } catch (err) {
           console.warn('[Telematic] Live sync gagal:', err && err.message ? err.message : err);
@@ -290,13 +306,18 @@
   async function initTelematic() {
     if (!document.getElementById('pane-telematic-body')) return;
     try {
-      const res = await fetch(getJsonUrl());
-      if (res.ok) {
-        const data = await res.json();
-        renderTelematic(data);
+      let data = null;
+      try {
+        const snapRes = await fetch(getSnapshotApiUrl() + '&_t=' + Date.now());
+        if (snapRes.ok) data = await snapRes.json();
+      } catch (_) {}
+      if (!data || !data.telematic) {
+        const res = await fetch(getJsonUrl());
+        if (res.ok) data = await res.json();
       }
+      if (data) renderTelematic(data);
     } catch (err) {
-      console.warn('[Telematic] Gagal memuat telematic_rekap.json:', err && err.message ? err.message : err);
+      console.warn('[Telematic] Gagal memuat telematic_rekap:', err && err.message ? err.message : err);
     }
   }
 
